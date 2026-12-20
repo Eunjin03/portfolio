@@ -1,0 +1,62 @@
+/* ==========================================================================
+   디자인 토큰 — 순백 종이 + 유채꽃 한 스푼
+   인용문 전용 PixelFull13, 나머지 전체 Pretendard (커서 토큰 유지)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'PixelFull13';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612021131@13/13/PixelKkwakchan13.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 배경 */
+  --bg-base: #FEFEFC;
+  --surface: rgba(255, 255, 255, 0.7);
+  --line: rgba(43, 42, 20, 0.08);
+
+  /* 글자 */
+  --text: #2B2A14;
+  --text-sub: #6B6A3A;
+  --text-on-dark: #FFFFFF;
+
+  /* 유채꽃 노랑 (인용문 강조 단색, 배경 빛·꽃잎, 커서용 유지) */
+  --canola-300: #FFE45C;
+  --canola-500: #F7C600;
+  --canola-700: #B98200;
+  --canola-ink: #7A5600;
+
+  /* 커서 줄기·잎 전용 유지 */
+  --leaf-600: #6E9A3F;
+
+  /* 영상 구간 */
+  --veil: rgba(0, 0, 0, 0.6);
+
+  /* 마무리 푸터 (흰색 -> #FFF8D6 아주 옅은 한 줄, 초록 끝색 없음) */
+  --grad-end: linear-gradient(180deg, #FEFEFC 0%, #FFF8D6 100%);
+
+  /* 타이포그래피: 인용문만 PixelFull13, 이외 전부 Pretendard */
+  --font-quote: 'PixelFull13', 'Pretendard Variable', 'Pretendard', sans-serif;
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system,
+    BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 형태 & 간격 */
+  --header-height: 68px;
+  --container-max: 1100px;
+  --section-pad-y: 12vh;
+  --section-pad-x: 7vw;
+  --radius-btn: 6px;
+  --shadow-card-hover: 0 10px 30px rgba(43, 42, 20, 0.06);
+
+  /* 모션 토큰 */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.8s;
+
+  color-scheme: light;
+}

@@ -1,0 +1,383 @@
+{
+  "reel": [
+    {
+      "id": "btms",
+      "title": "BTMS 근로계약 서비스",
+      "description": "3개 부서와 협력해 기획하고 개발·운영 중인 사내 근로계약 웹서비스",
+      "tags": ["React(ts)", "Express", "MySQL"],
+      "notionUrl": "https://app.notion.com/p/eunjin03/41dffc6c8c6580dbacdfcfa1bfad11b9",
+      "video": null,
+      "image": "/media/btms-management.webp",
+      "poster": "/media/btms-management.webp",
+      "portrait": false,
+      "placeholderTone": "#191912",
+      "theme": {
+        "color": "#20356E",
+        "buttonText": "#FFFFFF",
+        "fontKey": "kopub",
+        "fontFamily": "'KoPub World Dotum', 'Pretendard Variable', sans-serif",
+        "darkOnVideo": false
+      }
+    },
+    {
+      "id": "moaba",
+      "title": "MOABA",
+      "description": "WebSocket 실시간 동기화와 OpenAI GPT API를 활용한 브레인스토밍 웹서비스",
+      "tags": ["React(ts)", "WebSocket", "OpenAI API"],
+      "notionUrl": "https://app.notion.com/p/eunjin03/203ffc6c8c65806d8a9fd301aafa7535",
+      "video": "/media/moaba-map.mp4",
+      "image": null,
+      "poster": "/media/moaba-map.webp",
+      "portrait": false,
+      "trimLetterbox": true,
+      "placeholderTone": "#191912",
+      "theme": {
+        "color": "#5E35F0",
+        "buttonText": "#FFFFFF",
+        "fontKey": "fredoka",
+        "fontFamily": "'Fredoka', 'Pretendard Variable', sans-serif",
+        "darkOnVideo": false
+      }
+    },
+    {
+      "id": "nook",
+      "title": "NOOK",
+      "description": "특별한 독서 경험을 제공하는 디지털 리딩 공간, 도서 기록과 서재를 관리하는 웹서비스",
+      "tags": ["React(ts)", "TanStack Query", "Vite"],
+      "notionUrl": "https://app.notion.com/p/eunjin03/2f5ffc6c8c658026829df5d4043c50b1",
+      "video": "/media/nook-reading.mp4",
+      "image": null,
+      "poster": "/media/nook-reading.webp",
+      "portrait": true,
+      "placeholderTone": "#141621",
+      "theme": {
+        "color": "#0E1430",
+        "buttonText": "#FFFFFF",
+        "fontKey": "suit",
+        "fontFamily": "'SUIT', 'Pretendard Variable', sans-serif",
+        "darkOnVideo": true
+      }
+    },
+    {
+      "id": "tamingo",
+      "title": "TAMINGO",
+      "description": "AI 기반 개인 학습·일정 관리 iOS 앱, PM으로 팀원 10명을 이끌고 데모 시연까지 진행",
+      "tags": ["PM", "기획·운영", "iOS"],
+      "notionUrl": "https://app.notion.com/p/eunjin03/2b6ffc6c8c65806cb9c7eab6486471d9",
+      "video": "/media/tamingo-fast.mp4",
+      "image": null,
+      "poster": "/media/tamingo.png",
+      "portrait": false,
+      "placeholderTone": "#191912",
+      "theme": {
+        "color": "#22C7A9",
+        "buttonText": "#0E1430",
+        "fontKey": "paperlogy",
+        "fontFamily": "'Paperlogy', 'Pretendard Variable', sans-serif",
+        "darkOnVideo": false
+      }
+    },
+    {
+      "id": "bread",
+      "title": "빵범대",
+      "description": "대전의 동네 빵집을 지도로 찾고 영수증으로 순례 기록을 남기는 지역 특화 관광 서비스",
+      "tags": ["React(ts)", "Figma", "UI/UX"],
+      "notionUrl": "https://app.notion.com/p/eunjin03/434ffc6c8c6580c6820cf37f3801ceca",
+      "video": "/media/bread-desktop.mp4",
+      "image": null,
+      "poster": "/media/bread-desktop.webp",
+      "portrait": false,
+      "trimLetterbox": true,
+      "placeholderTone": "#1a1712",
+      "theme": {
+        "color": "#C68B59",
+        "buttonText": "#2B2A14",
+        "fontKey": "nanum-square-neo",
+        "fontFamily": "'NanumSquareNeo', 'Pretendard Variable', sans-serif",
+        "darkOnVideo": false
+      }
+    },
+    {
+      "id": "xrpedia",
+      "title": "XRPedia",
+      "description": "XRPL KOREA 해커톤 최우수상 수상작, Web3·NFT 기반 자료 공유 플랫폼",
+      "tags": ["React(ts)", "styled-components", "MSW"],
+      "notionUrl": "https://app.notion.com/p/eunjin03/1baffc6c8c6580f6b6abe788d9aad0f5",
+      "video": "/media/xrpedia-upload.mp4",
+      "image": null,
+      "poster": "/media/xrpedia-upload.webp",
+      "portrait": false,
+      "trimLetterbox": true,
+      "placeholderTone": "#161722",
+      "theme": {
+        "color": "#465AF2",
+        "buttonText": "#FFFFFF",
+        "fontKey": "pretendard",
+        "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif",
+        "darkOnVideo": false
+      }
+    }
+  ],
+  "featured": [
+    {
+      "id": "btms",
+      "shortTitle": "BTMS",
+      "title": "BTMS 사내 인사관리 시스템",
+      "description": "115개 사업소와 본사 2개 부서의 입사·근로계약 업무를 자동화한 사내 인사관리 웹 프로그램",
+      "tags": ["React(ts)", "Express", "MySQL", "ExcelJS", "TanStack Query"],
+      "thumbnail": "/media/btms-management.webp",
+      "video": null,
+      "portrait": false,
+      "notionUrl": "https://app.notion.com/p/eunjin03/41dffc6c8c6580dbacdfcfa1bfad11b9",
+      "serviceUrl": null,
+      "githubUrl": null,
+      "period": "2026.02 — 운영 중",
+      "team": "1인 개발 (기획 · 디자인 · FE · BE · DB · 배포)",
+      "role": "기획 · 풀스택 개발 · 운영",
+      "overview": "사업부가 실행예산으로 근로계약서를 한 명씩 엑셀로 작성해 보내고, 사업소가 출력·스캔한 문서를 경영지원부가 다시 수작업으로 그룹웨어에 입력하던 반복 프로세스를 개선하기 위해 구축했습니다. 최초 한 번 입력한 실행예산·직원 데이터를 사업부·사업소·경영지원부 전 단계에서 재사용하도록 일원화했습니다.",
+      "highlights": [
+        "사업부 실행예산서 업로드 → 사업소 신규 입사자 등록 및 근로계약서·동의서 4종 일괄 생성(ExcelJS) → 경영지원부 그룹웨어 등록 양식 다운로드 흐름 자동화",
+        "부서·담당 사업소 기준 권한 분리, 최초 로그인 비밀번호 변경 강제, 5회 실패 잠금, 민감 개인정보 AES-256-GCM 암호화 및 활동 로그 구축",
+        "신규 입사·정보 수정·퇴사/퇴사 취소·계약 갱신일 일괄 변경 및 한국 시간 기준 자동 공지 스케줄러 구현",
+        "관리자용 오류 대시보드·오류 코드 추적 체계를 마련해 현재 경영지원부 2명, 사업부 9명, 시범 사업소 15개소에서 실운영 중 (2027.01 전 115개 사업소 확대 예정)"
+      ],
+      "theme": {
+        "color": "#20356E",
+        "buttonText": "#FFFFFF",
+        "fontKey": "kopub",
+        "fontFamily": "'KoPub World Dotum', 'Pretendard Variable', sans-serif"
+      }
+    },
+    {
+      "id": "moaba",
+      "shortTitle": "MOABA",
+      "title": "MOABA",
+      "description": "음성인식·WebSocket 실시간 동기화와 OpenAI GPT API로 생각을 시각화하는 협업 브레인스토밍 웹 플랫폼",
+      "tags": [
+        "React(ts)",
+        "WebSocket (STOMP)",
+        "React Flow",
+        "OpenAI API",
+        "MediaRecorder"
+      ],
+      "thumbnail": "/media/moaba-map.webp",
+      "video": "/media/moaba-map.mp4",
+      "portrait": false,
+      "trimLetterbox": true,
+      "notionUrl": "https://app.notion.com/p/eunjin03/203ffc6c8c65806d8a9fd301aafa7535",
+      "serviceUrl": null,
+      "githubUrl": "https://github.com/orgs/KWcapstone/repositories",
+      "period": "2025.01 — 2025.11 (졸업작품)",
+      "team": "FE 2명 · BE 2명",
+      "role": "Frontend Developer",
+      "overview": "회의 중 음성으로 쏟아지는 아이디어를 키보드로 받아 적고 정리하는 비효율을 해결하고자 기획한 협업 도구입니다. 발화를 실시간으로 텍스트로 변환해 WebSocket으로 공유하고, OpenAI GPT API가 핵심 키워드 추출·추천과 마인드맵 자동 시각화를 지원합니다.",
+      "highlights": [
+        "react-speech-recognition 기반 실시간 음성 텍스트 변환과 브라우저 MediaRecorder API 녹음 기능을 분리해 발화 단위 서버 전송 흐름 구현",
+        "WebSocket(@stomp/stompjs)으로 회의 스크립트와 GPT 분석 결과를 실시간 동기화하고 React Flow 마인드맵·사이드바 상태 일원화",
+        "마인드맵 이미지 추출(html2canvas), 초대 링크·OAuth 인증 리다이렉션 라우팅 및 GitHub Actions·AWS EC2 기반 배포 자동화 구성"
+      ],
+      "theme": {
+        "color": "#5E35F0",
+        "buttonText": "#FFFFFF",
+        "fontKey": "fredoka",
+        "fontFamily": "'Fredoka', 'Pretendard Variable', sans-serif"
+      }
+    },
+    {
+      "id": "nook",
+      "shortTitle": "NOOK",
+      "title": "NOOK",
+      "description": "바쁜 일상 속 작은 서재를 디지털로 옮겨 독서 감상과 히스토리를 체계적으로 기록하는 웹서비스",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "TanStack Query",
+        "Vite"
+      ],
+      "thumbnail": "/media/nook-reading.webp",
+      "video": "/media/nook-reading.mp4",
+      "portrait": true,
+      "notionUrl": "https://app.notion.com/p/eunjin03/2f5ffc6c8c658026829df5d4043c50b1",
+      "serviceUrl": "https://www.booknook.page/login",
+      "githubUrl": "https://github.com/UMC-NOOK/Client",
+      "period": "2026.01 — 운영중",
+      "team": "PM 1 · Design 2 · FE 4 · BE 2",
+      "role": "Frontend Developer",
+      "overview": "‘작은 서재’를 뜻하는 리딩 누크를 디지털 기기에 구현한 서비스입니다. 도서 탐색과 서재 관리부터 날짜별 독서 히스토리·감정별 기록까지 집중해서 쌓아갈 수 있도록 설계했으며, 약 10명의 팀원과 11개월간 협업하며 팀 공통 개발 기반을 마련했습니다.",
+      "highlights": [
+        "디자이너 토큰 기반 공통 UI 코드 구조 설계(Divider, BookCover, Toast, Snackbar 등 구현) 및 팀원용 Markdown 컴포넌트 가이드 배포",
+        "TanStack Query 초기 세팅과 TypeScript 제네릭 공통 응답 타입을 정의하고, 패키지 매니저 통일·Vercel 배포·QA용 임시 로그인 구축",
+        "도서 상세·서재 등록/상태 변경(신규 libraryId 반영 및 undefined/null 상태 분리 협의)과 3단계 등록 화면의 수정 모드 재사용 구현",
+        "날짜별 독서 히스토리·감정 필터·커서 기반 무한 스크롤 및 클라이언트 이미지 압축(목표 0.7MB, 최대 1600px) 적용으로 응답 지연 개선"
+      ],
+      "theme": {
+        "color": "#0E1430",
+        "buttonText": "#FFFFFF",
+        "fontKey": "suit",
+        "fontFamily": "'SUIT', 'Pretendard Variable', sans-serif"
+      }
+    },
+    {
+      "id": "tamingo",
+      "shortTitle": "TAMINGO!",
+      "title": "TAMINGO!",
+      "description": "도착 시각 기준 출발 역산과 동선·틈새 시간 할 일을 제안하는 AI 개인화 일정 관리 iOS 앱",
+      "tags": ["PM", "서비스 기획", "Figma", "Notion", "Maze UT"],
+      "thumbnail": "/media/tamingo.png",
+      "video": "/media/tamingo-fast.mp4",
+      "portrait": false,
+      "notionUrl": "https://app.notion.com/p/eunjin03/2b6ffc6c8c65806cb9c7eab6486471d9",
+      "serviceUrl": null,
+      "githubUrl": "https://github.com/TAMINGO-UMC",
+      "period": "2025.11 — 2026.02 (UMC 9th DEMO DAY)",
+      "team": "PM 1 · Design 1 · iOS 4 · Spring Boot 5 (총 11명)",
+      "role": "Product Manager · 서비스 기획",
+      "overview": "캘린더·지도·할 일 앱을 오가며 생기는 의사결정 피로와 지각 경험에서 출발해 직접 아이디어를 발굴했습니다. 도착 희망 시각을 기준으로 이동 시간을 역산하고, 사용자 이동 패턴을 학습해 동선 연계 할 일과 틈새 시간 추천을 제공하는 iOS 개인 비서 앱입니다.",
+      "highlights": [
+        "경쟁사 분석·페르소나·User Journey Map·MoSCoW MVP 정의 및 IA·와이어프레임·프로토타입 직접 제작 — 9th UMC PM DAY 기획 우수상 수상",
+        "예상 vs 실제 이동 시간 기반 사용자 보정 계수(USF), AI 추론 수정 학습 기준, 주간 리포트 점수 및 GPS·위치 미감지 예외 정책까지 상세 문서화",
+        "디자이너·개발자 10명 직접 선발·팀 빌딩 후 모각코 스프린트와 파트별 회의 조율로 프로젝트 운영",
+        "Maze 비대면 1차 UT 및 10개 미션 대면 2차 UT로 UX 개선점을 도출하고, 데모 전용 시간·위치 트리거를 구성해 DEMO DAY 시연 및 앱 배포 완료"
+      ],
+      "theme": {
+        "color": "#22C7A9",
+        "buttonText": "#0E1430",
+        "fontKey": "paperlogy",
+        "fontFamily": "'Paperlogy', 'Pretendard Variable', sans-serif"
+      }
+    },
+    {
+      "id": "bread",
+      "shortTitle": "빵범대",
+      "title": "빵범대",
+      "description": "대전 동네 빵집을 지도로 찾고 영수증 OCR 방문 인증으로 빵집 순례 기록을 남기는 지역 특화 관광 서비스",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "Redux Toolkit",
+        "Kakao Maps",
+        "Figma"
+      ],
+      "thumbnail": "/media/bread-desktop.webp",
+      "video": "/media/bread-desktop.mp4",
+      "portrait": false,
+      "trimLetterbox": true,
+      "notionUrl": "https://app.notion.com/p/eunjin03/434ffc6c8c6580c6820cf37f3801ceca",
+      "serviceUrl": "https://bbd-psi.vercel.app/",
+      "githubUrl": "https://github.com/BBangPatrol/Frontend",
+      "period": "2026.06 — 2026.09 (관광데이터 활용 공모전)",
+      "team": "FE 2명 · BE 3명",
+      "role": "UI/UX Design · Frontend Developer",
+      "overview": "대전을 찾는 방문객의 일회성 빵집 소비를 보상형 디지털 수집품과 리뷰 콘텐츠로 전환해 지역 홍보 선순환을 만들고자 기획한 서비스입니다. 빵집 반경 2km 대전 관광지 추천, 영수증 OCR 인증, AI 리뷰 요약, 자치구별 미션과 수집품 뽑기를 제공합니다.",
+      "highlights": [
+        "기획 단계부터 참여해 Figma로 모바일·데스크톱 와이어프레임, 브랜드 컬러·서체, 디자인 시스템과 최종 UI를 직접 제작",
+        "Context API + matchMedia(768px) 기반 useResponsive 훅과 중첩 라우팅·createPortal 모달 등 모바일·데스크톱 공통 레이아웃 구축",
+        "반응형 메인 홈(빵집·미션 진행률 조회, 비로그인 예시 UI 분기), 프로필 이미지 미리보기·수정 및 회원 탈퇴 API 연동",
+        "인증된 빵집 방문 컬렉션(리뷰 미작성·완료·기한 만료 상태 분기) 및 나의 리뷰 관리 화면 개발"
+      ],
+      "theme": {
+        "color": "#C68B59",
+        "buttonText": "#2B2A14",
+        "fontKey": "nanum-square-neo",
+        "fontFamily": "'NanumSquareNeo', 'Pretendard Variable', sans-serif"
+      }
+    },
+    {
+      "id": "xrpedia",
+      "shortTitle": "XRPedia",
+      "title": "XRPedia",
+      "description": "RLUSD 온체인 결제와 포인트 기반 등급별 NFT 혜택을 결합한 Web3 차세대 자료 공유 플랫폼",
+      "tags": ["React(ts)", "styled-components", "Cognito", "MSW", "Vite"],
+      "thumbnail": "/media/xrpedia-upload.webp",
+      "video": "/media/xrpedia-upload.mp4",
+      "portrait": false,
+      "trimLetterbox": true,
+      "notionUrl": "https://app.notion.com/p/eunjin03/1baffc6c8c6580f6b6abe788d9aad0f5",
+      "serviceUrl": null,
+      "githubUrl": "https://github.com/XRPL-Blockchain-Hackathon-De-Buthon/XRPedia",
+      "period": "2025.03.22 — 03.23 (XRPL KOREA 해커톤 최우수상)",
+      "team": "FE 3명 · BE 3명",
+      "role": "Frontend Developer",
+      "overview": "기존 자료 공유 플랫폼의 높은 중개 수수료(40~70%)를 XRPL 기반 RLUSD 결제로 대폭 낮추고, OCR 임베딩 AI 중복 검증과 활동 포인트 랭킹별 NFT(Bronze~Platinum) 할인 혜택을 결합한 Web3 자료 공유 플랫폼입니다.",
+      "highlights": [
+        "프론트엔드 초기 디렉토리 구조·라우팅·axios·styled-components·MSW 환경 및 GitHub Issue/PR 템플릿·Commit 규칙 구축",
+        "Amazon Cognito 토큰 기반 지갑 연동 로그인 흐름과 자료 검색·파일 업로드·결제 화면 API 연동 참여",
+        "제한된 무박 2일 해커톤 일정 안에 실제 온체인 결제·NFT 발급 시연까지 완주하여 DE-BUTHON 최우수상 수상"
+      ],
+      "theme": {
+        "color": "#465AF2",
+        "buttonText": "#FFFFFF",
+        "fontKey": "pretendard",
+        "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+      }
+    }
+  ],
+  "side": [
+    {
+      "id": "tamingo-event",
+      "title": "TAMINGO! (event)",
+      "description": "UMC 9th 데모데이 부스 운영용 실시간 웹캠 사진 촬영 및 커스텀 프레임 합성 웹서비스",
+      "notionUrl": "https://app.notion.com/p/eunjin03/437ffc6c8c65806d9f72cd6c7aa08067",
+      "fontKey": "paperlogy",
+      "fontFamily": "'Paperlogy', 'Pretendard Variable', sans-serif"
+    },
+    {
+      "id": "in2the",
+      "title": "In2the",
+      "description": "새벽 2~6시 같은 목표를 가진 사람들과 함께 몰입하는 7th UMC 해커톤 우수상 웹 플랫폼",
+      "notionUrl": "https://app.notion.com/p/eunjin03/178ffc6c8c658027a1abfb8246270337",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    },
+    {
+      "id": "bulk",
+      "title": "BULK",
+      "description": "식단 추천과 영양 기록으로 체중 관리 습관을 돕는 UMC 데모데이 웹서비스",
+      "notionUrl": "https://app.notion.com/p/eunjin03/174ffc6c8c658094aafede274e85993e",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    },
+    {
+      "id": "kwtree",
+      "title": "KWTREE",
+      "description": "소중한 사람들과 행복한 기억을 나누는 2024 광운해커톤 편지 공유 웹서비스",
+      "notionUrl": "https://app.notion.com/p/eunjin03/162ffc6c8c6580978091f38a982c3bd3",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    },
+    {
+      "id": "harubi",
+      "title": "Harubi",
+      "description": "친구들과 목표를 설정하고 달성 과정을 공유하는 Java 협업형 할 일 데스크톱 앱",
+      "notionUrl": "https://app.notion.com/p/eunjin03/162ffc6c8c658053a8ffe58c73e3b030",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    },
+    {
+      "id": "cafe-attack",
+      "title": "Cafe Attack",
+      "description": "주변 카페를 카테고리별 지도로 탐색하고 리뷰를 남기는 Flutter 위치 기반 앱",
+      "notionUrl": "https://app.notion.com/p/eunjin03/139ffc6c8c6581e3807bfd468014379c",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    },
+    {
+      "id": "linkit",
+      "title": "LINKIT",
+      "description": "팀 단위로 링크를 정리하고 공유할 수 있는 Flutter 링크 공유 플랫폼",
+      "notionUrl": "https://app.notion.com/p/eunjin03/139ffc6c8c658139bc3ddfe1769fbeca",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    },
+    {
+      "id": "liar-game",
+      "title": "Liar Game",
+      "description": "C# · .NET 네트워크 통신으로 여러 유저가 함께 즐기는 데스크톱 응용소프트웨어",
+      "notionUrl": "https://app.notion.com/p/eunjin03/139ffc6c8c6581f5acd9c463d962164a",
+      "fontKey": "pretendard",
+      "fontFamily": "'Pretendard Variable', 'Pretendard', sans-serif"
+    }
+  ]
+}

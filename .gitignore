@@ -1,7 +1,10 @@
 node_modules/
+.next/
+out/
 dist/
 .env
 .env.*
 !.env.example
 .DS_Store
 *.local
+next-env.d.ts
