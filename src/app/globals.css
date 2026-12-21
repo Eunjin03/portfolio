@@ -723,47 +723,17 @@ button:focus-visible {
   letter-spacing: -0.01em;
 }
 
-.hero-scroll-hint {
+.hero-reduced-arrow {
   position: absolute;
-  bottom: clamp(20px, 3.6vh, 34px);
   left: 50%;
+  bottom: 18px;
   transform: translateX(-50%);
   z-index: 4;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--text-sub);
-  pointer-events: auto;
-  transition: color var(--dur-fast) ease;
-  will-change: opacity, transform;
-}
-
-.hero-scroll-hint:hover {
-  color: var(--text);
-}
-
-.hero-scroll-hint__line {
-  width: 1px;
-  height: 22px;
-  background-color: rgba(43, 42, 20, 0.35);
-  transform-origin: top center;
-  animation: scroll-line-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes scroll-line-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scaleY(0.65);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
+  justify-content: center;
+  color: rgba(43, 42, 20, 0.48);
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -783,6 +753,11 @@ button:focus-visible {
   transform: translate3d(0, 100%, 0);
 }
 
+.reel-layer--first.reel-layer--peeking {
+  opacity: 1 !important;
+  z-index: 5;
+}
+
 .reel-layer--cover {
   transform: translate3d(0, 100%, 0);
 }
@@ -791,35 +766,193 @@ button:focus-visible {
   pointer-events: auto;
 }
 
-.reel-dots {
+/* 영상 릴 하단 peek 애니메이션: 다음 화면이 22px 올라왔다 내려감 (2.4초 주기)
+   0.0~0.5s 올라오기(ease-in-out) / 0.5~0.9s 머무르기 / 0.9~1.4s 내려가기(ease-in-out) / 1.4~2.4s 쉬기 */
+.reel-layer__peek-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.reel-layer__peek-inner--active {
+  animation: reel-next-peek 2.4s infinite;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.58);
+}
+
+.reel-layer__peek-inner--active::after {
+  content: "";
   position: absolute;
-  right: clamp(18px, 3vw, 36px);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.36);
+  z-index: 12;
+  pointer-events: none;
+}
+
+@keyframes reel-next-peek {
+  0% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: ease-in-out;
+  }
+  20.833% {
+    transform: translate3d(0, -22px, 0);
+    animation-timing-function: linear;
+  }
+  37.5% {
+    transform: translate3d(0, -22px, 0);
+    animation-timing-function: ease-in-out;
+  }
+  58.333% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 히어로 릴 프로젝트 대표사진 미리보기 네비게이터 */
+.reel-thumbs {
+  position: absolute;
+  right: clamp(16px, 2.6vw, 34px);
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate3d(10px, -50%, 0);
   z-index: 20;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 10px;
-}
-
-.reel-dots__btn {
-  width: 3px;
-  height: 18px;
-  border-radius: 2px;
-  background-color: rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  pointer-events: none;
   transition:
-    background-color var(--dur-fast) ease,
-    height var(--dur-fast) var(--ease-soft);
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.reel-thumbs--visible {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+  pointer-events: auto;
+}
+
+.reel-thumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 0;
+  color: var(--text-on-dark);
 }
 
-.reel-dots__btn:hover {
-  background-color: rgba(255, 255, 255, 0.72);
+.reel-thumbs__item:focus-visible {
+  outline: none;
 }
 
-.reel-dots__btn--active {
-  height: 32px;
-  background-color: var(--text-on-dark);
+.reel-thumbs__item:focus-visible .reel-thumbs__frame {
+  outline: 2px solid var(--text-on-dark);
+  outline-offset: 2px;
+}
+
+.reel-thumbs__label {
+  padding: 4px 9px;
+  border-radius: 5px;
+  background-color: rgba(14, 14, 10, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(6px, 0, 0);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-soft),
+    transform var(--dur-fast) var(--ease-soft);
+}
+
+.reel-thumbs__item:hover .reel-thumbs__label,
+.reel-thumbs__item:focus-visible .reel-thumbs__label {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reel-thumbs__frame {
+  position: relative;
+  display: block;
+  width: 78px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  opacity: 0.68;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  transition:
+    transform var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) ease,
+    opacity var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.reel-thumbs__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.reel-thumbs__img--trim {
+  transform: scale(1.16);
+}
+
+.reel-thumbs__img--portrait {
+  object-fit: contain;
+  padding-block: 3px;
+}
+
+.reel-thumbs__fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 4px;
+  text-align: center;
+}
+
+.reel-thumbs__veil {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.24);
+  transition: opacity var(--dur-fast) ease;
+}
+
+.reel-thumbs__item:hover .reel-thumbs__frame,
+.reel-thumbs__item:focus-visible .reel-thumbs__frame {
+  opacity: 0.96;
+  border-color: rgba(255, 255, 255, 0.72);
+  transform: translate3d(-2px, 0, 0) scale(1.04);
+}
+
+.reel-thumbs__item:hover .reel-thumbs__veil,
+.reel-thumbs__item:focus-visible .reel-thumbs__veil,
+.reel-thumbs__item--active .reel-thumbs__veil {
+  opacity: 0;
+}
+
+.reel-thumbs__item--active .reel-thumbs__frame {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.96);
+  transform: translate3d(-2px, 0, 0) scale(1.08);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.54);
 }
 
 .reel-linear {
@@ -972,6 +1105,50 @@ button:focus-visible {
 .project-slide__counter strong {
   color: var(--text-on-dark);
   font-weight: 700;
+}
+
+/* prefers-reduced-motion: 정지 상태의 작은 아래 화살표 */
+.project-slide__reduced-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.68);
+  pointer-events: none;
+}
+
+/* 모바일 선형 슬라이드 하단 peek 스트립 */
+.project-slide__mobile-peek {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  height: 22px;
+  z-index: 6;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.52);
+  pointer-events: none;
+  animation: reel-next-peek 2.4s infinite;
+  will-change: transform;
+}
+
+.project-slide__mobile-peek-img {
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.project-slide__mobile-peek-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: var(--veil);
 }
 
 /* ==========================================================================
@@ -1877,7 +2054,7 @@ button:focus-visible {
     filter: blur(72px);
   }
 
-  .reel-dots {
+  .reel-thumbs {
     display: none;
   }
 
@@ -1977,10 +2154,6 @@ button:focus-visible {
     transition: none !important;
   }
 
-  .hero-scroll-hint__line {
-    animation: none !important;
-  }
-
   .reel-layer--first {
     position: relative;
     inset: auto;
@@ -1989,9 +2162,21 @@ button:focus-visible {
     pointer-events: auto;
   }
 
+  .project-slide__hud,
+  .project-slide__media-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .hero-projects-anchor,
-  .reel-dots {
+  .reel-thumbs {
     display: none;
+  }
+
+  .reel-layer__peek-inner--active,
+  .project-slide__mobile-peek {
+    animation: none !important;
+    transform: none !important;
   }
 
   .reveal-block {

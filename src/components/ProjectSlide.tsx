@@ -12,6 +12,8 @@ interface ProjectSlideProps {
   isActive: boolean;
   shouldLoad?: boolean;
   reducedMotion: boolean;
+  nextProject?: ReelProject | null;
+  showMobilePeek?: boolean;
   mediaWrapRef?: React.Ref<HTMLDivElement>;
   hudRef?: React.Ref<HTMLDivElement>;
 }
@@ -23,6 +25,8 @@ export function ProjectSlide({
   isActive,
   shouldLoad = false,
   reducedMotion,
+  nextProject = null,
+  showMobilePeek = false,
   mediaWrapRef,
   hudRef,
 }: ProjectSlideProps) {
@@ -82,7 +86,7 @@ export function ProjectSlide({
             className="project-slide__image"
             src={staticImage}
             alt={`${project.title} 대표 화면`}
-            loading="lazy"
+            loading={index === 0 ? 'eager' : 'lazy'}
           />
         ) : (
           <div
@@ -150,6 +154,45 @@ export function ProjectSlide({
           <strong>{index + 1}</strong> / {total}
         </div>
       </div>
+
+      {/* prefers-reduced-motion: peek 대신 정지 상태의 작은 화살표 (마지막 슬라이드 제외) */}
+      {reducedMotion && index < total - 1 && (
+        <div className="project-slide__reduced-arrow" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3.5 6L8 10.5L12.5 6"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      )}
+
+      {/* 모바일 선형 슬라이드용 하단 peek 스트립 (마지막 슬라이드 제외) */}
+      {!reducedMotion && showMobilePeek && nextProject && index < total - 1 && (
+        <div
+          className="project-slide__mobile-peek"
+          style={{ backgroundColor: nextProject.placeholderTone }}
+          aria-hidden="true"
+        >
+          {(nextProject.poster ?? nextProject.image) && (
+            <img
+              src={nextProject.poster ?? nextProject.image ?? undefined}
+              alt=""
+              className="project-slide__mobile-peek-img"
+            />
+          )}
+          <div className="project-slide__mobile-peek-scrim" />
+        </div>
+      )}
     </article>
   );
 }

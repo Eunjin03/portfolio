@@ -42,6 +42,9 @@ function easeOutCubic(x: number) {
 }
 
 const HERO_SCROLL_MULTIPLIER = 1.35; // <= 1.5x viewport height
+const PEEK_IDLE_MS = 4000;
+const SETTLED_NONE = -2;
+const SETTLED_HERO = -1;
 
 export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
   const { scrollTo, isNavScrolling } = useSmoothScroll();
@@ -50,12 +53,12 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
   const quoteShellRef = useRef<HTMLDivElement | null>(null);
   const citationRef = useRef<HTMLParagraphElement | null>(null);
   const identityRef = useRef<HTMLDivElement | null>(null);
-  const scrollHintRef = useRef<HTMLAnchorElement | null>(null);
   const feTurbRef = useRef<SVGFETurbulenceElement | null>(null);
   const feDispRef = useRef<SVGFEDisplacementMapElement | null>(null);
   const charElsRef = useRef<(HTMLSpanElement | null)[]>([]);
 
   const slideLayerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const peekInnerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const slideMediaRefs = useRef<(HTMLDivElement | null)[]>([]);
   const slideHudRefs = useRef<(HTMLDivElement | null)[]>([]);
   const linearSlideRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -67,8 +70,16 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(-1);
   const [stageInView, setStageInView] = useState(true);
+  const [peekNextIndex, setPeekNextIndex] = useState(-1);
 
   const typingCompletedRef = useRef(false);
+  const activeSlideIndexRef = useRef(-1);
+  const settledSlideRef = useRef(SETTLED_HERO);
+  const stageInViewRef = useRef(true);
+  const peekTimerRef = useRef<number>(0);
+
+  activeSlideIndexRef.current = activeSlideIndex;
+  stageInViewRef.current = stageInView;
 
   const totalProjects = projects.length;
   const firstProject = projects[0];
@@ -228,12 +239,6 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
         setCursorVisible(false);
       }
 
-      if (scrollHintRef.current) {
-        const hintOpacity = clamp(1 - p / 0.14, 0, 1);
-        scrollHintRef.current.style.opacity = hintOpacity.toFixed(3);
-        scrollHintRef.current.style.pointerEvents = hintOpacity > 0.05 ? 'auto' : 'none';
-      }
-
       const w = clamp(p / 0.86, 0, 1);
       const amp = 13 * Math.pow(w, 0.72);
       const blurPx = 20 * Math.pow(w, 1.4);
@@ -333,6 +338,7 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
       if (!desktopReelMode) {
         const heroP = clamp(scrolledPx / heroDist, 0, 1);
         applyHeroProgress(heroP, 0);
+        settledSlideRef.current = heroP <= 0.02 ? SETTLED_HERO : SETTLED_NONE;
         if (heroP > 0.35 && scrolledPx < totalTravel + vh * 0.4) {
           setActiveSlideIndex((prev) => (prev <= 0 ? 0 : prev));
         } else if (heroP <= 0.35) {
@@ -387,6 +393,22 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
         const rawIdx = reelTravel / reelStep;
         setActiveSlideIndex(clamp(Math.round(rawIdx), 0, totalProjects - 1));
       }
+
+      // 현재 어떤 화면(메인 표지 -1 또는 릴 0..N-2)에 정착했는지 기록 (마지막 슬라이드는 peek 제외)
+      let settled = SETTLED_NONE;
+      if (heroP <= 0.02) {
+        settled = SETTLED_HERO;
+      } else if (heroP >= 0.97 && (segProgresses[1] ?? 0) <= 0.02) {
+        settled = 0;
+      } else {
+        for (let k = 1; k < totalProjects - 1; k += 1) {
+          if (segProgresses[k] >= 0.97 && (segProgresses[k + 1] ?? 0) <= 0.02) {
+            settled = k;
+            break;
+          }
+        }
+      }
+      settledSlideRef.current = settled;
 
       // 30% 자동 완성 스크롤 (실제 사용자 휠/키보드 스크롤 시에만 동작 — 헤더 네비게이션 이동은 방해하지 않음)
       window.clearTimeout(snapTimer);
@@ -490,18 +512,142 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
     return () => observer.disconnect();
   }, [isMobile, reducedMotion, totalProjects]);
 
-  const handleScrollHintClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    scrollTo('#projects');
-  };
+  // 4초간 스크롤이 없을 때만 하단 peek 애니메이션 시작, 스크롤 시작 시 즉시 정지 (메인 표지 포함, 마지막 화면 제외)
+  useEffect(() => {
+    const clearPeekDomNow = () => {
+      slideLayerRefs.current[0]?.classList.remove('reel-layer--peeking');
+      peekInnerRefs.current.forEach((el) => {
+        el?.classList.remove('reel-layer__peek-inner--active');
+      });
+    };
+
+    const stopPeekNow = () => {
+      window.clearTimeout(peekTimerRef.current);
+      peekTimerRef.current = 0;
+      clearPeekDomNow();
+      setPeekNextIndex((prev) => (prev === -1 ? prev : -1));
+    };
+
+    if (reducedMotion || totalProjects <= 0) {
+      stopPeekNow();
+      return;
+    }
+
+    const resolvePeekTarget = () => {
+      if (!stageInViewRef.current || isNavScrolling()) return -1;
+      const currentSlide = isMobile
+        ? settledSlideRef.current === SETTLED_HERO
+          ? SETTLED_HERO
+          : activeSlideIndexRef.current
+        : settledSlideRef.current;
+
+      if (currentSlide >= SETTLED_HERO && currentSlide < totalProjects - 1) {
+        return currentSlide + 1;
+      }
+      return -1;
+    };
+
+    const schedulePeek = () => {
+      window.clearTimeout(peekTimerRef.current);
+      peekTimerRef.current = window.setTimeout(() => {
+        const target = resolvePeekTarget();
+        if (target >= 0) {
+          setPeekNextIndex(target);
+        }
+      }, PEEK_IDLE_MS);
+    };
+
+    const onScrollActivity = () => {
+      stopPeekNow();
+      schedulePeek();
+    };
+
+    const onKeyActivity = (e: KeyboardEvent) => {
+      if (
+        [
+          'ArrowDown',
+          'ArrowUp',
+          'PageDown',
+          'PageUp',
+          'Space',
+          ' ',
+          'Home',
+          'End',
+        ].includes(e.key)
+      ) {
+        onScrollActivity();
+      }
+    };
+
+    window.addEventListener('scroll', onScrollActivity, { passive: true });
+    window.addEventListener('wheel', onScrollActivity, { passive: true });
+    window.addEventListener('touchstart', onScrollActivity, { passive: true });
+    window.addEventListener('touchmove', onScrollActivity, { passive: true });
+    window.addEventListener('keydown', onKeyActivity, { passive: true });
+
+    // 초기 정착 상태(메인 표지 포함)에서도 4초 대기 타이머 시작
+    schedulePeek();
+
+    return () => {
+      window.removeEventListener('scroll', onScrollActivity);
+      window.removeEventListener('wheel', onScrollActivity);
+      window.removeEventListener('touchstart', onScrollActivity);
+      window.removeEventListener('touchmove', onScrollActivity);
+      window.removeEventListener('keydown', onKeyActivity);
+      stopPeekNow();
+    };
+  }, [isMobile, reducedMotion, totalProjects, isNavScrolling]);
+
+  // 슬라이드 전환 또는 스테이지 이탈 시 peek 상태 동기화
+  useEffect(() => {
+    window.clearTimeout(peekTimerRef.current);
+    peekTimerRef.current = 0;
+    slideLayerRefs.current[0]?.classList.remove('reel-layer--peeking');
+    peekInnerRefs.current.forEach((el) => {
+      el?.classList.remove('reel-layer__peek-inner--active');
+    });
+    setPeekNextIndex(-1);
+
+    if (
+      reducedMotion ||
+      !stageInView ||
+      activeSlideIndex >= totalProjects - 1
+    ) {
+      return;
+    }
+
+    peekTimerRef.current = window.setTimeout(() => {
+      if (!stageInViewRef.current || isNavScrolling()) return;
+      const currentSlide = isMobile
+        ? settledSlideRef.current === SETTLED_HERO
+          ? SETTLED_HERO
+          : activeSlideIndexRef.current
+        : settledSlideRef.current;
+
+      if (currentSlide >= SETTLED_HERO && currentSlide < totalProjects - 1) {
+        setPeekNextIndex(currentSlide + 1);
+      }
+    }, PEEK_IDLE_MS);
+
+    return () => {
+      window.clearTimeout(peekTimerRef.current);
+      peekTimerRef.current = 0;
+    };
+  }, [activeSlideIndex, stageInView, isMobile, reducedMotion, totalProjects, isNavScrolling]);
 
   const handleJumpToSlide = (targetIdx: number) => {
     const stage = stageRef.current;
     if (!stage) return;
+    window.clearTimeout(peekTimerRef.current);
+    slideLayerRefs.current[0]?.classList.remove('reel-layer--peeking');
+    peekInnerRefs.current.forEach((el) => {
+      el?.classList.remove('reel-layer__peek-inner--active');
+    });
+    setPeekNextIndex(-1);
     const vh = window.innerHeight || 1;
     const stageTop = stage.getBoundingClientRect().top + window.scrollY;
     const targetY = stageTop + vh * HERO_SCROLL_MULTIPLIER + targetIdx * vh;
-    scrollTo(targetY, { duration: 0.8 });
+    scrollTo(targetY, { duration: 0.8, lockAutoScroll: true });
   };
 
   const lastVisibleCharIndex = useMemo(() => {
@@ -633,18 +779,28 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
               </div>
             </div>
 
-            <a
-              ref={scrollHintRef}
-              href="#projects"
-              className="hero-scroll-hint"
-              onClick={handleScrollHintClick}
-            >
-              <span>{hero.scrollHint}</span>
-              <span className="hero-scroll-hint__line" aria-hidden="true" />
-            </a>
+            {reducedMotion && (
+              <div className="hero-reduced-arrow" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3.5 6L8 10.5L12.5 6"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            )}
           </div>
 
-          {/* Slide 0 (BTMS): Crossfades from below during Hero wave */}
+          {/* Slide 0 (BTMS): Crossfades from below during Hero wave + peeks up on Hero Cover */}
           <div
             id={reducedMotion ? 'projects' : undefined}
             ref={(el) => {
@@ -652,22 +808,33 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
             }}
             className={`reel-layer reel-layer--first${
               activeSlideIndex === 0 ? ' reel-layer--active' : ''
-            }`}
+            }${peekNextIndex === 0 ? ' reel-layer--peeking' : ''}`}
           >
-            <ProjectSlide
-              project={firstProject}
-              index={0}
-              total={totalProjects}
-              isActive={stageInView && activeSlideIndex === 0}
-              shouldLoad={activeSlideIndex >= 0}
-              reducedMotion={reducedMotion}
-              mediaWrapRef={(el) => {
-                slideMediaRefs.current[0] = el;
+            <div
+              ref={(el) => {
+                peekInnerRefs.current[0] = el;
               }}
-              hudRef={(el) => {
-                slideHudRefs.current[0] = el;
-              }}
-            />
+              className={`reel-layer__peek-inner${
+                peekNextIndex === 0 ? ' reel-layer__peek-inner--active' : ''
+              }`}
+            >
+              <ProjectSlide
+                project={firstProject}
+                index={0}
+                total={totalProjects}
+                isActive={stageInView && activeSlideIndex === 0}
+                shouldLoad={activeSlideIndex >= 0 || peekNextIndex === 0}
+                reducedMotion={reducedMotion}
+                nextProject={projects[1] ?? null}
+                showMobilePeek={isMobile && peekNextIndex === 1}
+                mediaWrapRef={(el) => {
+                  slideMediaRefs.current[0] = el;
+                }}
+                hudRef={(el) => {
+                  slideHudRefs.current[0] = el;
+                }}
+              />
+            </div>
           </div>
 
           {/* Desktop Covering Reel Slides (2/6..6/6) */}
@@ -678,6 +845,7 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
               const isActive = stageInView && activeSlideIndex === idx;
               const shouldLoad =
                 activeSlideIndex >= 0 && Math.abs(activeSlideIndex - idx) <= 1;
+              const isPeeking = peekNextIndex === idx;
 
               return (
                 <div
@@ -690,44 +858,89 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
                   }`}
                   style={{ zIndex: 4 + idx }}
                 >
-                  <ProjectSlide
-                    project={project}
-                    index={idx}
-                    total={totalProjects}
-                    isActive={isActive}
-                    shouldLoad={shouldLoad}
-                    reducedMotion={reducedMotion}
-                    mediaWrapRef={(el) => {
-                      slideMediaRefs.current[idx] = el;
+                  <div
+                    ref={(el) => {
+                      peekInnerRefs.current[idx] = el;
                     }}
-                    hudRef={(el) => {
-                      slideHudRefs.current[idx] = el;
-                    }}
-                  />
+                    className={`reel-layer__peek-inner${
+                      isPeeking ? ' reel-layer__peek-inner--active' : ''
+                    }`}
+                  >
+                    <ProjectSlide
+                      project={project}
+                      index={idx}
+                      total={totalProjects}
+                      isActive={isActive}
+                      shouldLoad={shouldLoad}
+                      reducedMotion={reducedMotion}
+                      mediaWrapRef={(el) => {
+                        slideMediaRefs.current[idx] = el;
+                      }}
+                      hudRef={(el) => {
+                        slideHudRefs.current[idx] = el;
+                      }}
+                    />
+                  </div>
                 </div>
               );
             })}
 
-          {!isMobile && !reducedMotion && activeSlideIndex >= 0 && (
+          {!isMobile && !reducedMotion && (
             <div
-              className="reel-dots"
+              className={`reel-thumbs${
+                activeSlideIndex >= 0 ? ' reel-thumbs--visible' : ''
+              }`}
               role="tablist"
-              aria-label="프로젝트 슬라이드 이동"
+              aria-label="프로젝트 대표사진 미리보기 및 이동"
+              aria-hidden={activeSlideIndex < 0}
               data-cursor-theme="dark"
             >
-              {projects.map((project, idx) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeSlideIndex === idx}
-                  aria-label={`${idx + 1}번째 프로젝트: ${project.title}`}
-                  className={`reel-dots__btn${
-                    activeSlideIndex === idx ? ' reel-dots__btn--active' : ''
-                  }`}
-                  onClick={() => handleJumpToSlide(idx)}
-                />
-              ))}
+              {projects.map((project, idx) => {
+                const thumbSrc = project.poster ?? project.image;
+                const isSelected = activeSlideIndex === idx;
+                const imgClass = [
+                  'reel-thumbs__img',
+                  project.portrait ? 'reel-thumbs__img--portrait' : '',
+                  project.trimLetterbox ? 'reel-thumbs__img--trim' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="tab"
+                    tabIndex={activeSlideIndex >= 0 ? 0 : -1}
+                    aria-selected={isSelected}
+                    aria-label={`${idx + 1}번째 프로젝트: ${project.title}`}
+                    className={`reel-thumbs__item${
+                      isSelected ? ' reel-thumbs__item--active' : ''
+                    }`}
+                    onClick={() => handleJumpToSlide(idx)}
+                  >
+                    <span className="reel-thumbs__label">{project.title}</span>
+                    <span
+                      className="reel-thumbs__frame"
+                      style={{ backgroundColor: project.placeholderTone }}
+                    >
+                      {thumbSrc ? (
+                        <img
+                          src={thumbSrc}
+                          alt=""
+                          className={imgClass}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="reel-thumbs__fallback">
+                          {project.title}
+                        </span>
+                      )}
+                      <span className="reel-thumbs__veil" aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -754,6 +967,8 @@ export function HeroReelStage({ hero, owner, projects }: HeroReelStageProps) {
                   isActive={activeSlideIndex === idx}
                   shouldLoad={true}
                   reducedMotion={reducedMotion}
+                  nextProject={projects[idx + 1] ?? null}
+                  showMobilePeek={isMobile && peekNextIndex === idx + 1}
                 />
               </div>
             );
