@@ -2,34 +2,52 @@
   "career": [
     {
       "period": "2026.08 — 현재",
+      "employmentType": "정규직",
       "organization": "(주)비티엠써비스",
       "role": "시스템사업부 사원",
+      "summary": "고객사 네트워크 인프라 점검 및 L2/L3·방화벽 구성 업무 수행",
       "details": [
         "고객사 네트워크 장비(Cisco Switch, Fortigate, HPE-AP, Aruba PoE Switch) 정기점검",
-        "Cisco Switch(L2, L3), Fortigate  활용 네트워크 구성"
-      ]
+        "Cisco Switch(L2, L3), Fortigate 활용 네트워크 구성"
+      ],
+      "projectSlug": null
     },
     {
       "period": "2026.05 — 2026.07",
+      "employmentType": "인턴",
       "organization": "(주)비티엠써비스",
       "role": "시스템사업부 인턴",
-      "details": ["네트워크 기본 교육"]
+      "summary": "사내 시스템·네트워크 기본 교육 이수",
+      "details": ["네트워크 기본 교육"],
+      "projectSlug": null
     },
     {
       "period": "2025.10 — 2026.04",
+      "employmentType": "인턴",
       "organization": "(주)비티엠써비스",
       "role": "경영지원부 인턴",
+      "summary": "사내 인사관리 웹서비스(BTMS) 기획·풀스택 개발·운영 및 인사·재무 업무 지원",
       "details": [
-        "사내 근로계약 웹서비스 기획·개발 및 운영",
+        "사내 근로계약 웹서비스(BTMS) 기획·개발 및 실운영 도입",
         "인사 서류·입사자 그룹웨어 등록·근로계약서 관리 등 인사 업무 보조",
         "수입지출명세서·관리비 부과 내역서·법인카드 내역 정리 등 재무 업무 보조"
-      ]
-    },
+      ],
+      "projectSlug": "btms",
+      "projectLabel": "BTMS Management Solution"
+    }
+  ],
+  "education": [
     {
       "period": "2022.03 — 2026.08",
+      "degree": "학사",
       "organization": "광운대학교",
-      "role": "인공지능융합대학 소프트웨어학부 소프트웨어전공",
-      "details": ["학사 과정 이수 및 졸업작품 MOABA 개발·배포"]
+      "major": "인공지능융합대학 소프트웨어학부 소프트웨어전공",
+      "details": [
+        "소프트웨어전공 학사 과정 이수",
+        "졸업작품 MOABA (AI 실시간 브레인스토밍 웹서비스) 개발·배포"
+      ],
+      "projectSlug": "moaba",
+      "projectLabel": "MOABA"
     }
   ],
   "certifications": [
@@ -44,25 +62,30 @@
       "title": "9th UMC PM DAY 기획 우수상",
       "organizer": "University MakeUs Challenger",
       "date": "2025.11",
-      "note": "AI 개인 비서 iOS 앱 TAMINGO! 기획"
+      "note": "AI 개인 비서 iOS 앱 TAMINGO! 기획",
+      "projectSlug": "tamingo"
     },
     {
       "title": "XRPL KOREA 블록체인 해커톤: DE-BUTHON 최우수상",
       "organizer": "XRP Ledger Korea · De-Butler",
       "date": "2025.03",
-      "note": "Web3·NFT 자료 공유 플랫폼 XRPedia"
+      "note": "Web3·NFT 자료 공유 플랫폼 XRPedia",
+      "projectSlug": "xrpedia"
     },
     {
       "title": "7th UMC Hackathon 우수상",
       "organizer": "NE(O)RDINARY · UMC",
       "date": "2025.01",
-      "note": "몰입형 새벽 작업 플랫폼 In2the"
+      "note": "몰입형 새벽 작업 플랫폼 In2the",
+      "projectSlug": null,
+      "externalUrl": "https://app.notion.com/p/eunjin03/178ffc6c8c658027a1abfb8246270337"
     },
     {
-      "title": "창의창작 멘토링 아이디어톤 CREATIVE IDEA(우수상)",
+      "title": "창의창작 멘토링 아이디어톤 CREATIVE IDEA (우수상)",
       "organizer": "스마일게이트 희망스튜디오",
       "date": "2023.07",
-      "note": "ChatGPT·아두이노 기반 우리 동네 안전지킴이"
+      "note": "ChatGPT·아두이노 기반 우리 동네 안전지킴이",
+      "projectSlug": null
     }
   ]
 }

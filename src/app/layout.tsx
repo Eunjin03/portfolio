@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { getSiteContent } from '@/lib/content';
-import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
-import { CanolaFieldBackground } from '@/components/CanolaFieldBackground';
-import { CanolaCursor } from '@/components/CanolaCursor';
-import { ChapterScrollManager } from '@/components/ChapterScrollManager';
-import { SiteHeader } from '@/components/SiteHeader';
+import { ProjectTransitionProvider } from '@/lib/projectTransition';
 import './globals.css';
 
 const site = getSiteContent();
@@ -15,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FEFEFC',
+  themeColor: '#FAFBFB',
   width: 'device-width',
   initialScale: 1,
 };
@@ -29,26 +25,22 @@ export default function RootLayout({
     <html lang="ko">
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        />
         <noscript>
-          <style>{`.quote-char, .hero-citation, .hero-identity, .reel-layer, .reveal-block { opacity: 1 !important; transform: none !important; } .reel-layer { position: relative !important; }`}</style>
+          <style>{`.reveal-block { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
       </head>
       <body>
-        <SmoothScrollProvider>
-          <CanolaFieldBackground />
-          <CanolaCursor />
-          <ChapterScrollManager />
-          <SiteHeader
-            name={site.owner.name}
-            nameEn={site.owner.nameEn}
-            nav={site.nav}
-          />
-          <div className="site-shell">{children}</div>
-        </SmoothScrollProvider>
+        <ProjectTransitionProvider>{children}</ProjectTransitionProvider>
       </body>
     </html>
   );

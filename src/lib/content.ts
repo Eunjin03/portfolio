@@ -11,38 +11,36 @@ export type ServiceFontKey =
   | 'nanum-square-neo'
   | 'pretendard';
 
-export interface ProjectTheme {
-  color: string;
-  buttonText: string;
-  fontKey: ServiceFontKey;
-  fontFamily: string;
-  darkOnVideo?: boolean;
-}
+export type ProjectCategory = 'featured' | 'side';
+export type ProjectRole = 'Frontend' | 'Full Stack' | 'PM' | 'Design';
 
 export interface NavItem {
   id: string;
   label: string;
   href: string;
+  isAccent?: boolean;
 }
 
-export interface StatementPart {
-  text: string;
-  href?: string;
-  projectId?: string;
-}
-
-export interface AboutStatement {
-  parts: StatementPart[];
-}
-
-export interface StackBadgeItem {
-  name: string;
-  badgeUrl: string;
-}
-
-export interface StackCategoryGroup {
+export interface KeyExperienceItem {
+  number: string;
   category: string;
-  items: StackBadgeItem[];
+  title: string;
+  description: string;
+  projectLabel: string;
+  projectSlug: string;
+  previewImage: string;
+  brandColor: string;
+}
+
+export interface SkillItem {
+  name: string;
+  icon: string;
+  filterKey: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: SkillItem[];
 }
 
 export interface SiteContent {
@@ -53,92 +51,119 @@ export interface SiteContent {
   owner: {
     name: string;
     nameEn: string;
-    brand: string;
     role: string;
     email: string;
-    phone?: string;
     github: string;
     velog: string;
     notion: string;
+    profileImage?: string | null;
+    currentSummary: string;
+    careerHighlights: string[];
+    coreKeywords: string[];
   };
   nav: NavItem[];
-  hero: {
-    quote: string;
-    highlight: string;
-    citation: string;
-    scrollHint: string;
+  landing: {
+    eyebrow: string;
+    sloganLine1: string;
+    sloganLine2: string;
+    intro: string;
+    subPrinciples: string[];
+    primaryCta: string;
+    secondaryCta: string;
   };
-  about: {
-    heading: string;
-    statements: AboutStatement[];
-    stack: {
-      core: StackCategoryGroup[];
-      experienced: StackCategoryGroup[];
-    };
+  keyExperiences: KeyExperienceItem[];
+  skills: {
+    core: SkillGroup[];
+    experienced: SkillGroup[];
   };
-  closing: {
-    message: string;
-    subMessage: string;
-    ctaLabel: string;
+  contact: {
+    mainCopyLine1: string;
+    mainCopyLine2: string;
+    subCopyLine1: string;
+    subCopyLine2: string;
+    emailCta: string;
   };
 }
 
-export interface ReelProject {
-  id: string;
+export interface ProjectGalleryItem {
+  type: 'image' | 'video';
+  src: string;
+  poster?: string;
+  caption: string;
+}
+
+export interface ProjectContributionGroup {
+  area: string;
+  items: string[];
+}
+
+export interface ProjectCaseStudyItem {
   title: string;
-  description: string;
-  tags: string[];
-  notionUrl: string;
-  video: string | null;
-  image: string | null;
-  poster: string | null;
-  portrait?: boolean;
-  trimLetterbox?: boolean;
-  placeholderTone: string;
-  theme: ProjectTheme;
+  problem: string;
+  analysis: string;
+  solution: string;
+  result: string;
 }
 
-export interface FeaturedProject {
+export interface ProjectItem {
+  slug: string;
   id: string;
+  featured: boolean;
+  category: ProjectCategory;
   shortTitle: string;
   title: string;
-  description: string;
-  tags: string[];
-  thumbnail: string;
-  video?: string | null;
-  portrait?: boolean;
-  trimLetterbox?: boolean;
-  notionUrl: string;
-  serviceUrl?: string | null;
-  githubUrl?: string | null;
+  subtitle: string;
+  summary: string;
+  roles: ProjectRole[];
+  roleDisplay: string;
   period: string;
   team: string;
-  role: string;
-  overview: string;
-  highlights: string[];
-  theme: ProjectTheme;
-}
-
-export interface SideProject {
-  id: string;
-  title: string;
-  description: string;
-  notionUrl: string;
-  fontKey?: ServiceFontKey;
-  fontFamily?: string;
-}
-
-export interface ProjectsContent {
-  reel: ReelProject[];
-  featured: FeaturedProject[];
-  side: SideProject[];
+  thumbnail: string | null;
+  poster: string | null;
+  video: string | null;
+  portrait?: boolean;
+  trimLetterbox?: boolean;
+  brandColor: string;
+  buttonText: string;
+  brandFont: string;
+  fontKey: ServiceFontKey;
+  techStack: string[];
+  gallery?: ProjectGalleryItem[];
+  overview?: string;
+  background?: {
+    context: string;
+    problems: string[];
+    goal: string;
+  };
+  contributions?: ProjectContributionGroup[];
+  caseStudies?: ProjectCaseStudyItem[];
+  results?: string[];
+  links: {
+    notion: string | null;
+    github: string | null;
+    service: string | null;
+  };
 }
 
 export interface CareerEntry {
   period: string;
+  employmentType: string;
   organization: string;
   role: string;
+  summary: string;
   details: string[];
+  projectSlug?: string | null;
+  projectLabel?: string;
+}
+
+export interface EducationEntry {
+  period: string;
+  degree: string;
+  organization: string;
+  major: string;
+  details: string[];
+  projectSlug?: string | null;
+  projectLabel?: string;
 }
 
 export interface CertificationEntry {
@@ -152,10 +177,13 @@ export interface AwardEntry {
   organizer: string;
   date: string;
   note: string;
+  projectSlug?: string | null;
+  externalUrl?: string | null;
 }
 
 export interface CareerContent {
   career: CareerEntry[];
+  education: EducationEntry[];
   certifications: CertificationEntry[];
   awards: AwardEntry[];
 }
@@ -165,6 +193,8 @@ export interface ActivityEntry {
   period: string;
   role: string;
   description: string;
+  projectSlug?: string | null;
+  externalUrl?: string | null;
 }
 
 export interface ActivitiesContent {
@@ -175,8 +205,33 @@ export function getSiteContent(): SiteContent {
   return siteData as SiteContent;
 }
 
-export function getProjectsContent(): ProjectsContent {
-  return projectsData as ProjectsContent;
+export function getAllProjects(): ProjectItem[] {
+  return (projectsData as { projects: ProjectItem[] }).projects;
+}
+
+export function getFeaturedProjects(): ProjectItem[] {
+  return getAllProjects().filter((p) => p.featured);
+}
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  const normalized = slug === 'bread' ? 'bbangbeomdae' : slug;
+  return getAllProjects().find((p) => p.slug === normalized || p.id === normalized);
+}
+
+export function getAdjacentFeaturedProjects(slug: string): {
+  prev: ProjectItem | null;
+  next: ProjectItem | null;
+  index: number;
+  total: number;
+} {
+  const featured = getFeaturedProjects();
+  const idx = featured.findIndex((p) => p.slug === slug);
+  if (idx < 0) {
+    return { prev: null, next: null, index: 0, total: featured.length };
+  }
+  const prev = featured[(idx - 1 + featured.length) % featured.length] ?? null;
+  const next = featured[(idx + 1) % featured.length] ?? null;
+  return { prev, next, index: idx + 1, total: featured.length };
 }
 
 export function getCareerContent(): CareerContent {

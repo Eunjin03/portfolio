@@ -1,30 +1,44 @@
 import {
   getActivitiesContent,
+  getAllProjects,
   getCareerContent,
-  getProjectsContent,
+  getFeaturedProjects,
   getSiteContent,
 } from '@/lib/content';
-import { HeroReelStage } from '@/components/HeroReelStage';
-import { AboutSection } from '@/components/AboutSection';
-import { CareerSection } from '@/components/CareerSection';
+import { SiteHeader } from '@/components/SiteHeader';
+import { LandingSection } from '@/components/LandingSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
+import { ExperienceSection } from '@/components/ExperienceSection';
+import { SkillsSection } from '@/components/SkillsSection';
 import { ActivitiesSection } from '@/components/ActivitiesSection';
-import { ClosingSection } from '@/components/ClosingSection';
+import { ContactSection } from '@/components/ContactSection';
 
 export default function HomePage() {
   const site = getSiteContent();
-  const projects = getProjectsContent();
+  const allProjects = getAllProjects();
+  const featuredProjects = getFeaturedProjects();
   const career = getCareerContent();
   const activities = getActivitiesContent();
 
   return (
-    <main>
-      <HeroReelStage hero={site.hero} owner={site.owner} projects={projects.reel} />
-      <AboutSection about={site.about} owner={site.owner} />
-      <CareerSection data={career} />
-      <ProjectsSection featured={projects.featured} side={projects.side} />
-      <ActivitiesSection items={activities.items} />
-      <ClosingSection closing={site.closing} owner={site.owner} />
-    </main>
+    <>
+      <SiteHeader
+        name={site.owner.name}
+        nameEn={site.owner.nameEn}
+        nav={site.nav}
+      />
+      <main id="top" className="main-page">
+        <LandingSection site={site} featuredProjects={featuredProjects} />
+        <ProjectsSection projects={allProjects} />
+        <ExperienceSection data={career} />
+        <SkillsSection skills={site.skills} />
+        <ActivitiesSection
+          awards={career.awards}
+          certifications={career.certifications}
+          activities={activities.items}
+        />
+      </main>
+      <ContactSection contact={site.contact} owner={site.owner} />
+    </>
   );
 }

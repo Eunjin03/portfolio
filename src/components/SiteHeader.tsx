@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import type { NavItem } from "@/lib/content";
-import { useSmoothScroll } from "./SmoothScrollProvider";
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import type { NavItem } from '@/lib/content';
 
 interface SiteHeaderProps {
   name: string;
@@ -10,108 +10,164 @@ interface SiteHeaderProps {
   nav: NavItem[];
 }
 
-type HeaderMode = "top" | "over-video" | "light-scrolled";
-
 export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
-  const { scrollTo } = useSmoothScroll();
-  const [mode, setMode] = useState<HeaderMode>("top");
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>('about');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const syncHeaderMode = () => {
-      const aboutEl = document.getElementById("about");
-      const headerH = window.innerWidth <= 768 ? 60 : 68;
-      const vh = window.innerHeight || 1;
-      const scrollY = window.scrollY;
-
-      if (aboutEl) {
-        const aboutTop = aboutEl.getBoundingClientRect().top;
-        if (aboutTop <= headerH + 4) {
-          setMode("light-scrolled");
-          return;
-        }
-      }
-
-      // Hero 인용문이 사라지고 첫 번째 프로젝트 영상(BTMS)이 올라와 화면을 채우기 시작하는 구간
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      const projectsAnchor = document.getElementById("projects");
-
-      if (reduced && projectsAnchor) {
-        if (projectsAnchor.getBoundingClientRect().top <= headerH + 4) {
-          setMode("over-video");
-          return;
-        }
-      } else if (scrollY >= vh * 0.85) {
-        setMode("over-video");
-        return;
-      }
-
-      setMode("top");
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
     };
-
-    syncHeaderMode();
-    window.addEventListener("scroll", syncHeaderMode, { passive: true });
-    window.addEventListener("resize", syncHeaderMode, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", syncHeaderMode);
-      window.removeEventListener("resize", syncHeaderMode);
-    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleLinkClick = (
+  useEffect(() => {
+    const sectionIds = nav.map((item) => item.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-22% 0px -60% 0px',
+        threshold: 0,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [nav]);
+
+  // Close mobile drawer on Escape or resize to desktop
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 768) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileOpen]);
+
+  const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
+    id: string
   ) => {
-    if (!href.startsWith("#")) return;
-    const targetExists =
-      href === "#top" || Boolean(document.querySelector(href));
-    if (!targetExists) {
-      e.preventDefault();
-      return;
-    }
+    if (!href.startsWith('#')) return;
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
     e.preventDefault();
-    scrollTo(href);
+    setMobileOpen(false);
+    setActiveId(id);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const modeClass =
-    mode === "over-video"
-      ? " site-header--over-video"
-      : mode === "light-scrolled"
-        ? " site-header--scrolled"
-        : "";
-
   return (
-    <header
-      className={`site-header${modeClass}`}
-      data-cursor-theme={mode === "over-video" ? "dark" : undefined}
-    >
+    <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="site-header__inner">
-        <a
-          href="#top"
+        <Link
+          href="/#about"
           className="site-header__brand"
-          onClick={(e) => handleLinkClick(e, "#top")}
+          onClick={(e) => handleNavClick(e, '#about', 'about')}
         >
-          <span className="site-header__brand-ko">{name}의 포트폴리오</span>
+          <span className="site-header__brand-ko">{name}</span>
           <span className="site-header__brand-sep" aria-hidden="true">
-            |
+            /
           </span>
           <span className="site-header__brand-en">{nameEn}</span>
-        </a>
+        </Link>
 
         <nav className="site-header__nav" aria-label="주 메뉴">
-          {nav.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className="site-header__link"
-              onClick={(e) => handleLinkClick(e, item.href)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {nav.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`site-header__link${
+                  isActive ? ' site-header__link--active' : ''
+                }${item.isAccent ? ' site-header__link--cta' : ''}`}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={(e) => handleNavClick(e, item.href, item.id)}
+              >
+                <span>{item.label}</span>
+                {item.isAccent && <span aria-hidden="true">↗</span>}
+              </a>
+            );
+          })}
         </nav>
+
+        <button
+          type="button"
+          className="site-header__menu-btn"
+          aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
+          onClick={() => setMobileOpen((prev) => !prev)}
+        >
+          {mobileOpen ? (
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M5 5L15 15M15 5L5 15"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
+        </button>
       </div>
+
+      {mobileOpen && (
+        <div id="mobile-nav-drawer" className="site-header__drawer">
+          <nav className="site-header__drawer-nav" aria-label="모바일 메뉴">
+            {nav.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`site-header__drawer-link${
+                  activeId === item.id ? ' site-header__drawer-link--active' : ''
+                }${item.isAccent ? ' site-header__drawer-link--cta' : ''}`}
+                onClick={(e) => handleNavClick(e, item.href, item.id)}
+              >
+                <span>{item.label}</span>
+                {item.isAccent && <span aria-hidden="true">↗</span>}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

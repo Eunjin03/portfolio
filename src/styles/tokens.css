@@ -1,62 +1,59 @@
 /* ==========================================================================
-   디자인 토큰 — 순백 종이 + 유채꽃 한 스푼
-   인용문 전용 PixelFull13, 나머지 전체 Pretendard (커서 토큰 유지)
+   오은진 포트폴리오 디자인 토큰 — From Planning to Product
+   Clean Off-White + Neutral Gray + Deep Teal Accent
    ========================================================================== */
 
-@font-face {
-  font-family: 'PixelFull13';
-  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612021131@13/13/PixelKkwakchan13.woff2')
-    format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* 배경 */
-  --bg-base: #FEFEFC;
-  --surface: rgba(255, 255, 255, 0.7);
-  --line: rgba(43, 42, 20, 0.08);
+  /* Color System */
+  --bg-base: #FAFBFB;
+  --surface: #FFFFFF;
+  --surface-secondary: #F1F4F4;
+  --text-primary: #171C1C;
+  --text-secondary: #505B5B;
+  --text-muted: #667373;
+  --border: #E2E7E7;
+  --border-strong: #CBD4D4;
 
-  /* 글자 */
-  --text: #2B2A14;
-  --text-sub: #6B6A3A;
+  --accent: #006B61;
+  --accent-hover: #00554D;
+  --accent-light: #E4F3F0;
+  --accent-border: #B8DFD9;
+
+  --dark: #101515;
+  --dark-surface: #182020;
+  --dark-border: rgba(255, 255, 255, 0.12);
   --text-on-dark: #FFFFFF;
+  --text-on-dark-sub: rgba(255, 255, 255, 0.72);
 
-  /* 유채꽃 노랑 (인용문 강조 단색, 배경 빛·꽃잎, 커서용 유지) */
-  --canola-300: #FFE45C;
-  --canola-500: #F7C600;
-  --canola-700: #B98200;
-  --canola-ink: #7A5600;
-
-  /* 커서 줄기·잎 전용 유지 */
-  --leaf-600: #6E9A3F;
-
-  /* 영상 구간 */
-  --veil: rgba(0, 0, 0, 0.6);
-
-  /* 마무리 푸터 (흰색 -> #FFF8D6 아주 옅은 한 줄, 초록 끝색 없음) */
-  --grad-end: linear-gradient(180deg, #FEFEFC 0%, #FFF8D6 100%);
-
-  /* 타이포그래피: 인용문만 PixelFull13, 이외 전부 Pretendard */
-  --font-quote: 'PixelFull13', 'Pretendard Variable', 'Pretendard', sans-serif;
+  /* Typography */
   --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system,
     BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-en: 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system,
+    BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 형태 & 간격 */
+  /* Layout & Spacing (4px / 8px base) */
   --header-height: 68px;
-  --container-max: 1100px;
-  --section-pad-y: 12vh;
-  --section-pad-x: 7vw;
-  --radius-btn: 6px;
-  --shadow-card-hover: 0 10px 30px rgba(43, 42, 20, 0.06);
+  --container-max: 1200px;
+  --grid-gap: 24px;
+  --section-gap: clamp(80px, 9vw, 120px);
+  --side-pad: clamp(20px, 4vw, 40px);
 
-  /* 모션 토큰 */
-  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --dur-fast: 0.2s;
-  --dur-base: 0.45s;
-  --dur-slow: 0.8s;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Elevation (restrained) */
+  --shadow-subtle: 0 1px 2px rgba(16, 21, 21, 0.04);
+  --shadow-hover: 0 12px 32px rgba(16, 21, 21, 0.08);
+  --shadow-float: 0 20px 48px rgba(16, 21, 21, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover: 200ms;
+  --dur-ui: 300ms;
+  --dur-reveal: 450ms;
+  --dur-transition: 700ms;
 
   color-scheme: light;
 }
