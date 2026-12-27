@@ -27,6 +27,9 @@ const DEFAULT_FILTERS: ProjectFilterState = {
 const STORAGE_FILTERS_KEY = 'eunjin:portfolio:filters';
 const STORAGE_SCROLL_KEY = 'eunjin:portfolio:returnScrollY';
 
+const VALID_CATEGORIES = new Set(['all', 'featured', 'side']);
+const VALID_ROLES = new Set(['all', 'Frontend', 'Full Stack', 'PM', 'Design']);
+
 interface ActiveTransition {
   project: ProjectItem;
   sourceRect: {
@@ -85,17 +88,42 @@ export function ProjectTransitionProvider({
   const safetyTimerRef = useRef<number>(0);
   const navTimerRef = useRef<number>(0);
 
-  // Hydrate saved filters from sessionStorage
+  // Hydrate filters from URL query params first, then sessionStorage fallback
   useEffect(() => {
     try {
-      const raw = window.sessionStorage.getItem(STORAGE_FILTERS_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<ProjectFilterState>;
+      const params = new URLSearchParams(window.location.search);
+      const qCat = params.get('category');
+      const qRole = params.get('role');
+      const qSkill = params.get('skill');
+
+      if (qCat || qRole || qSkill) {
         setFilters({
-          category: parsed.category ?? 'all',
-          role: parsed.role ?? 'all',
-          skill: parsed.skill ?? null,
+          category:
+            qCat && VALID_CATEGORIES.has(qCat)
+              ? (qCat as 'all' | ProjectCategory)
+              : 'all',
+          role:
+            qRole && VALID_ROLES.has(qRole)
+              ? (qRole as 'all' | ProjectRole)
+              : 'all',
+          skill: qSkill || null,
         });
+      } else {
+        const raw = window.sessionStorage.getItem(STORAGE_FILTERS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<ProjectFilterState>;
+          setFilters({
+            category:
+              parsed.category && VALID_CATEGORIES.has(parsed.category)
+                ? parsed.category
+                : 'all',
+            role:
+              parsed.role && VALID_ROLES.has(parsed.role)
+                ? parsed.role
+                : 'all',
+            skill: parsed.skill ?? null,
+          });
+        }
       }
     } catch {
       // Ignore storage access errors
@@ -104,15 +132,28 @@ export function ProjectTransitionProvider({
     }
   }, []);
 
-  // Persist filters whenever updated
+  // Persist filters in sessionStorage & sync URL query params on home page
   useEffect(() => {
     if (!filtersHydrated) return;
     try {
       window.sessionStorage.setItem(STORAGE_FILTERS_KEY, JSON.stringify(filters));
+      if (pathname === '/') {
+        const params = new URLSearchParams();
+        if (filters.category !== 'all') params.set('category', filters.category);
+        if (filters.role !== 'all') params.set('role', filters.role);
+        if (filters.skill) params.set('skill', filters.skill);
+        const query = params.toString();
+        const hash = window.location.hash;
+        const nextUrl = query ? `/?${query}${hash}` : `/${hash}`;
+        const currUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (nextUrl !== currUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      }
     } catch {
-      // Ignore storage access errors
+      // Ignore storage/history errors
     }
-  }, [filters, filtersHydrated]);
+  }, [filters, filtersHydrated, pathname]);
 
   // Restore scroll position when returning to home page
   useEffect(() => {
@@ -150,13 +191,12 @@ export function ProjectTransitionProvider({
 
     gsap.to([backdrop, card], {
       opacity: 0,
-      duration: 0.28,
+      duration: 0.26,
       ease: 'power2.out',
       onComplete: clearOverlay,
     });
   }, [clearOverlay]);
 
-  // Animate shared element expansion when transition state starts
   useEffect(() => {
     if (!transition || transition.expanded) return;
 
@@ -174,7 +214,7 @@ export function ProjectTransitionProvider({
       top: sourceRect.top,
       width: sourceRect.width,
       height: sourceRect.height,
-      borderRadius: 12,
+      borderRadius: 8,
       opacity: 1,
     });
 
@@ -191,7 +231,7 @@ export function ProjectTransitionProvider({
       backdrop,
       {
         opacity: 1,
-        duration: 0.34,
+        duration: 0.32,
         ease: 'power2.out',
       },
       0
@@ -203,18 +243,16 @@ export function ProjectTransitionProvider({
         width: vw,
         height: vh,
         borderRadius: 0,
-        duration: 0.56,
+        duration: 0.54,
         ease: 'power3.inOut',
       },
       0.04
     );
 
-    // Start route transition immediately alongside expansion for zero perceived wait
     navTimerRef.current = window.setTimeout(() => {
       router.push(`/projects/${project.slug}`);
     }, 80);
 
-    // Failsafe so overlay can never get stuck
     safetyTimerRef.current = window.setTimeout(() => {
       fadeOutOverlay();
     }, 1800);
@@ -240,7 +278,6 @@ export function ProjectTransitionProvider({
 
   const openProjectWithTransition = useCallback(
     (project: ProjectItem, sourceEl: HTMLElement | null) => {
-      // Persist current scroll position for smooth back-to-list restoration
       if (pathname === '/') {
         try {
           window.sessionStorage.setItem(
@@ -248,7 +285,7 @@ export function ProjectTransitionProvider({
             String(Math.round(window.scrollY))
           );
         } catch {
-          // Ignore storage access errors
+          // Ignore storage errors
         }
       }
 
@@ -278,8 +315,23 @@ export function ProjectTransitionProvider({
   );
 
   const returnToProjectList = useCallback(() => {
-    router.push('/');
-  }, [router]);
+    const params = new URLSearchParams();
+    if (filters.category !== 'all') params.set('category', filters.category);
+    if (filters.role !== 'all') params.set('role', filters.role);
+    if (filters.skill) params.set('skill', filters.skill);
+    const query = params.toString();
+
+    try {
+      if (window.sessionStorage.getItem(STORAGE_SCROLL_KEY) !== null) {
+        router.push(query ? `/?${query}` : '/', { scroll: false });
+        return;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    router.push(query ? `/?${query}#projects` : '/#projects');
+  }, [router, filters]);
 
   const resetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
@@ -293,7 +345,8 @@ export function ProjectTransitionProvider({
     });
     const el = document.getElementById('projects');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     }
   }, []);
 
@@ -317,17 +370,14 @@ export function ProjectTransitionProvider({
       {children}
 
       {transition && (
-        <div
-          className="project-transition-layer"
-          aria-hidden="true"
-        >
+        <div className="project-transition-layer" aria-hidden="true">
           <div
             ref={backdropRef}
             className="project-transition-layer__backdrop"
             style={{
               backgroundColor: transition.project.portrait
                 ? transition.project.brandColor
-                : '#101515',
+                : '#141717',
             }}
           />
           <div
@@ -337,14 +387,21 @@ export function ProjectTransitionProvider({
                 ? ' project-transition-layer__card--portrait'
                 : ''
             }${
+              transition.project.category === 'side'
+                ? ' project-transition-layer__card--side'
+                : ''
+            }${
               transition.project.trimLetterbox
                 ? ' project-transition-layer__card--trim'
                 : ''
             }`}
             style={{
-              backgroundColor: transition.project.portrait
-                ? transition.project.brandColor
-                : '#101515',
+              backgroundColor:
+                transition.project.category === 'side'
+                  ? '#EEF2F2'
+                  : transition.project.portrait
+                    ? transition.project.brandColor
+                    : '#141717',
             }}
           >
             {previewSrc && (

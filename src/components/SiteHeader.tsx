@@ -16,18 +16,15 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 16);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = nav.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
+    const elements = nav
+      .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
@@ -37,22 +34,17 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
         if (visible.length > 0) {
           setActiveId(visible[0].target.id);
         }
       },
-      {
-        rootMargin: '-22% 0px -60% 0px',
-        threshold: 0,
-      }
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [nav]);
 
-  // Close mobile drawer on Escape or resize to desktop
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -93,9 +85,6 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
           onClick={(e) => handleNavClick(e, '#about', 'about')}
         >
           <span className="site-header__brand-ko">{name}</span>
-          <span className="site-header__brand-sep" aria-hidden="true">
-            /
-          </span>
           <span className="site-header__brand-en">{nameEn}</span>
         </Link>
 
@@ -108,12 +97,11 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
                 href={item.href}
                 className={`site-header__link${
                   isActive ? ' site-header__link--active' : ''
-                }${item.isAccent ? ' site-header__link--cta' : ''}`}
+                }`}
                 aria-current={isActive ? 'location' : undefined}
                 onClick={(e) => handleNavClick(e, item.href, item.id)}
               >
-                <span>{item.label}</span>
-                {item.isAccent && <span aria-hidden="true">↗</span>}
+                {item.label}
               </a>
             );
           })}
@@ -132,7 +120,7 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
               <path
                 d="M5 5L15 15M15 5L5 15"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.75"
                 strokeLinecap="round"
               />
             </svg>
@@ -141,7 +129,7 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
               <path
                 d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.75"
                 strokeLinecap="round"
               />
             </svg>
@@ -158,11 +146,10 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
                 href={item.href}
                 className={`site-header__drawer-link${
                   activeId === item.id ? ' site-header__drawer-link--active' : ''
-                }${item.isAccent ? ' site-header__drawer-link--cta' : ''}`}
+                }`}
                 onClick={(e) => handleNavClick(e, item.href, item.id)}
               >
-                <span>{item.label}</span>
-                {item.isAccent && <span aria-hidden="true">↗</span>}
+                {item.label}
               </a>
             ))}
           </nav>

@@ -24,7 +24,7 @@ export function ContactSection({ contact, owner }: ContactSectionProps) {
     }
     setCopied(true);
     window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 2200);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
   };
 
   const handleBackToTop = () => {
@@ -33,91 +33,57 @@ export function ContactSection({ contact, owner }: ContactSectionProps) {
   };
 
   return (
-    <footer id="contact" className="contact-footer" aria-label="연락처 및 푸터">
+    <footer id="contact" data-snap-section="true" className="site-footer" aria-label="연락처 및 푸터">
       <div className="container">
-        <div className="contact-footer__main">
-          <div className="contact-footer__copy">
-            <span className="en-label en-label--dark">Contact</span>
-            <h2 className="contact-footer__heading">
-              {contact.mainCopyLine1}
-              <br />
-              {contact.mainCopyLine2}
-            </h2>
-            <p className="contact-footer__sub">
-              {contact.subCopyLine1}
-              <br />
-              {contact.subCopyLine2}
-            </p>
-          </div>
+        <p className="site-footer__message">{contact.message}</p>
 
-          <div className="contact-footer__actions">
-            <div className="contact-footer__primary-row">
-              <a
-                href={`mailto:${owner.email}`}
-                className="btn btn--accent-on-dark"
-              >
-                <span>{contact.emailCta}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="btn btn--ghost-dark"
-              >
-                <span>{copied ? '이메일 복사 완료' : owner.email}</span>
-              </button>
-            </div>
-
-            <div className="contact-footer__links">
-              <a
-                href={owner.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dark-link"
-              >
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={owner.velog}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dark-link"
-              >
-                <span>Velog</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={owner.notion}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dark-link"
-              >
-                <span>Notion</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
+        <div className="site-footer__links">
+          <a href={`mailto:${owner.email}`} className="text-link">
+            {owner.email}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="text-link site-footer__copy"
+          >
+            {copied ? '복사됨' : '복사'}
+          </button>
+          <a
+            href={owner.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            GitHub
+          </a>
+          <a
+            href={owner.velog}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            Velog
+          </a>
+          <a
+            href={owner.notion}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            Notion
+          </a>
         </div>
 
-        <div className="contact-footer__bottom">
-          <div className="contact-footer__meta">
-            <strong>{owner.name}</strong>
-            <span aria-hidden="true">·</span>
-            <span>{owner.role}</span>
-            <span className="contact-footer__copyright">
-              © 2026 {owner.nameEn}
-            </span>
-          </div>
-
+        <div className="site-footer__bottom">
+          <span className="site-footer__copy-right">
+            © 2026 {owner.name} · {owner.nameEn}
+          </span>
           <button
             type="button"
             onClick={handleBackToTop}
-            className="dark-link contact-footer__top"
+            className="text-link"
           >
-            <span>Back to Top</span>
-            <span aria-hidden="true">↑</span>
+            맨 위로
           </button>
         </div>
       </div>

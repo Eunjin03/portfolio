@@ -18,29 +18,34 @@ export interface NavItem {
   id: string;
   label: string;
   href: string;
-  isAccent?: boolean;
-}
-
-export interface KeyExperienceItem {
-  number: string;
-  category: string;
-  title: string;
-  description: string;
-  projectLabel: string;
-  projectSlug: string;
-  previewImage: string;
-  brandColor: string;
 }
 
 export interface SkillItem {
   name: string;
-  icon: string;
   filterKey: string;
 }
 
 export interface SkillGroup {
   category: string;
+  tier: 'core' | 'experienced';
   items: SkillItem[];
+}
+
+export interface LandingTimelineRow {
+  period: string;
+  title: string;
+  detail: string;
+}
+
+export interface LandingBadgeItem {
+  name: string;
+  filterKey: string;
+  badgeUrl: string;
+}
+
+export interface LandingBadgeGroup {
+  group: string;
+  items: LandingBadgeItem[];
 }
 
 export interface SiteContent {
@@ -57,31 +62,24 @@ export interface SiteContent {
     velog: string;
     notion: string;
     profileImage?: string | null;
-    currentSummary: string;
-    careerHighlights: string[];
-    coreKeywords: string[];
   };
   nav: NavItem[];
   landing: {
-    eyebrow: string;
+    identity: string;
     sloganLine1: string;
     sloganLine2: string;
     intro: string;
-    subPrinciples: string[];
-    primaryCta: string;
-    secondaryCta: string;
+    profileColumns: {
+      experience: LandingTimelineRow[];
+      education: LandingTimelineRow[];
+      awards: LandingTimelineRow[];
+      activities: LandingTimelineRow[];
+      skillBadges: LandingBadgeGroup[];
+    };
   };
-  keyExperiences: KeyExperienceItem[];
-  skills: {
-    core: SkillGroup[];
-    experienced: SkillGroup[];
-  };
+  skills: SkillGroup[];
   contact: {
-    mainCopyLine1: string;
-    mainCopyLine2: string;
-    subCopyLine1: string;
-    subCopyLine2: string;
-    emailCta: string;
+    message: string;
   };
 }
 
@@ -123,6 +121,10 @@ export interface ProjectItem {
   video: string | null;
   portrait?: boolean;
   trimLetterbox?: boolean;
+  thumbnailStyle?: {
+    scale?: number;
+    position?: string;
+  };
   brandColor: string;
   buttonText: string;
   brandFont: string;
@@ -178,7 +180,9 @@ export interface AwardEntry {
   date: string;
   note: string;
   projectSlug?: string | null;
+  projectLabel?: string;
   externalUrl?: string | null;
+  certificateUrl?: string | null;
 }
 
 export interface CareerContent {
@@ -189,11 +193,14 @@ export interface CareerContent {
 }
 
 export interface ActivityEntry {
+  group?: string;
+  cohort?: string;
   name: string;
   period: string;
   role: string;
   description: string;
   projectSlug?: string | null;
+  projectLabel?: string;
   externalUrl?: string | null;
 }
 
@@ -232,6 +239,14 @@ export function getAdjacentFeaturedProjects(slug: string): {
   const prev = featured[(idx - 1 + featured.length) % featured.length] ?? null;
   const next = featured[(idx + 1) % featured.length] ?? null;
   return { prev, next, index: idx + 1, total: featured.length };
+}
+
+export function projectMatchesSkill(project: ProjectItem, skillKey: string): boolean {
+  const needle = skillKey.toLowerCase();
+  return project.techStack.some((tech) => {
+    const t = tech.toLowerCase();
+    return t === needle || t.includes(needle) || needle.includes(t);
+  });
 }
 
 export function getCareerContent(): CareerContent {

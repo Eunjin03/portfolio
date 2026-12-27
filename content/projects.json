@@ -8,7 +8,7 @@
       "shortTitle": "BTMS",
       "title": "BTMS Management Solution",
       "subtitle": "사내 인사관리 시스템",
-      "summary": "115개 사업소와 본사 2개 부서의 입사·근로계약 업무를 단일 흐름으로 자동화한 사내 인사관리 웹서비스",
+      "summary": "115개 사업소와 본사 2개 부서의 입사 및 근로계약 업무를 위한 사내 인사관리 시스템",
       "roles": ["Full Stack", "PM", "Design"],
       "roleDisplay": "기획 · 디자인 · 풀스택 개발 · 운영",
       "period": "2026.02 — 운영 중",
@@ -18,11 +18,20 @@
       "video": null,
       "portrait": false,
       "trimLetterbox": false,
+      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
       "brandColor": "#20356E",
       "buttonText": "#FFFFFF",
       "brandFont": "'KoPub World Dotum', 'Pretendard Variable', sans-serif",
       "fontKey": "kopub",
-      "techStack": ["React", "TypeScript", "Express", "Node.js", "MySQL", "ExcelJS", "TanStack Query"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Express",
+        "Node.js",
+        "MySQL",
+        "ExcelJS",
+        "TanStack Query"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -115,21 +124,31 @@
       "shortTitle": "MOABA",
       "title": "MOABA",
       "subtitle": "AI 실시간 브레인스토밍 서비스",
-      "summary": "음성인식·WebSocket 실시간 동기화와 OpenAI GPT API로 회의 아이디어를 마인드맵으로 시각화하는 협업 웹서비스",
+      "summary": "음성인식과 생성형 AI를 활용한 실시간 브레인스토밍 서비스",
       "roles": ["Frontend"],
       "roleDisplay": "Frontend Developer",
       "period": "2025.01 — 2025.11 (졸업작품)",
       "team": "FE 2명 · BE 2명",
-      "thumbnail": "/media/moaba-map.webp",
+      "thumbnail": "/media/moaba-thumb.png",
       "poster": "/media/moaba-map.webp",
       "video": "/media/moaba-map.mp4",
       "portrait": false,
       "trimLetterbox": true,
+      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
       "brandColor": "#5E35F0",
       "buttonText": "#FFFFFF",
       "brandFont": "'Fredoka', 'Pretendard Variable', sans-serif",
       "fontKey": "fredoka",
-      "techStack": ["React", "TypeScript", "WebSocket (STOMP)", "React Flow", "OpenAI API", "MediaRecorder", "AWS EC2", "GitHub Actions"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "WebSocket (STOMP)",
+        "React Flow",
+        "OpenAI API",
+        "MediaRecorder",
+        "AWS EC2",
+        "GitHub Actions"
+      ],
       "gallery": [
         {
           "type": "video",
@@ -197,21 +216,29 @@
       "shortTitle": "NOOK",
       "title": "NOOK",
       "subtitle": "디지털 독서 기록 및 서재 서비스",
-      "summary": "바쁜 일상 속 작은 서재를 디지털로 옮겨 도서 탐색·서재 관리·감정별 독서 히스토리를 기록하는 웹서비스",
+      "summary": "도서 탐색부터 독서 기록까지 지원하는 독서 몰입 서비스",
       "roles": ["Frontend"],
       "roleDisplay": "Frontend Developer",
       "period": "2026.01 — 운영 중",
       "team": "PM 1 · Design 2 · FE 4 · BE 2",
-      "thumbnail": "/media/nook-reading.webp",
+      "thumbnail": "/media/nook-thumb.png",
       "poster": "/media/nook-reading.webp",
       "video": "/media/nook-reading.mp4",
       "portrait": true,
       "trimLetterbox": false,
+      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
       "brandColor": "#0E1430",
       "buttonText": "#FFFFFF",
       "brandFont": "'SUIT', 'Pretendard Variable', sans-serif",
       "fontKey": "suit",
-      "techStack": ["React", "TypeScript", "Tailwind CSS", "TanStack Query", "Vite", "Vercel"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Vite",
+        "Vercel"
+      ],
       "gallery": [],
       "overview": "‘작은 서재’를 뜻하는 리딩 누크를 디지털 기기에 구현한 서비스입니다. 도서 탐색과 서재 관리부터 날짜별 독서 히스토리·감정별 기록까지 집중해서 쌓아갈 수 있도록 설계했으며, 약 10명의 팀원과 11개월간 협업하며 팀 공통 개발 기반을 마련했습니다.",
       "background": {
@@ -280,7 +307,7 @@
       "shortTitle": "TAMINGO!",
       "title": "TAMINGO!",
       "subtitle": "AI 개인화 일정 관리 iOS 앱",
-      "summary": "도착 시각 기준 출발 역산과 동선·틈새 시간 할 일을 제안하는 AI 개인 비서 iOS 앱 — PM으로 11명 팀 리딩",
+      "summary": "사용자의 일정을 수집하고 관리하는 AI 개인 비서 앱",
       "roles": ["PM"],
       "roleDisplay": "Product Manager · 서비스 기획",
       "period": "2025.11 — 2026.02 (UMC 9th DEMO DAY)",
@@ -290,11 +317,12 @@
       "video": "/media/tamingo-fast.mp4",
       "portrait": false,
       "trimLetterbox": false,
+      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
       "brandColor": "#22C7A9",
       "buttonText": "#0E1430",
       "brandFont": "'Paperlogy', 'Pretendard Variable', sans-serif",
       "fontKey": "paperlogy",
-      "techStack": ["PM", "Figma", "Notion", "Maze UT"],
+      "techStack": ["Figma", "Notion", "Maze UT", "서비스 기획"],
       "gallery": [],
       "overview": "캘린더·지도·할 일 앱을 오가며 생기는 의사결정 피로와 지각 경험에서 출발해 직접 아이디어를 발굴했습니다. 도착 희망 시각을 기준으로 이동 시간을 역산하고, 사용자 이동 패턴을 학습해 동선 연계 할 일과 틈새 시간 추천을 제공하는 iOS 개인 비서 앱입니다.",
       "background": {
@@ -356,21 +384,30 @@
       "shortTitle": "빵범대",
       "title": "빵범대",
       "subtitle": "대전 지역 특화 빵집 순례 관광 서비스",
-      "summary": "대전 동네 빵집을 지도로 찾고 영수증 OCR 방문 인증과 수집품·리뷰로 순례 기록을 남기는 반응형 웹서비스",
+      "summary": "지역 빵집을 탐색하고 방문 기록을 남기는 지도 기반 서비스",
       "roles": ["Frontend", "Design"],
       "roleDisplay": "UI/UX Design · Frontend Developer",
       "period": "2026.06 — 2026.09 (관광데이터 활용 공모전)",
       "team": "FE 2명 · BE 3명",
-      "thumbnail": "/media/bread-desktop.webp",
+      "thumbnail": "/media/bbd-thumb.png",
       "poster": "/media/bread-desktop.webp",
       "video": "/media/bread-desktop.mp4",
       "portrait": false,
       "trimLetterbox": true,
+      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
       "brandColor": "#C68B59",
       "buttonText": "#2B2A14",
       "brandFont": "'NanumSquareNeo', 'Pretendard Variable', sans-serif",
       "fontKey": "nanum-square-neo",
-      "techStack": ["React", "TypeScript", "TanStack Query", "Redux Toolkit", "Kakao Maps", "Figma", "Vercel"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "TanStack Query",
+        "Redux Toolkit",
+        "Kakao Maps",
+        "Figma",
+        "Vercel"
+      ],
       "gallery": [
         {
           "type": "video",
@@ -422,7 +459,7 @@
           "problem": "모바일과 데스크톱에서 내비게이션 구조와 모달·탐색 레이아웃이 달라, 단순 CSS 미디어쿼리만으로는 두 환경의 사용성을 모두 만족시키기 어려웠습니다.",
           "analysis": "디자인 단계에서부터 768px 기준의 모바일·데스크톱 브레이크포인트와 공통 컴포넌트를 함께 설계하고, 코드에서도 뷰포트 상태를 일관되게 참조할 수 있는 훅과 포털 기반 모달 구조가 필요했습니다.",
           "solution": "Figma에서 브랜드 컬러·서체·반응형 컴포넌트 시스템을 먼저 정립한 뒤, Context API와 matchMedia(768px) 기반 useResponsive 훅, 중첩 라우팅, createPortal 모달을 중심으로 모바일·데스크톱 공통 레이아웃을 구축했습니다.",
-          "result": "디자인 시안과 실제 구현 간의 간극을 최소화하면서도 모바일과 데스크톱 양쪽에서 자연스럽게 동작하는 반응형 웹서비스(bbd-psi.vercel.app)를 배포했습니다."
+          "result": "디자인 시안과 실제 구현 간의 간극을 최소화하면서도 모바일과 데스크톱 양쪽에서 자연스럽게 동작하는 반응형 웹서비스(bbangpatrol.vercel.app)를 배포했습니다."
         },
         {
           "title": "비로그인 탐색 분기와 방문 인증 컬렉션 상태별 UX 구현",
@@ -433,13 +470,13 @@
         }
       ],
       "results": [
-        "실제 서비스(bbd-psi.vercel.app) 배포 및 운영 중",
+        "실제 서비스(bbangpatrol.vercel.app) 배포 및 운영 중",
         "UI/UX 디자인 시스템 설계와 React 반응형 프론트엔드 아키텍처를 1인 일관 흐름으로 연결한 경험"
       ],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/434ffc6c8c6580c6820cf37f3801ceca",
         "github": "https://github.com/BBangPatrol/Frontend",
-        "service": "https://bbd-psi.vercel.app/"
+        "service": "https://bbangpatrol.vercel.app/"
       }
     },
     {
@@ -450,21 +487,29 @@
       "shortTitle": "XRPedia",
       "title": "XRPedia",
       "subtitle": "Web3·NFT 기반 자료 공유 플랫폼",
-      "summary": "RLUSD 온체인 결제와 활동 포인트 등급별 NFT 혜택을 결합한 XRPL KOREA 해커톤 최우수상 수상작",
+      "summary": "XRPL 기반 결제와 NFT를 활용한 자료 공유 서비스",
       "roles": ["Frontend"],
       "roleDisplay": "Frontend Developer",
       "period": "2025.03.22 — 03.23 (XRPL KOREA 해커톤)",
       "team": "FE 3명 · BE 3명",
-      "thumbnail": "/media/xrpedia-upload.webp",
+      "thumbnail": "/media/xrpedia-thumb.png",
       "poster": "/media/xrpedia-upload.webp",
       "video": "/media/xrpedia-upload.mp4",
       "portrait": false,
       "trimLetterbox": true,
+      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
       "brandColor": "#465AF2",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["React", "TypeScript", "Styled-components", "MSW", "Vite", "Cognito"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Styled-components",
+        "MSW",
+        "Vite",
+        "Cognito"
+      ],
       "gallery": [],
       "overview": "기존 자료 공유 플랫폼의 높은 중개 수수료(40~70%)를 XRPL 기반 RLUSD 결제로 대폭 낮추고, OCR 임베딩 AI 중복 검증과 활동 포인트 랭킹별 NFT(Bronze~Platinum) 할인 혜택을 결합한 Web3 자료 공유 플랫폼입니다.",
       "background": {
@@ -511,24 +556,64 @@
       "shortTitle": "TAMINGO! (event)",
       "title": "TAMINGO! (event)",
       "subtitle": "데모데이 부스용 실시간 포토 프레임 웹서비스",
-      "summary": "UMC 9th 데모데이 부스 운영용 실시간 웹캠 사진 촬영 및 커스텀 프레임 합성 웹서비스",
+      "summary": "부스에서 사진을 촬영하고 QR로 저장하는 웹 포토부스",
       "roles": ["Frontend"],
-      "roleDisplay": "Frontend",
-      "period": "2026.02",
-      "team": "부스 이벤트 웹",
-      "thumbnail": null,
-      "poster": null,
+      "roleDisplay": "기획 · 프론트엔드 · 배포",
+      "period": "2026.02.16 — 02.18",
+      "team": "프론트엔드 1명 · 디자인 1명",
+      "thumbnail": "/media/tamingo-event.png",
+      "poster": "/media/tamingo-event.png",
       "video": null,
       "brandColor": "#22C7A9",
       "buttonText": "#0E1430",
       "brandFont": "'Paperlogy', 'Pretendard Variable', sans-serif",
       "fontKey": "paperlogy",
-      "techStack": ["React", "TypeScript", "HTML", "CSS"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Canvas API",
+        "Supabase",
+        "Tailwind CSS",
+        "Vite"
+      ],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/437ffc6c8c65806d9f72cd6c7aa08067",
-        "github": null,
+        "github": "https://github.com/TAMINGO-UMC/TAMINGO-event",
         "service": null
-      }
+      },
+      "overview": "데모데이 방문객이 공용 기기로 사진을 찍고, 원하는 프레임을 고른 뒤 자신의 휴대폰으로 가져갈 수 있게 했습니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "데모데이 부스용 실시간 포토 프레임 웹서비스",
+        "problems": [
+          "공용 기기에서 촬영한 사진을 각자의 휴대폰으로 옮겨야 했습니다."
+        ],
+        "goal": "부스에서 사진을 촬영하고 QR로 저장하는 웹 포토부스"
+      },
+      "contributions": [
+        {
+          "area": "기획 · 프론트엔드 · 배포",
+          "items": [
+            "촬영부터 프레임 선택, 저장까지의 동선을 기획하고 구현했습니다.",
+            "Storage 권한과 업로드를 설정하고 이미지 로드 및 합성 실패를 처리했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "부스에서 다음 방문객이 기다리는 동안 사진을 어떻게 전달할까?",
+          "problem": "공용 기기에서 촬영한 사진을 각자의 휴대폰으로 옮겨야 했습니다.",
+          "analysis": "기기마다 다른 카메라 비율을 그대로 늘리면 인물 사진이 찌그러지고, 프레임이 로드되기 전에 합성하면 일부가 비었습니다.",
+          "solution": "Canvas에서 원본 비율을 유지한 채 중앙을 잘랐습니다. 사진과 프레임이 모두 로드된 뒤 합성하고 Supabase Storage에 올린 결과물의 주소를 QR 코드로 바꿨습니다.",
+          "result": "방문객이 네 가지 프레임 중 하나를 골라 미리 보고 휴대폰에서 결과물을 저장할 수 있게 됐습니다."
+        }
+      ],
+      "results": [
+        "3일 동안 개발하고 배포한 서비스를 현장에서 약 60명이 이용했습니다.",
+        "행사 이후 다른 팀의 요청으로 해당 팀의 디자인을 적용한 촬영 서비스도 제작했습니다."
+      ]
     },
     {
       "slug": "in2the",
@@ -538,24 +623,67 @@
       "shortTitle": "In2the",
       "title": "In2the",
       "subtitle": "새벽 몰입 작업 웹 플랫폼",
-      "summary": "새벽 2~6시 같은 목표를 가진 사람들과 함께 몰입하는 7th UMC 해커톤 우수상 웹 플랫폼",
+      "summary": "새벽 2시부터 6시까지 목표를 공유하는 집중 작업 플랫폼",
       "roles": ["Frontend"],
-      "roleDisplay": "Frontend",
-      "period": "2025.01",
-      "team": "7th UMC Hackathon 우수상",
-      "thumbnail": null,
-      "poster": null,
+      "roleDisplay": "프론트엔드",
+      "period": "2025.01.11 — 01.12",
+      "team": "PM 1명 · 디자인 1명 · 프론트엔드 3명 · 백엔드 3명",
+      "thumbnail": "/media/in2the.png",
+      "poster": "/media/in2the.png",
       "video": null,
       "brandColor": "#334155",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["React", "TypeScript"],
+      "techStack": [
+        "React",
+        "JavaScript",
+        "TanStack Query",
+        "MSW",
+        "Axios",
+        "Day.js",
+        "Styled-components",
+        "Vite"
+      ],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/178ffc6c8c658027a1abfb8246270337",
-        "github": null,
+        "github": "https://github.com/7th-UMC-Hackathon-E",
         "service": null
-      }
+      },
+      "overview": "할 일을 적고 그룹에 참여하면 서로의 진행 상황을 볼 수 있습니다. 달성률에 따라 별자리의 색이 달라지고, 작업을 마치면 하루를 회고합니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "새벽 몰입 작업 웹 플랫폼",
+        "problems": [
+          "서버 개발이 끝날 때까지 기다리면 실제 기기에서 화면을 확인할 시간이 부족했습니다."
+        ],
+        "goal": "새벽 2시부터 6시까지 목표를 공유하는 집중 작업 플랫폼"
+      },
+      "contributions": [
+        {
+          "area": "프론트엔드",
+          "items": [
+            "Day.js로 다음 새벽 2시까지 남은 시간을 계산하고, 이용 시간에는 0으로 표시했습니다.",
+            "사용자와 할 일 조회를 연동하고 다른 팀원의 화면 연동을 지원했습니다.",
+            "이슈·PR 템플릿과 브랜치 규칙을 정리했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "19시간 안에 화면 개발과 API 연동을 함께 진행하기",
+          "problem": "서버 개발이 끝날 때까지 기다리면 실제 기기에서 화면을 확인할 시간이 부족했습니다.",
+          "analysis": "마이페이지와 할 일 목록은 사용자와 날짜에 따라 다른 응답이 필요했습니다.",
+          "solution": "API 명세에 맞춰 개발 환경에서만 MSW를 실행했습니다. Axios 요청 함수를 기능별로 분리하고 실제 서버를 연결할 때 모킹을 껐습니다.",
+          "result": "모바일 기기에서 화면을 확인하며 서버 개발과 병행했고, 발표 전 실제 API를 연결했습니다."
+        }
+      ],
+      "results": [
+        "팀이 7th UMC Hackathon 우수상을 받았습니다. 발표와 배포 후 상시 운영하지 않았습니다.",
+        "시연용으로 고정한 사용자와 날짜, 할 일 생성 후 전체 새로고침은 개선 과제로 남았습니다."
+      ]
     },
     {
       "slug": "bulk",
@@ -565,24 +693,63 @@
       "shortTitle": "BULK",
       "title": "BULK",
       "subtitle": "식단 추천 및 영양 기록 웹서비스",
-      "summary": "식단 추천과 영양 기록으로 체중 관리 습관을 돕는 UMC 7기 데모데이 웹서비스",
+      "summary": "체중 증량을 위한 요일별 식단 추천과 영양 기록 서비스",
       "roles": ["Frontend"],
-      "roleDisplay": "Frontend",
-      "period": "2024.12 — 2025.02",
-      "team": "UMC 7기 데모데이",
-      "thumbnail": null,
-      "poster": null,
+      "roleDisplay": "프론트엔드",
+      "period": "2025.01.06 — 02.21",
+      "team": "PM 1명 · 디자인 1명 · 프론트엔드 5명 · 백엔드 5명",
+      "thumbnail": "/media/bulk.png",
+      "poster": "/media/bulk.png",
       "video": null,
       "brandColor": "#0F766E",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["React", "TypeScript"],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Axios",
+        "MSW"
+      ],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/174ffc6c8c658094aafede274e85993e",
-        "github": null,
+        "github": "https://github.com/realBULK",
         "service": null
-      }
+      },
+      "overview": "요일을 선택하면 한 끼씩 메뉴와 열량을 확인하고, 하루 전체의 탄수화물·단백질·지방 섭취량을 함께 볼 수 있습니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "식단 추천 및 영양 기록 웹서비스",
+        "problems": [
+          "여러 화면에서 서버 요청에 동일한 주소와 인증 설정을 적용해야 했습니다."
+        ],
+        "goal": "체중 증량을 위한 요일별 식단 추천과 영양 기록 서비스"
+      },
+      "contributions": [
+        {
+          "area": "프론트엔드",
+          "items": [
+            "MSW 도입을 제안하고 초기화가 끝난 뒤 앱을 렌더링하도록 구성했습니다.",
+            "식단 추천과 상세 화면을 만들고 조회 조건별 Query Key 및 요청 실행 조건을 설정했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "식단 조회 훅 6개의 인증 처리 통합",
+          "problem": "여러 화면에서 서버 요청에 동일한 주소와 인증 설정을 적용해야 했습니다.",
+          "analysis": "요청마다 설정을 관리하면 인증 방식이 바뀔 때마다 여러 훅을 수정해야 합니다.",
+          "solution": "Axios 인스턴스에 기본 주소와 JSON 헤더를 두고 토큰이 있을 때만 인터셉터에서 인증 헤더를 추가했습니다.",
+          "result": "기존 커스텀 훅 6개가 같은 요청 설정을 사용하도록 변경했습니다."
+        }
+      ],
+      "results": [
+        "UMC 데모데이 발표와 배포를 마쳤습니다. 식단 추천 시연에는 사전에 준비한 식단 데이터를 사용했습니다."
+      ]
     },
     {
       "slug": "kwtree",
@@ -592,24 +759,62 @@
       "shortTitle": "KWTREE",
       "title": "KWTREE",
       "subtitle": "광운해커톤 편지 공유 웹서비스",
-      "summary": "소중한 사람들과 행복한 기억을 나누는 2024 광운해커톤 편지 공유 웹서비스",
+      "summary": "편지와 사진이 쌓일수록 트리가 자라는 교내 편지함",
       "roles": ["Frontend"],
-      "roleDisplay": "Frontend",
-      "period": "2024",
-      "team": "2024 광운해커톤",
-      "thumbnail": null,
-      "poster": null,
+      "roleDisplay": "프론트엔드",
+      "period": "2024.11.16",
+      "team": "프론트엔드 2명 · 백엔드 4명",
+      "thumbnail": "/media/kwtree.png",
+      "poster": "/media/kwtree.png",
       "video": null,
       "brandColor": "#1E5631",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["React", "JavaScript"],
+      "techStack": [
+        "React",
+        "JavaScript",
+        "React Slick",
+        "TanStack Query",
+        "Styled-components"
+      ],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/162ffc6c8c6580978091f38a982c3bd3",
-        "github": null,
+        "github": "https://github.com/kwthon-2024/TEAM1_FE",
         "service": null
-      }
+      },
+      "overview": "광운대학교 학생들이 친구를 검색해 편지를 보내고, 학교와 개인의 편지함에서 한 해의 추억을 돌아보는 해커톤 프로젝트입니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "광운해커톤 편지 공유 웹서비스",
+        "problems": [
+          "친구를 찾을 때는 검색어를 여러 번 고치고, 받은 편지를 읽을 때는 여러 장을 연속해서 넘깁니다."
+        ],
+        "goal": "편지와 사진이 쌓일수록 트리가 자라는 교내 편지함"
+      },
+      "contributions": [
+        {
+          "area": "프론트엔드",
+          "items": [
+            "친구 검색과 편지 확인 페이지를 맡았습니다.",
+            "트리 배경에 눈이 내리는 효과를 적용했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "친구 검색과 편지 탐색을 각각 다른 조작으로 구성하기",
+          "problem": "친구를 찾을 때는 검색어를 여러 번 고치고, 받은 편지를 읽을 때는 여러 장을 연속해서 넘깁니다.",
+          "analysis": "검색은 입력 시점에 따라 조회를 제어하고 편지는 순서를 유지한 채 이동할 수 있어야 했습니다.",
+          "solution": "검색 화면에서 useDebounce와 useQuery를 조합했습니다. 편지 확인 화면에는 React Slick 슬라이더를 적용했습니다.",
+          "result": "검색과 편지 열람 화면을 구현했습니다. 서버 연동 오류가 남아 발표에서는 로컬 모의 데이터를 사용했습니다."
+        }
+      ],
+      "results": [
+        "첫 해커톤에서 서버 연동을 마치지 못한 채 제출했습니다. 화면 구현과 별도로 통합 테스트 시간을 확보할 필요를 배웠습니다."
+      ]
     },
     {
       "slug": "harubi",
@@ -619,13 +824,13 @@
       "shortTitle": "Harubi",
       "title": "Harubi",
       "subtitle": "Java 협업형 할 일 데스크톱 앱",
-      "summary": "친구들과 목표를 설정하고 달성 과정을 공유하는 Java 협업형 할 일 데스크톱 앱",
-      "roles": ["Full Stack"],
-      "roleDisplay": "Desktop App",
-      "period": "학부 프로젝트",
-      "team": "Java 팀 프로젝트",
-      "thumbnail": null,
-      "poster": null,
+      "summary": "친구와 공부 목표를 공유하고 달성률을 확인하는 데스크톱 앱",
+      "roles": ["Frontend"],
+      "roleDisplay": "프론트엔드 팀장",
+      "period": "2024.11.20 — 12.17",
+      "team": "프론트엔드 2명 · 백엔드 2명",
+      "thumbnail": "/media/harubi.png",
+      "poster": "/media/harubi.png",
       "video": null,
       "brandColor": "#475569",
       "buttonText": "#FFFFFF",
@@ -634,9 +839,41 @@
       "techStack": ["Java"],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/162ffc6c8c658053a8ffe58c73e3b030",
-        "github": null,
+        "github": "https://github.com/cnslab-classroom/team-project-5",
         "service": null
-      }
+      },
+      "overview": "개인 일정과 스터디 목표를 한곳에서 관리합니다. 날짜별 달성률은 색의 농도로, 장기 목표의 진행 상태는 통계 화면으로 확인합니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "Java 협업형 할 일 데스크톱 앱",
+        "problems": [
+          "통계, 스터디, 프로필 사이를 이동해도 하단 탐색 메뉴는 같은 위치에 있어야 했습니다."
+        ],
+        "goal": "친구와 공부 목표를 공유하고 달성률을 확인하는 데스크톱 앱"
+      },
+      "contributions": [
+        {
+          "area": "프론트엔드 팀장",
+          "items": [
+            "프론트엔드 구조를 설계하고 클라이언트 이슈, 브랜치, PR을 관리했습니다.",
+            "달성률 통계와 스터디 목록, 프로필 수정 화면을 구현했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "하단 메뉴를 유지하면서 본문만 교체하는 화면 구조",
+          "problem": "통계, 스터디, 프로필 사이를 이동해도 하단 탐색 메뉴는 같은 위치에 있어야 했습니다.",
+          "analysis": "페이지마다 바뀌는 정보와 공통으로 유지할 메뉴를 분리할 필요가 있었습니다.",
+          "solution": "콘텐츠 패널과 하단 내비게이션 패널을 별도 객체로 만들고 그리드에 배치했습니다.",
+          "result": "공통 메뉴를 유지한 채 본문을 전환하고 선택한 스터디에 맞춰 목록 패널을 갱신할 수 있었습니다."
+        }
+      ],
+      "results": [
+        "로컬 서버로 시연했습니다. Java로 UI를 구성하며 초기 코드의 구조와 일관성이 리팩터링에 미치는 영향을 경험했습니다."
+      ]
     },
     {
       "slug": "cafe-attack",
@@ -646,24 +883,56 @@
       "shortTitle": "Cafe Attack",
       "title": "Cafe Attack",
       "subtitle": "Flutter 위치 기반 카페 탐색 앱",
-      "summary": "주변 카페를 카테고리별 지도로 탐색하고 리뷰를 남기는 Flutter 위치 기반 앱",
+      "summary": "지도에서 주변 카페를 찾고 사진 리뷰를 남기는 앱",
       "roles": ["Frontend"],
-      "roleDisplay": "Mobile Frontend",
-      "period": "학부 프로젝트",
-      "team": "Flutter 앱 프로젝트",
-      "thumbnail": null,
-      "poster": null,
+      "roleDisplay": "프론트엔드",
+      "period": "2024.07 시작",
+      "team": "프론트엔드 2명 · 백엔드 1명 · 풀스택 1명",
+      "thumbnail": "/media/cafe-attack.png",
+      "poster": "/media/cafe-attack.png",
       "video": null,
       "brandColor": "#78350F",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["Flutter"],
+      "techStack": ["Flutter", "Dart", "Kakao Maps API"],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/139ffc6c8c6581e3807bfd468014379c",
-        "github": null,
+        "github": "https://github.com/CafeAttack/Front",
         "service": null
-      }
+      },
+      "overview": "현재 위치 주변의 카페를 유형별로 살펴보고 메뉴와 영업시간을 비교한 뒤 방문 경험을 사진과 함께 남길 수 있습니다.",
+      "portrait": true,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "Flutter 위치 기반 카페 탐색 앱",
+        "problems": [
+          "휴대폰 크기가 달라도 검색, 상세, 리뷰 화면의 콘텐츠를 읽기 편하게 배치해야 했습니다."
+        ],
+        "goal": "지도에서 주변 카페를 찾고 사진 리뷰를 남기는 앱"
+      },
+      "contributions": [
+        {
+          "area": "프론트엔드",
+          "items": [
+            "카카오 지도와 마커, 카페 검색·상세·사진 리뷰 작성 화면을 구현했습니다.",
+            "로그인과 이메일 인증이 포함된 회원가입 화면을 맡고 Flutter 입문 팀원을 도왔습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "화면마다 반복되는 너비 제어를 공통 위젯으로 분리하기",
+          "problem": "휴대폰 크기가 달라도 검색, 상세, 리뷰 화면의 콘텐츠를 읽기 편하게 배치해야 했습니다.",
+          "analysis": "Flutter에서는 부모 위젯이 전달하는 크기 제약을 자식 위젯이 따릅니다.",
+          "solution": "Center와 SizedBox를 조합한 공통 위젯에서 최대 콘텐츠 너비와 여백을 관리했습니다.",
+          "result": "여러 페이지에서 같은 레이아웃 규칙을 재사용했습니다."
+        }
+      ],
+      "results": [
+        "서버 연동과 데모 시연을 마쳤습니다. 서버 오류로 앱스토어와 구글 플레이 출시는 진행하지 못했습니다."
+      ]
     },
     {
       "slug": "linkit",
@@ -673,24 +942,54 @@
       "shortTitle": "LINKIT",
       "title": "LINKIT",
       "subtitle": "Flutter 팀 링크 공유 플랫폼",
-      "summary": "팀 단위로 링크를 정리하고 공유할 수 있는 Flutter 링크 공유 플랫폼",
-      "roles": ["Frontend"],
-      "roleDisplay": "Mobile Frontend",
-      "period": "학부 프로젝트",
-      "team": "Flutter 앱 프로젝트",
-      "thumbnail": null,
-      "poster": null,
+      "summary": "대화에 묻힌 링크를 팀별로 모아두는 공유 앱",
+      "roles": ["Frontend", "Design"],
+      "roleDisplay": "프론트엔드 · UI/UX 디자인",
+      "period": "2023.09.25 — 11.23",
+      "team": "프론트엔드 2명 · 백엔드 2명",
+      "thumbnail": "/media/linkit.png",
+      "poster": "/media/linkit.png",
       "video": null,
       "brandColor": "#0369A1",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["Flutter"],
+      "techStack": ["Flutter", "Dart", "Figma"],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/139ffc6c8c658139bc3ddfe1769fbeca",
-        "github": null,
+        "github": "https://github.com/LINKIT-dev/LINKIT_client",
         "service": null
-      }
+      },
+      "overview": "채팅에서 찾기 어려웠던 링크를 팀마다 별도 공간에 저장하고, 태그와 즐겨찾기로 다시 찾을 수 있도록 기획했습니다.",
+      "portrait": true,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "Flutter 팀 링크 공유 플랫폼",
+        "problems": [
+          "초기에 만든 요청 로직이 나중에 전달받은 서버 명세와 달랐습니다."
+        ],
+        "goal": "대화에 묻힌 링크를 팀별로 모아두는 공유 앱"
+      },
+      "contributions": [
+        {
+          "area": "프론트엔드 · UI/UX 디자인",
+          "items": [
+            "팀별 링크 저장과 태그 검색 방식을 제안하고 Figma로 화면 흐름과 와이어프레임을 설계했습니다.",
+            "로그인과 팀스페이스 화면 및 연동 로직을 담당했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "가정한 응답 형식과 실제 API의 차이 조정하기",
+          "problem": "초기에 만든 요청 로직이 나중에 전달받은 서버 명세와 달랐습니다.",
+          "analysis": "API 명세를 누가 작성하고 언제 공유할지 합의하지 않은 채 프론트엔드에서 예시 JSON을 직접 만들었습니다.",
+          "solution": "실제 명세를 받은 뒤 요청과 응답 처리 로직을 다시 작성했습니다. 로그인에서 받은 토큰을 이후 요청 헤더에 연결했습니다.",
+          "result": "기간 안에 구현을 마쳤지만 마감 직전 수정이 집중됐습니다. 개발 전 명세와 담당자를 합의해야 하는 이유를 배웠습니다."
+        }
+      ],
+      "results": ["제가 제안한 초기 UI가 메인 디자인으로 채택됐습니다."]
     },
     {
       "slug": "liar-game",
@@ -700,24 +999,56 @@
       "shortTitle": "Liar Game",
       "title": "Liar Game",
       "subtitle": "C# · .NET 네트워크 데스크톱 앱",
-      "summary": "C# · .NET 네트워크 통신으로 여러 유저가 함께 즐기는 데스크톱 응용소프트웨어",
-      "roles": ["Full Stack"],
-      "roleDisplay": "Desktop App",
-      "period": "학부 프로젝트",
-      "team": "C# · .NET 프로젝트",
-      "thumbnail": null,
-      "poster": null,
+      "summary": "네 명이 대화와 투표로 라이어를 찾는 네트워크 게임",
+      "roles": ["Full Stack", "PM"],
+      "roleDisplay": "팀장 · PM · 클라이언트 및 서버 개발",
+      "period": "2024.03.24 — 06.16",
+      "team": "프론트엔드 2명 · 백엔드 1명 · 풀스택 1명",
+      "thumbnail": "/media/liar-game.png",
+      "poster": "/media/liar-game.png",
       "video": null,
       "brandColor": "#374151",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
       "fontKey": "pretendard",
-      "techStack": ["C#", ".NET"],
+      "techStack": ["C#", ".NET Framework", "Socket"],
       "links": {
         "notion": "https://app.notion.com/p/eunjin03/139ffc6c8c6581f5acd9c463d962164a",
-        "github": null,
+        "github": "https://github.com/MafiaGame-TeamProject",
         "service": null
-      }
+      },
+      "overview": "각 방에서 네 명이 모이면 게임이 시작됩니다. 역할과 제시어를 확인한 뒤 대화하고 한 명씩 투표합니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "gallery": [],
+      "background": {
+        "context": "C# · .NET 네트워크 데스크톱 앱",
+        "problems": [
+          "각 참가자가 투표를 마치는 시점이 달라 결과 화면으로 넘어가는 기준이 필요했습니다."
+        ],
+        "goal": "네 명이 대화와 투표로 라이어를 찾는 네트워크 게임"
+      },
+      "contributions": [
+        {
+          "area": "팀장 · PM · 클라이언트 및 서버 개발",
+          "items": [
+            "팀장과 PM을 맡아 일정, 이슈, 클라이언트와 서버 간 협의를 관리했습니다.",
+            "대기실 접속 및 정원 제한, 역할·제시어 분배와 투표 기능의 양쪽 로직을 구현했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "참가자 네 명의 게임 진행 시점을 맞추기",
+          "problem": "각 참가자가 투표를 마치는 시점이 달라 결과 화면으로 넘어가는 기준이 필요했습니다.",
+          "analysis": "각 클라이언트가 개별적으로 전환하면 다른 참가자가 투표 중인데도 결과 화면이 열릴 수 있습니다.",
+          "solution": "자신을 제외한 한 명에게만 투표할 수 있게 하고, 모든 참가자의 투표가 끝날 때까지 기다리도록 처리했습니다.",
+          "result": "네 명의 투표가 완료된 뒤 다음 화면으로 함께 이동하는 흐름을 구현했습니다."
+        }
+      ],
+      "results": [
+        "서버를 별도 배포하지 않아 한 컴퓨터에서 로컬 소켓 통신으로 시연했습니다."
+      ]
     }
   ]
 }

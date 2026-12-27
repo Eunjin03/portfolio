@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "오은진 | Frontend Developer Portfolio",
+    "title": "오은진 | Frontend Developer",
     "description": "기획자처럼 고민하고, 개발자의 기술로 구현합니다. 프론트엔드 개발자 오은진의 포트폴리오."
   },
   "owner": {
@@ -11,136 +11,243 @@
     "github": "https://github.com/Eunjin03",
     "velog": "https://velog.io/@eunjin03/posts",
     "notion": "https://app.notion.com/p/eunjin03/Eunjin-Oh-139ffc6c8c65802d8096ce2d14043482",
-    "profileImage": null,
-    "currentSummary": "(주)비티엠써비스 시스템사업부 · 광운대학교 소프트웨어전공",
-    "careerHighlights": [
-      "(주)비티엠써비스 사내 인사관리 웹서비스 기획·개발·운영",
-      "UMC 광운대 지부 회장 · Web 파트장 (7~10기)",
-      "XRPL KOREA 해커톤 최우수상 · UMC PM DAY 기획 우수상"
-    ],
-    "coreKeywords": ["React", "TypeScript", "TanStack Query", "Tailwind CSS", "Figma"]
+    "profileImage": "/media/me.jpg"
   },
   "nav": [
     { "id": "about", "label": "소개", "href": "#about" },
     { "id": "projects", "label": "프로젝트", "href": "#projects" },
-    { "id": "experience", "label": "경력", "href": "#experience" },
+    { "id": "experience", "label": "경력 및 학력", "href": "#experience" },
     { "id": "skills", "label": "기술", "href": "#skills" },
     { "id": "activities", "label": "활동", "href": "#activities" },
-    { "id": "contact", "label": "연락처", "href": "#contact", "isAccent": true }
+    { "id": "contact", "label": "연락처", "href": "#contact" }
   ],
   "landing": {
-    "eyebrow": "Frontend Developer · 오은진",
+    "identity": "오은진 · Frontend Developer",
     "sloganLine1": "기획자처럼 고민하고,",
     "sloganLine2": "개발자의 기술로 구현합니다.",
-    "intro": "사용자의 요구를 이해하고, 서비스의 구조를 고민하며, 직접 구현하고 운영하는 과정까지 경험해 왔습니다. 기획과 디자인에 대한 이해를 바탕으로 사용하기 좋은 서비스를 만드는 프론트엔드 개발자 오은진입니다.",
-    "subPrinciples": [
-      "Flutter, .NET 경험을 거쳐 다수의 React 웹 개발 프로젝트에 참여했습니다.",
-      "지속 가능하고 유지보수가 쉬운 코드를 작성하며, 팀원들과 활발히 소통하는 협업 방식을 지향합니다."
-    ],
-    "primaryCta": "프로젝트 보기",
-    "secondaryCta": "GitHub"
+    "intro": "React와 TypeScript를 중심으로 웹 서비스를 개발합니다. 사내 인사관리 시스템을 직접 기획하고 디자인하며 개발·운영한 경험이 있습니다.",
+    "profileColumns": {
+      "experience": [
+        {
+          "period": "2026.08 — 현재",
+          "title": "(주)비티엠써비스",
+          "detail": "시스템사업부 사원"
+        },
+        {
+          "period": "2026.06 — 2026.08",
+          "title": "(주)비티엠써비스",
+          "detail": "시스템사업부 인턴"
+        },
+        {
+          "period": "2025.10 — 2026.05",
+          "title": "(주)비티엠써비스",
+          "detail": "경영지원부 인턴"
+        },
+        {
+          "period": "2022.03 — 2026.08",
+          "title": "광운대학교",
+          "detail": "소프트웨어학부 소프트웨어전공"
+        }
+      ],
+      "education": [
+        {
+          "period": "2022.03 — 2026.08",
+          "title": "광운대학교",
+          "detail": "소프트웨어학부 소프트웨어전공"
+        }
+      ],
+      "awards": [
+        {
+          "period": "2025.11",
+          "title": "9th UMC PM DAY",
+          "detail": "기획 우수상 (TAMINGO!)"
+        },
+        {
+          "period": "2025.03",
+          "title": "XRPL KOREA 해커톤",
+          "detail": "최우수상 (XRPedia)"
+        },
+        {
+          "period": "2025.01",
+          "title": "7th UMC Hackathon",
+          "detail": "우수상 (In2the)"
+        }
+      ],
+      "activities": [
+        {
+          "period": "2024.09 — 2026.08",
+          "title": "UMC (University MakeUs Challenger) 7~10기"
+        },
+        {
+          "period": "2022.05 — 2026.08",
+          "title": "광운대학교 입학전형 홍보대사 '광운알리미'"
+        },
+        {
+          "period": "2025.03 — 2026.02",
+          "title": "광운대학교 소프트웨어 서포터즈 소원 봉사단"
+        }
+      ],
+      "skillBadges": [
+        {
+          "group": "프론트엔드",
+          "items": [
+            {
+              "name": "React",
+              "filterKey": "React",
+              "badgeUrl": "https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=20232A"
+            },
+            {
+              "name": "TypeScript",
+              "filterKey": "TypeScript",
+              "badgeUrl": "https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"
+            },
+            {
+              "name": "JavaScript",
+              "filterKey": "JavaScript",
+              "badgeUrl": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=20232A"
+            },
+            {
+              "name": "HTML5",
+              "filterKey": "HTML",
+              "badgeUrl": "https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"
+            },
+            {
+              "name": "CSS3",
+              "filterKey": "CSS",
+              "badgeUrl": "https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white"
+            },
+            {
+              "name": "Tailwind CSS",
+              "filterKey": "Tailwind CSS",
+              "badgeUrl": "https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"
+            },
+            {
+              "name": "TanStack Query",
+              "filterKey": "TanStack Query",
+              "badgeUrl": "https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white"
+            }
+          ]
+        },
+        {
+          "group": "협업 · 디자인",
+          "items": [
+            {
+              "name": "Git",
+              "filterKey": "Git",
+              "badgeUrl": "https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"
+            },
+            {
+              "name": "GitHub",
+              "filterKey": "GitHub",
+              "badgeUrl": "https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"
+            },
+            {
+              "name": "Figma",
+              "filterKey": "Figma",
+              "badgeUrl": "https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white"
+            },
+            {
+              "name": "Notion",
+              "filterKey": "Notion",
+              "badgeUrl": "https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white"
+            }
+          ]
+        },
+        {
+          "group": "백엔드 · 모바일",
+          "items": [
+            {
+              "name": "Node.js",
+              "filterKey": "Node.js",
+              "badgeUrl": "https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"
+            },
+            {
+              "name": "Express",
+              "filterKey": "Express",
+              "badgeUrl": "https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"
+            },
+            {
+              "name": "MySQL",
+              "filterKey": "MySQL",
+              "badgeUrl": "https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white"
+            },
+            {
+              "name": "Flutter",
+              "filterKey": "Flutter",
+              "badgeUrl": "https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white"
+            }
+          ]
+        }
+      ]
+    }
   },
-  "keyExperiences": [
+  "skills": [
     {
-      "number": "01",
-      "category": "End-to-End Development",
-      "title": "사내 인사관리 시스템 구축",
-      "description": "115개 사업소와 본사 2개 부서를 대상으로 서비스 기획부터 디자인, 개발, 운영까지 담당",
-      "projectLabel": "BTMS",
-      "projectSlug": "btms",
-      "previewImage": "/media/btms-management.webp",
-      "brandColor": "#20356E"
+      "category": "프론트엔드",
+      "tier": "core",
+      "items": [
+        { "name": "React", "filterKey": "React" },
+        { "name": "TypeScript", "filterKey": "TypeScript" },
+        { "name": "JavaScript", "filterKey": "JavaScript" },
+        { "name": "HTML5", "filterKey": "HTML" },
+        { "name": "CSS3", "filterKey": "CSS" }
+      ]
     },
     {
-      "number": "02",
-      "category": "Frontend Engineering",
-      "title": "실시간 브레인스토밍 서비스 개발",
-      "description": "음성인식과 WebSocket을 활용한 실시간 회의 스크립트 및 마인드맵 동기화 구현",
-      "projectLabel": "MOABA",
-      "projectSlug": "moaba",
-      "previewImage": "/media/moaba-map.webp",
-      "brandColor": "#5E35F0"
+      "category": "스타일링 및 상태 관리",
+      "tier": "core",
+      "items": [
+        { "name": "Tailwind CSS", "filterKey": "Tailwind CSS" },
+        { "name": "Styled-components", "filterKey": "Styled-components" },
+        { "name": "SASS", "filterKey": "SASS" },
+        { "name": "TanStack Query", "filterKey": "TanStack Query" },
+        { "name": "Redux Toolkit", "filterKey": "Redux Toolkit" }
+      ]
     },
     {
-      "number": "03",
-      "category": "Product Planning",
-      "title": "AI 일정 관리 서비스 기획",
-      "description": "PM으로서 서비스 기획 및 11명 팀 협업 진행, UMC PM DAY 기획 우수상 수상",
-      "projectLabel": "TAMINGO!",
-      "projectSlug": "tamingo",
-      "previewImage": "/media/tamingo.png",
-      "brandColor": "#22C7A9"
+      "category": "협업 도구",
+      "tier": "core",
+      "items": [
+        { "name": "Git", "filterKey": "Git" },
+        { "name": "GitHub", "filterKey": "GitHub" },
+        { "name": "Figma", "filterKey": "Figma" },
+        { "name": "Notion", "filterKey": "Notion" }
+      ]
+    },
+    {
+      "category": "백엔드 및 데이터베이스",
+      "tier": "experienced",
+      "items": [
+        { "name": "Node.js", "filterKey": "Node.js" },
+        { "name": "Express", "filterKey": "Express" },
+        { "name": "MySQL", "filterKey": "MySQL" },
+        { "name": "SQLite", "filterKey": "SQLite" },
+        { "name": "Python", "filterKey": "Python" }
+      ]
+    },
+    {
+      "category": "인프라",
+      "tier": "experienced",
+      "items": [
+        { "name": "AWS EC2", "filterKey": "AWS EC2" },
+        { "name": "Vercel", "filterKey": "Vercel" },
+        { "name": "Linux", "filterKey": "Linux" },
+        { "name": "GitHub Actions", "filterKey": "GitHub Actions" }
+      ]
+    },
+    {
+      "category": "모바일 및 응용소프트웨어",
+      "tier": "experienced",
+      "items": [
+        { "name": "Flutter", "filterKey": "Flutter" },
+        { "name": "C#", "filterKey": "C#" },
+        { "name": ".NET", "filterKey": ".NET" },
+        { "name": "Java", "filterKey": "Java" },
+        { "name": "C/C++", "filterKey": "C/C++" }
+      ]
     }
   ],
-  "skills": {
-    "core": [
-      {
-        "category": "Frontend Development",
-        "items": [
-          { "name": "React", "icon": "react", "filterKey": "React" },
-          { "name": "TypeScript", "icon": "typescript", "filterKey": "TypeScript" },
-          { "name": "JavaScript", "icon": "javascript", "filterKey": "JavaScript" },
-          { "name": "HTML5", "icon": "html", "filterKey": "HTML" },
-          { "name": "CSS3", "icon": "css", "filterKey": "CSS" }
-        ]
-      },
-      {
-        "category": "Styling & State Management",
-        "items": [
-          { "name": "Tailwind CSS", "icon": "tailwind", "filterKey": "Tailwind CSS" },
-          { "name": "Styled-components", "icon": "styled", "filterKey": "Styled-components" },
-          { "name": "SASS", "icon": "sass", "filterKey": "SASS" },
-          { "name": "TanStack Query", "icon": "query", "filterKey": "TanStack Query" },
-          { "name": "Redux Toolkit", "icon": "redux", "filterKey": "Redux Toolkit" }
-        ]
-      },
-      {
-        "category": "Collaboration & Design",
-        "items": [
-          { "name": "Git", "icon": "git", "filterKey": "Git" },
-          { "name": "GitHub", "icon": "github", "filterKey": "GitHub" },
-          { "name": "Figma", "icon": "figma", "filterKey": "Figma" },
-          { "name": "Notion", "icon": "notion", "filterKey": "Notion" }
-        ]
-      }
-    ],
-    "experienced": [
-      {
-        "category": "Backend & Database",
-        "items": [
-          { "name": "Node.js", "icon": "node", "filterKey": "Node.js" },
-          { "name": "Express", "icon": "express", "filterKey": "Express" },
-          { "name": "MySQL", "icon": "mysql", "filterKey": "MySQL" },
-          { "name": "SQLite", "icon": "sqlite", "filterKey": "SQLite" },
-          { "name": "Python", "icon": "python", "filterKey": "Python" }
-        ]
-      },
-      {
-        "category": "Infrastructure & Environment",
-        "items": [
-          { "name": "AWS EC2", "icon": "aws", "filterKey": "AWS EC2" },
-          { "name": "Vercel", "icon": "vercel", "filterKey": "Vercel" },
-          { "name": "Linux", "icon": "linux", "filterKey": "Linux" },
-          { "name": "GitHub Actions", "icon": "actions", "filterKey": "GitHub Actions" }
-        ]
-      },
-      {
-        "category": "Mobile & Application",
-        "items": [
-          { "name": "Flutter", "icon": "flutter", "filterKey": "Flutter" },
-          { "name": "C#", "icon": "csharp", "filterKey": "C#" },
-          { "name": ".NET", "icon": "dotnet", "filterKey": ".NET" },
-          { "name": "Java", "icon": "java", "filterKey": "Java" },
-          { "name": "C/C++", "icon": "cpp", "filterKey": "C/C++" }
-        ]
-      }
-    ]
-  },
   "contact": {
-    "mainCopyLine1": "사용자가 원하는 서비스를",
-    "mainCopyLine2": "함께 만들어가고 싶습니다.",
-    "subCopyLine1": "서비스의 시작을 고민하는 순간부터",
-    "subCopyLine2": "사용자가 직접 경험하는 순간까지 함께하는 개발자가 되겠습니다.",
-    "emailCta": "이메일 보내기"
+    "message": "사용자가 원하는 서비스를 함께 만들어가고 싶습니다."
   }
 }

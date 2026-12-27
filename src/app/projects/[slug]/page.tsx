@@ -2,8 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  getAdjacentFeaturedProjects,
-  getFeaturedProjects,
+  getAllProjects,
   getProjectBySlug,
   getSiteContent,
 } from '@/lib/content';
@@ -17,11 +16,8 @@ interface ProjectPageProps {
 }
 
 export function generateStaticParams() {
-  const featured = getFeaturedProjects();
-  return [
-    ...featured.map((p) => ({ slug: p.slug })),
-    { slug: 'bread' },
-  ];
+  const all = getAllProjects();
+  return [...all.map((p) => ({ slug: p.slug })), { slug: 'bread' }];
 }
 
 export async function generateMetadata({
@@ -42,35 +38,25 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project || !project.featured) {
+  if (!project) {
     notFound();
   }
 
   const site = getSiteContent();
-  const { prev, next, index, total } = getAdjacentFeaturedProjects(project.slug);
 
   return (
     <main className="detail-page">
-      <ProjectVideoHero
-        project={project}
-        index={index}
-        total={total}
-        nextProject={next}
-      />
+      <ProjectVideoHero project={project} />
       <ProjectOverview project={project} />
       <ProjectCaseStudy project={project} />
-      <ProjectNavigation
-        project={project}
-        prevProject={prev}
-        nextProject={next}
-      />
+      <ProjectNavigation />
       <footer className="detail-footer">
         <div className="container container--narrow detail-footer__inner">
           <span>
-            © 2026 {site.owner.name} ({site.owner.nameEn}) · {site.owner.role}
+            © 2026 {site.owner.name} · {site.owner.nameEn}
           </span>
-          <a href={`mailto:${site.owner.email}`} className="inline-link">
-            {site.owner.email} ↗
+          <a href={`mailto:${site.owner.email}`} className="text-link">
+            {site.owner.email}
           </a>
         </div>
       </footer>

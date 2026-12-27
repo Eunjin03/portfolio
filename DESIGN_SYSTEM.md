@@ -1,59 +1,58 @@
-# 오은진 프론트엔드 개발자 포트폴리오 — 디자인 시스템 & 아키텍처 문서
+# 오은진 포트폴리오 — 2차 에디토리얼 디자인 시스템 문서
 
-**"기획자처럼 고민하고, 개발자의 기술로 구현합니다." (From Planning to Product)**
+**"기획자처럼 고민하고, 개발자의 기술로 구현합니다."**
 
-채용 담당자와 기술 면접관이 첫 5초 안에 지원자의 정체성·강점을 파악하고, 30초 안에 주요 경험과 프로젝트를 탐색·검증할 수 있도록 전면 리디자인된 포트폴리오 기준 문서입니다.
-
----
-
-## 1. 디자인 컨셉 & 원칙
-- **키워드**: Clear · Professional · Thoughtful · Interactive · Personal
-- **방향성**: 잘 편집된 디지털 매거진의 정보 전달력 + 현대적인 프로덕트 웹사이트의 인터랙션
-- **제거된 레거시**: 기존 유채꽃 비주얼·인용문·`PixelFull13`·커스텀 커서·꽃잎/빛 번짐/하단 더미·강제 스크롤(`ChapterScrollManager`, `Lenis`)·독립 영상 릴·Shields.io 배지 나열 전면 제거
+Editorial · Minimal · Refined · Typography-driven · Content-first · Flat UI 원칙으로 정제된 오은진(Eunjin Oh) 포트폴리오의 디자인 기준 문서입니다.
 
 ---
 
-## 2. 디자인 시스템 (`src/styles/tokens.css`, `src/app/globals.css`)
+## 1. 절대 준수 규칙
+- **타이포그래피 최소 크기**: 모든 한글 텍스트(메뉴, 버튼, 날짜, 역할, 기술명, 상세 메타, 토스트 포함) **최소 `15px`**, 일반 한글 본문 **데스크톱·모바일 모두 `16px` 이상**.
+- **그림자 전면 금지**: `box-shadow`, `text-shadow`, `filter: drop-shadow`를 기본·호버·포커스·토스트·헤더·상세 페이지 전 구간에서 미사용 (키보드 접근성은 `outline` 유지).
+- **단일 섹션 제목**: 영문 소타이틀 + 한글 제목 + 설명 반복 구조 전면 제거 (`프로젝트`, `경력 및 학력`, `기술`, `수상 및 활동`).
+- **플랫 & 노-클러터**: Bento Grid, 검은 연락처 박스, Key Experience 3열 카드, 장식용 아이콘·이모지·컬러 점·알약 배지·반복 Reveal 제거.
 
-### 2.1 Color System
+---
+
+## 2. 디자인 토큰 (`src/styles/tokens.css`)
+
+### Color System
 | 토큰 | 값 | 용도 |
 |---|---|---|
-| `--bg-base` | `#FAFBFB` | 페이지 기본 배경 |
-| `--surface` | `#FFFFFF` | 주요 카드·표면 |
-| `--surface-secondary` | `#F1F4F4` | 보조 표면 (Core Stack / Experienced Skills) |
-| `--text-primary` | `#171C1C` | 제목 및 강조 본문 |
-| `--text-secondary` | `#505B5B` | 일반 본문 및 설명 |
-| `--text-muted` | `#667373` | 메타 정보·보조 라벨 |
-| `--border` | `#E2E7E7` | 얇은 구분선 및 테두리 |
-| `--accent` | `#006B61` | Deep Teal 포인트 (CTA, 활성 탭, 핵심 강조 — 5~10% 이내) |
-| `--accent-hover` | `#00554D` | 포인트 호버 |
-| `--accent-light` | `#E4F3F0` | 포인트 연한 배경 |
-| `--dark` | `#101515` | 영상 히어로·연락처 카드·다크 푸터 |
+| `--bg-base` | `#FFFFFF` | 전체 기본 화이트 배경 |
+| `--surface-subtle` | `#F6F7F7` | 썸네일 기본 표면 |
+| `--text-primary` | `#191B1B` | 제목, 슬로건(단일 차콜), 활성 항목 |
+| `--text-secondary` | `#454B4B` | 본문, 설명 |
+| `--text-muted` | `#626969` | 날짜, 메타, 비활성 탭 |
+| `--border` | `#E5E8E8` | 얇은 구분선, 입력·썸네일 경계 |
+| `--accent` | `#006B61` | 링크 호버·활성 필터·포커스 등 기능적 강조 |
 
-### 2.2 Typography & Service Brand Themes
-- **기본 서체**: `Pretendard Variable` (한글 `word-break: keep-all`, 본문 행간 `1.72`, 제목 자간 `-0.03em`)
-- **영문/숫자**: `Inter` / `ui-monospace` (`tabular-nums`)
-- **프로젝트별 전용 브랜드 컬러 & 지연 로딩 서체 (`src/lib/serviceFonts.ts`)**:
-  - BTMS (`#20356E`, `KoPub World Dotum`), MOABA (`#5E35F0`, `Fredoka`), NOOK (`#0E1430`, `SUIT`), TAMINGO! (`#22C7A9`, `Paperlogy`), 빵범대 (`#C68B59`, `NanumSquareNeo`), XRPedia (`#465AF2`, `Pretendard`)
-
-### 2.3 Layout & Motion
-- 최대 너비 `1200px` (Case Study 본문 `920px`), Desktop 12열 비대칭 그리드, Gap `24px`, Section Gap `80~120px`
-- 기본 이징 `cubic-bezier(0.22, 1, 0.36, 1)`, Hover `200ms`, UI `300ms`, Reveal `450ms`, 프로젝트 전환 `700ms`
+### Typography Scale (`Pretendard Variable`)
+| 토큰 | 크기 (Desktop / Mobile) | 굵기 | 행간 | 용도 |
+|---|---|---|---|---|
+| `--text-display` | `48px` / `32px` (`clamp`) | `700` | `1.3` | 메인 슬로건 |
+| `--text-h1` | `32px` / `26px` (`clamp`) | `700` | `1.35` | 섹션 제목 |
+| `--text-h2` | `24px` / `22px` (`clamp`) | `600` | `1.4` | 프로젝트명, 문제 해결 제목 |
+| `--text-h3` | `20px` / `18px` (`clamp`) | `600` | `1.45` | 하위 제목, 회사명, 사이드 프로젝트명 |
+| `--text-body-lg` | `18px` / `17px` (`clamp`) | `400` | `1.7` | 메인 소개, 프로젝트 개요 리드 |
+| `--text-body` | `16px` / `16px` | `400` | `1.7` | 본문, 프로젝트 설명, 리스트 |
+| `--text-label` | `15px` / `15px` | `500` | `1.5` | 메뉴, 필터, 버튼, 날짜, 역할, 메타 |
 
 ---
 
-## 3. 정보 구조 (Information Architecture)
+## 3. 정보 구조 및 섹션 구성
 
 ### Main Page (`/`)
-1. **Header (`SiteHeader`)**: 68px 고정형, 스크롤 시 반투명 화이트 전환, 활성 섹션 표시, 모바일 드로어 메뉴
-2. **Landing & About (`LandingSection` + `ProfileOverview` + `KeyExperience`)**: 12열 비대칭 Bento(좌 7열 슬로건·소개·CTA / 우 5열 프로필·경력요약·주력기술·즉시 연락처) + 하단 전체 폭 핵심 경험 3건(BTMS·MOABA·TAMINGO!)
-3. **Projects (`ProjectsSection` + `ProjectFilter` + `ProjectCard`)**: 대표 6 + 사이드 8 총 14개 통합 탐색, 구분+역할+기술 조합 필터, Desktop 3열/Tablet 2열/Mobile 1열, 호버 시 단일 무음 영상 미리보기
-4. **Experience & Education (`ExperienceSection`)**: 경력과 학력 분리, 펼쳐보기, 관련 프로젝트 상세 연결
-5. **Skills (`SkillsSection`)**: Core vs Experienced 위계 분리, 통일된 SVG 아이콘+텍스트, 클릭 시 `#projects` 해당 기술 필터링
-6. **Awards, Certifications & Activities (`ActivitiesSection`)**: 수상내역·자격증·대외활동 리스트 및 수상 프로젝트 연결
-7. **Contact & Footer (`ContactSection`)**: Charcoal `#101515` 다크 앵커 푸터, 이메일 보내기·복사, 외부 채널, Back to Top
+1. **Header (`SiteHeader`)**: 68px 플랫 화이트, 그림자·블러 없음, `소개 · 프로젝트 · 경력 · 기술 · 활동 · 연락처` (`15px`).
+2. **Landing (`LandingSection`)**: 타이포그래피 중심 간결한 자기소개(실제 프로필 사진 제공 시 65:35 2열 4:5 자동 지원), 정렬된 텍스트 링크(`ibsuny3214@naver.com` 복사 / GitHub / Velog / Notion). `1440×900` 첫 화면에서 바로 아래 `프로젝트` 섹션과 첫 행 썸네일 노출.
+3. **Projects (`ProjectsSection` + `ProjectFilter` + `ProjectCard`)**:
+   - 좌측 구분 탭(`전체`, `대표 프로젝트`, `사이드 프로젝트`) + 우측 `역할별 보기` 드롭다운, URL 쿼리 + `sessionStorage` 상태·스크롤 복원.
+   - 대표 프로젝트 6개: 3열/2열/1열 플랫 그리드, 핵심 영역 중심 썸네일 프레이밍, 호버 시 단일 무음 영상 미리보기, 클릭 시 **Shared Element Transition**.
+   - 사이드 프로젝트 8개: 가상 썸네일 없이 간결한 에디토리얼 리스트(`프로젝트명 · 한 줄 설명 · 역할 · 문서 링크`).
+4. **Experience & Education (`ExperienceSection`)**: `(주)비티엠써비스` 1개 회사 단위 그룹화(시스템사업부 정규직 → 시스템사업부 인턴 → 경영지원부 인턴) + 학력(광운대학교 + 졸업작품 MOABA 링크).
+5. **Skills (`SkillsSection`)**: 박스·아이콘 없는 타이포그래피 리스트, 실제 프로젝트가 존재하는 기술만 필터 버튼으로 동작.
+6. **Awards & Activities (`ActivitiesSection`)**: 수상내역·자격증·대외활동(`UMC 7~10기` 단일 그룹 + 개별 4개 활동), 실제 프로젝트명 직접 링크.
+7. **Contact & Footer (`ContactSection`)**: 화이트 배경, 한 줄 마무리 문구, 이메일·복사·외부 채널·저작권·맨 위로.
 
 ### Project Detail Page (`/projects/[slug]`)
-1. **Shared Element Transition (`ProjectTransitionProvider`)**: 선택한 썸네일이 현재 좌표에서 전체 화면으로 확장(GSAP)되며 `/projects/[slug]`로 매끄럽게 전환, 복귀 시 필터·스크롤 위치 복원
-2. **Fullscreen Project Video (`ProjectVideoHero`)**: `100svh`/`100dvh`, 전면 60% 오버레이 제거(상하 텍스트 영역만 최소 그라데이션), 재생·음소거·전체화면 컨트롤, NOOK 세로 모바일 프레임 보존, BTMS 2화면 전환, 스크롤 시 짧은 축소 전환(GSAP ScrollTrigger)
-3. **Case Study (`ProjectOverview` + `ProjectCaseStudy` + `ProjectNavigation`)**: Overview → Background → My Contribution → Problem Solving(Problem/Analysis/Solution/Result) → 추가 기능 화면 갤러리 → Results & Takeaways → 이전/다음 프로젝트 카드 및 목록 복귀
+- **Shared Element Transition (`ProjectTransitionProvider`)** → **Fullscreen Project Video (`ProjectVideoHero`, `100svh`/`100dvh`)** → **GSAP ScrollTrigger 스크롤 축소** → **개요 · 배경 · 담당 역할 · 문제 해결 · 주요 기능 · 성과 및 회고 · 이전/다음 프로젝트 탐색**.

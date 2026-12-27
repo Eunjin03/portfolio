@@ -2,7 +2,6 @@ import {
   getActivitiesContent,
   getAllProjects,
   getCareerContent,
-  getFeaturedProjects,
   getSiteContent,
 } from '@/lib/content';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -16,7 +15,6 @@ import { ContactSection } from '@/components/ContactSection';
 export default function HomePage() {
   const site = getSiteContent();
   const allProjects = getAllProjects();
-  const featuredProjects = getFeaturedProjects();
   const career = getCareerContent();
   const activities = getActivitiesContent();
 
@@ -28,10 +26,10 @@ export default function HomePage() {
         nav={site.nav}
       />
       <main id="top" className="main-page">
-        <LandingSection site={site} featuredProjects={featuredProjects} />
+        <LandingSection site={site} projects={allProjects} />
         <ProjectsSection projects={allProjects} />
         <ExperienceSection data={career} />
-        <SkillsSection skills={site.skills} />
+        <SkillsSection skills={site.skills} projects={allProjects} />
         <ActivitiesSection
           awards={career.awards}
           certifications={career.certifications}

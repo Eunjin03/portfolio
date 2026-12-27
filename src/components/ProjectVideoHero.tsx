@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { ProjectItem } from '@/lib/content';
@@ -12,17 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface ProjectVideoHeroProps {
   project: ProjectItem;
-  index: number;
-  total: number;
-  nextProject: ProjectItem | null;
 }
 
-export function ProjectVideoHero({
-  project,
-  index,
-  total,
-  nextProject,
-}: ProjectVideoHeroProps) {
+export function ProjectVideoHero({ project }: ProjectVideoHeroProps) {
   const { notifyDetailReady, returnToProjectList } = useProjectTransition();
 
   const heroWrapRef = useRef<HTMLElement | null>(null);
@@ -30,18 +21,39 @@ export function ProjectVideoHero({
   const hudRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
   const [videoFailed, setVideoFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [showInfo, setShowInfo] = useState(true);
 
-  const imageScreens =
-    !project.video && project.gallery && project.gallery.length > 0
-      ? project.gallery.filter((item) => item.type === 'image')
-      : [];
+  // ESC key: exit fullscreen first if active, otherwise return to previous list state
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key !== 'Escape' ||
+        e.repeat ||
+        e.defaultPrevented ||
+        e.isComposing
+      ) {
+        return;
+      }
 
-  // Load brand font, scroll to top on detail entry, and notify shared transition ready
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+
+      if (document.querySelector('dialog[open], [aria-modal="true"]')) {
+        return;
+      }
+
+      e.preventDefault();
+      returnToProjectList();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [returnToProjectList]);
+
   useEffect(() => {
     loadServiceFont(project.fontKey);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -53,7 +65,6 @@ export function ProjectVideoHero({
     return () => window.cancelAnimationFrame(rafId);
   }, [project.slug, project.fontKey, notifyDetailReady]);
 
-  // Respect prefers-reduced-motion
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReducedMotion(mq.matches);
@@ -62,7 +73,6 @@ export function ProjectVideoHero({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Autoplay muted video when visible, pause when scrolled away or tab hidden
   useEffect(() => {
     const video = videoRef.current;
     const hero = heroWrapRef.current;
@@ -73,12 +83,8 @@ export function ProjectVideoHero({
     const syncPlayback = () => {
       if (reducedMotion || document.hidden || !visible) {
         video.pause();
-        setIsPlaying(false);
       } else {
-        video
-          .play()
-          .then(() => setIsPlaying(true))
-          .catch(() => setIsPlaying(false));
+        video.play().catch(() => {});
       }
     };
 
@@ -101,7 +107,6 @@ export function ProjectVideoHero({
     };
   }, [project.video, videoFailed, reducedMotion]);
 
-  // Short non-blocking scroll-shrink transition from fullscreen video -> editorial case study
   useEffect(() => {
     const hero = heroWrapRef.current;
     const frame = frameRef.current;
@@ -113,7 +118,7 @@ export function ProjectVideoHero({
         scrollTrigger: {
           trigger: hero,
           start: 'top top',
-          end: '+=42%',
+          end: '+=40%',
           scrub: true,
         },
       });
@@ -122,7 +127,7 @@ export function ProjectVideoHero({
         frame,
         {
           scale: 0.94,
-          borderRadius: 20,
+          borderRadius: 10,
           ease: 'none',
         },
         0
@@ -131,7 +136,7 @@ export function ProjectVideoHero({
           hud,
           {
             opacity: 0,
-            y: -18,
+            y: -14,
             ease: 'none',
           },
           0
@@ -139,7 +144,7 @@ export function ProjectVideoHero({
         .to(
           hero,
           {
-            backgroundColor: '#FAFBFB',
+            backgroundColor: '#FFFFFF',
             ease: 'none',
           },
           0.1
@@ -148,38 +153,6 @@ export function ProjectVideoHero({
 
     return () => ctx.revert();
   }, [reducedMotion]);
-
-  const handleTogglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const handleToggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !isMuted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
-
-  const handleFullscreen = () => {
-    const target = videoRef.current ?? frameRef.current;
-    if (!target) return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else if (target.requestFullscreen) {
-      target.requestFullscreen().catch(() => {});
-    }
-  };
 
   const handleSkipToDetails = () => {
     const target = document.getElementById('case-study-overview');
@@ -190,31 +163,31 @@ export function ProjectVideoHero({
     });
   };
 
-  const activeStaticSrc =
-    imageScreens[activeImageIdx]?.src ?? project.poster ?? project.thumbnail;
+  const activeStaticSrc = project.poster ?? project.thumbnail;
 
-  const formattedIdx = String(index).padStart(2, '0');
-  const formattedTotal = String(total).padStart(2, '0');
+  const isSide = project.category === 'side';
+  const heroBg = isSide
+    ? '#EEF2F2'
+    : project.portrait
+      ? project.brandColor
+      : '#141717';
 
   return (
     <section
       ref={heroWrapRef}
+      data-snap-section="true"
+      data-kind={project.category}
       className="detail-hero"
-      style={{
-        backgroundColor: project.portrait ? project.brandColor : '#101515',
-      }}
-      aria-label={`${project.title} 시연 영상`}
+      style={{ backgroundColor: heroBg }}
+      aria-label={`${project.title} 시연 화면`}
     >
       <div
         ref={frameRef}
         className={`detail-hero__frame${
-          project.portrait ? ' detail-hero__frame--portrait' : ''
+          project.portrait && !isSide ? ' detail-hero__frame--portrait' : ''
         }${project.trimLetterbox ? ' detail-hero__frame--trim' : ''}`}
-        style={{
-          backgroundColor: project.portrait ? project.brandColor : '#101515',
-        }}
+        style={{ backgroundColor: heroBg }}
       >
-        {/* 실제 서비스 영상 또는 이미지 */}
         {project.video && !videoFailed ? (
           project.portrait ? (
             <div className="detail-hero__portrait-stage">
@@ -224,7 +197,7 @@ export function ProjectVideoHero({
                   className="detail-hero__portrait-video"
                   src={project.video}
                   poster={project.poster ?? undefined}
-                  muted={isMuted}
+                  muted
                   loop
                   playsInline
                   preload="metadata"
@@ -239,7 +212,7 @@ export function ProjectVideoHero({
               className="detail-hero__video"
               src={project.video}
               poster={project.poster ?? undefined}
-              muted={isMuted}
+              muted
               loop
               playsInline
               preload="metadata"
@@ -259,84 +232,67 @@ export function ProjectVideoHero({
           </div>
         )}
 
-        {/* 텍스트 영역에만 최소 가독성 그라데이션 (기존 60% 전면 오버레이 제거) */}
-        <div className="detail-hero__grad-top" aria-hidden="true" />
-        <div className="detail-hero__grad-bottom" aria-hidden="true" />
+        {/* 정보 표시 중일 때만 영상/커버 전체를 덮는 검정 반투명 오버레이 */}
+        <div
+          className={`detail-hero__scrim${
+            !showInfo ? ' detail-hero__scrim--hidden' : ''
+          }`}
+          aria-hidden="true"
+        />
 
-        {/* HUD 컨트롤 및 오버레이 정보 */}
         <div ref={hudRef} className="detail-hero__hud">
           <div className="detail-hero__top-bar">
             <button
               type="button"
               onClick={returnToProjectList}
-              className="hero-ctrl-btn hero-ctrl-btn--back"
+              className={`hero-back-icon-btn${
+                !showInfo ? ' hero-back-icon-btn--unveiled' : ''
+              }`}
+              aria-label="프로젝트 목록으로 돌아가기"
             >
-              <span aria-hidden="true">←</span>
-              <span>프로젝트 목록</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M15 5L8 12L15 19"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
 
-            <div className="detail-hero__controls">
-              {project.video && !videoFailed ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={handleTogglePlay}
-                    className="hero-ctrl-btn"
-                    aria-label={isPlaying ? '영상 일시정지' : '영상 재생'}
-                  >
-                    {isPlaying ? '일시정지' : '재생'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleToggleMute}
-                    className="hero-ctrl-btn"
-                    aria-label={isMuted ? '음소거 해제' : '음소거'}
-                  >
-                    {isMuted ? '음소거됨' : '소리 켜짐'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleFullscreen}
-                    className="hero-ctrl-btn"
-                    aria-label="전체화면"
-                  >
-                    전체화면
-                  </button>
-                </>
-              ) : imageScreens.length > 1 ? (
-                <div className="hero-screen-switch" role="tablist" aria-label="화면 전환">
-                  {imageScreens.map((screen, sIdx) => (
-                    <button
-                      key={screen.src}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeImageIdx === sIdx}
-                      className={`hero-ctrl-btn${
-                        activeImageIdx === sIdx ? ' hero-ctrl-btn--active' : ''
-                      }`}
-                      onClick={() => setActiveImageIdx(sIdx)}
-                    >
-                      화면 {sIdx + 1}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
+            <div className="detail-hero__top-actions">
+              <button
+                type="button"
+                className="hero-ctrl-btn"
+                aria-controls="hero-info"
+                aria-expanded={showInfo}
+                onClick={() => setShowInfo((prev) => !prev)}
+              >
+                {showInfo ? '정보 숨기기' : '정보 보기'}
+              </button>
             </div>
           </div>
 
-          <div className="detail-hero__bottom-bar">
+          <div
+            id="hero-info"
+            hidden={!showInfo}
+            className="detail-hero__center"
+          >
             <div className="detail-hero__info">
               <p className="detail-hero__role">
                 <span>{project.roleDisplay}</span>
-                <span aria-hidden="true">·</span>
-                <span>{project.techStack.slice(0, 3).join(' · ')}</span>
+                <span aria-hidden="true"> · </span>
+                <span>{project.techStack.slice(0, 3).join(', ')}</span>
               </p>
+
               <h1
                 className="detail-hero__title"
                 style={{ fontFamily: project.brandFont }}
               >
                 {project.title}
               </h1>
+
               <p className="detail-hero__summary">{project.summary}</p>
 
               <div className="detail-hero__cta-row">
@@ -350,7 +306,15 @@ export function ProjectVideoHero({
                   }}
                 >
                   <span>프로젝트 상세 보기</span>
-                  <span aria-hidden="true">↓</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M8 3.5V12.5M4 8.5L8 12.5L12 8.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
 
                 {project.links.service && (
@@ -360,26 +324,10 @@ export function ProjectVideoHero({
                     rel="noopener noreferrer"
                     className="hero-ctrl-btn"
                   >
-                    <span>서비스 바로가기</span>
-                    <span aria-hidden="true">↗</span>
+                    서비스 바로가기
                   </a>
                 )}
               </div>
-            </div>
-
-            <div className="detail-hero__pager">
-              <span className="detail-hero__counter">
-                <strong>{formattedIdx}</strong> / {formattedTotal}
-              </span>
-              {nextProject && (
-                <Link
-                  href={`/projects/${nextProject.slug}`}
-                  className="hero-ctrl-btn"
-                >
-                  <span>다음: {nextProject.shortTitle}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              )}
             </div>
           </div>
         </div>

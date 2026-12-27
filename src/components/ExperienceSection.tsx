@@ -1,143 +1,117 @@
-'use client';
-
-import React, { useState } from 'react';
-import Link from 'next/link';
-import type { CareerContent } from '@/lib/content';
-import { Reveal } from './Reveal';
+import React from "react";
+import Link from "next/link";
+import type { CareerContent, CareerEntry } from "@/lib/content";
 
 interface ExperienceSectionProps {
   data: CareerContent;
 }
 
-export function ExperienceSection({ data }: ExperienceSectionProps) {
-  const [expandedIdx, setExpandedIdx] = useState<Record<number, boolean>>({
-    0: true,
-    2: true,
-  });
+interface GroupedCompany {
+  organization: string;
+  entries: CareerEntry[];
+}
 
-  const toggleCareer = (idx: number) => {
-    setExpandedIdx((prev) => ({ ...prev, [idx]: !prev[idx] }));
-  };
+function groupCareerByCompany(entries: CareerEntry[]): GroupedCompany[] {
+  const groups: GroupedCompany[] = [];
+  for (const entry of entries) {
+    const existing = groups.find((g) => g.organization === entry.organization);
+    if (existing) {
+      existing.entries.push(entry);
+    } else {
+      groups.push({ organization: entry.organization, entries: [entry] });
+    }
+  }
+  return groups;
+}
+
+export function ExperienceSection({ data }: ExperienceSectionProps) {
+  const companyGroups = groupCareerByCompany(data.career);
 
   return (
     <section
       id="experience"
+      data-snap-section="true"
       className="section"
       aria-labelledby="experience-heading"
     >
       <div className="container">
-        <Reveal>
-          <div className="section-head">
-            <div>
-              <span className="en-label">Experience &amp; Education</span>
-              <h2 id="experience-heading" className="section-heading">
-                경력 및 학력
-              </h2>
-            </div>
-          </div>
+        <h2 id="experience-heading" className="section-heading">
+          경력 및 학력
+        </h2>
 
-          {/* 경력 영역 */}
-          <div className="exp-group">
-            <h3 className="exp-group__label">경력</h3>
-            <ol className="exp-list">
-              {data.career.map((item, idx) => {
-                const isOpen = Boolean(expandedIdx[idx]);
-                const hasMore = item.details.length > 0;
-                return (
-                  <li key={`${item.organization}-${idx}`} className="exp-row">
-                    <div className="exp-row__left">
-                      <span className="exp-row__period">{item.period}</span>
-                      <span className="exp-row__type">{item.employmentType}</span>
-                    </div>
+        <div className="exp-block">
+          <h3 className="subsection-title">경력</h3>
 
-                    <div className="exp-row__right">
-                      <div className="exp-row__head">
-                        <h4 className="exp-row__org">{item.organization}</h4>
-                        <span className="exp-row__role">{item.role}</span>
+          <div className="company-list">
+            {companyGroups.map((group) => (
+              <div key={group.organization} className="company-group">
+                <div className="company-group__name">
+                  <h4>{group.organization}</h4>
+                </div>
+
+                <ol className="company-group__roles">
+                  {group.entries.map((entry, idx) => (
+                    <li key={`${entry.period}-${idx}`} className="role-entry">
+                      <div className="role-entry__header">
+                        <span className="role-entry__period">
+                          {entry.period}
+                        </span>
+                        <span className="role-entry__title">
+                          {entry.role} · {entry.employmentType}
+                        </span>
                       </div>
 
-                      <p className="exp-row__summary">{item.summary}</p>
+                      <ul className="plain-list">
+                        {entry.details.map((detail, dIdx) => (
+                          <li key={dIdx}>{detail}</li>
+                        ))}
+                      </ul>
 
-                      {hasMore && (
-                        <div className="exp-row__details-wrap">
-                          <button
-                            type="button"
-                            className="exp-toggle-btn"
-                            aria-expanded={isOpen}
-                            onClick={() => toggleCareer(idx)}
-                          >
-                            <span>{isOpen ? '주요 업무 접기' : '주요 업무 보기'}</span>
-                            <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
-                          </button>
-
-                          {isOpen && (
-                            <ul className="exp-row__details">
-                              {item.details.map((detail, dIdx) => (
-                                <li key={dIdx}>{detail}</li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      )}
-
-                      {item.projectSlug && (
-                        <div className="exp-row__link-wrap">
+                      {entry.projectSlug && (
+                        <p className="edu-row__link">
+                          사내 프로젝트{": "}
                           <Link
-                            href={`/projects/${item.projectSlug}`}
-                            className="inline-link"
+                            href={`/projects/${entry.projectSlug}`}
+                            className="text-link"
                           >
-                            <span>관련 프로젝트: {item.projectLabel ?? item.projectSlug}</span>
-                            <span aria-hidden="true">↗</span>
+                            {entry.projectLabel ?? entry.projectSlug}
                           </Link>
-                        </div>
+                        </p>
                       )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
           </div>
+        </div>
 
-          {/* 학력 영역 (경력과 명확히 구분) */}
-          <div className="exp-group exp-group--education">
-            <h3 className="exp-group__label">학력</h3>
-            <ol className="exp-list">
-              {data.education.map((edu, idx) => (
-                <li key={`${edu.organization}-${idx}`} className="exp-row">
-                  <div className="exp-row__left">
-                    <span className="exp-row__period">{edu.period}</span>
-                    <span className="exp-row__type">{edu.degree}</span>
-                  </div>
+        <div className="exp-block exp-block--edu">
+          <h3 className="subsection-title">학력</h3>
 
-                  <div className="exp-row__right">
-                    <div className="exp-row__head">
-                      <h4 className="exp-row__org">{edu.organization}</h4>
-                      <span className="exp-row__role">{edu.major}</span>
-                    </div>
-
-                    <ul className="exp-row__details">
-                      {edu.details.map((line, dIdx) => (
-                        <li key={dIdx}>{line}</li>
-                      ))}
-                    </ul>
-
-                    {edu.projectSlug && (
-                      <div className="exp-row__link-wrap">
-                        <Link
-                          href={`/projects/${edu.projectSlug}`}
-                          className="inline-link"
-                        >
-                          <span>졸업작품: {edu.projectLabel ?? edu.projectSlug}</span>
-                          <span aria-hidden="true">↗</span>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Reveal>
+          <ol className="edu-list">
+            {data.education.map((edu, idx) => (
+              <li key={`${edu.organization}-${idx}`} className="edu-row">
+                <div className="edu-row__period">{edu.period}</div>
+                <div className="edu-row__body">
+                  <h4 className="edu-row__school">{edu.organization}</h4>
+                  <p className="edu-row__major">{edu.major}</p>
+                  {edu.projectSlug && (
+                    <p className="edu-row__link">
+                      졸업작품{": "}
+                      <Link
+                        href={`/projects/${edu.projectSlug}`}
+                        className="text-link"
+                      >
+                        {edu.projectLabel ?? edu.projectSlug}
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

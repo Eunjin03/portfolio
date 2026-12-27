@@ -6,32 +6,23 @@ interface ProjectOverviewProps {
 }
 
 export function ProjectOverview({ project }: ProjectOverviewProps) {
+  const hasLinks = Boolean(
+    project.links.service || project.links.github || project.links.notion
+  );
+
   return (
     <section
       id="case-study-overview"
+      data-snap-section="true"
       className="case-section case-overview"
       aria-labelledby="overview-heading"
     >
       <div className="container container--narrow">
-        <div className="case-overview__header">
-          <div className="case-overview__eyebrow-row">
-            <span
-              className="case-overview__brand-dot"
-              style={{ backgroundColor: project.brandColor }}
-              aria-hidden="true"
-            />
-            <span className="en-label">Project Overview</span>
-          </div>
+        <h2 id="overview-heading" className="sr-only">
+          프로젝트 개요
+        </h2>
 
-          <h2
-            id="overview-heading"
-            className="case-overview__title"
-            style={{ fontFamily: project.brandFont }}
-          >
-            {project.title}
-          </h2>
-          <p className="case-overview__subtitle">{project.overview ?? project.summary}</p>
-        </div>
+        <p className="case-overview__lead">{project.overview ?? project.summary}</p>
 
         <dl className="case-meta-grid">
           <div className="case-meta-item">
@@ -48,49 +39,88 @@ export function ProjectOverview({ project }: ProjectOverviewProps) {
           </div>
           <div className="case-meta-item">
             <dt>주요 기술</dt>
-            <dd>{project.techStack.join(' · ')}</dd>
+            <dd>{project.techStack.join(', ')}</dd>
           </div>
         </dl>
 
-        <div className="case-overview__links">
-          {project.links.service && (
-            <a
-              href={project.links.service}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--primary"
-              style={{
-                backgroundColor: project.brandColor,
-                color: project.buttonText,
-              }}
-            >
-              <span>운영 서비스 보기</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {project.links.github && (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--secondary"
-            >
-              <span>GitHub 저장소</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {project.links.notion && (
-            <a
-              href={project.links.notion}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--secondary"
-            >
-              <span>Notion 상세 문서</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
+        {hasLinks && (
+          <div className="case-overview__links" aria-label="프로젝트 관련 링크">
+            {project.links.service && (
+              <a
+                href={project.links.service}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="case-service-link"
+              >
+                <span>운영 서비스</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="case-service-link__arrow"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            )}
+
+            {(project.links.github || project.links.notion) && (
+              <div className="landing__favicons">
+                {project.links.github && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="landing__favicon-link"
+                    title="GitHub 저장소로 이동"
+                    aria-label="GitHub 저장소로 이동"
+                  >
+                    <img
+                      src="https://github.githubassets.com/favicons/favicon.svg"
+                      alt="GitHub 저장소로 이동"
+                      width={20}
+                      height={20}
+                      className="landing__favicon-img"
+                    />
+                    <span className="landing__favicon-tooltip" role="tooltip">
+                      GitHub 저장소로 이동
+                    </span>
+                  </a>
+                )}
+
+                {project.links.notion && (
+                  <a
+                    href={project.links.notion}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="landing__favicon-link"
+                    title="Notion 상세 문서로 이동"
+                    aria-label="Notion 상세 문서로 이동"
+                  >
+                    <img
+                      src="https://www.notion.so/images/favicon.ico"
+                      alt="Notion 상세 문서로 이동"
+                      width={20}
+                      height={20}
+                      className="landing__favicon-img"
+                    />
+                    <span className="landing__favicon-tooltip" role="tooltip">
+                      Notion 상세 문서로 이동
+                    </span>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
