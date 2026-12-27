@@ -18,7 +18,7 @@
     { "id": "projects", "label": "프로젝트", "href": "#projects" },
     { "id": "experience", "label": "경력 및 학력", "href": "#experience" },
     { "id": "skills", "label": "기술", "href": "#skills" },
-    { "id": "activities", "label": "활동", "href": "#activities" },
+    { "id": "activities", "label": "수상 및 활동", "href": "#activities" },
     { "id": "contact", "label": "연락처", "href": "#contact" }
   ],
   "landing": {
@@ -31,10 +31,10 @@
         {
           "period": "2026.08 — 현재",
           "title": "(주)비티엠써비스",
-          "detail": "시스템사업부 사원"
+          "detail": "시스템사업부 정규직"
         },
         {
-          "period": "2026.06 — 2026.08",
+          "period": "2026.05 — 2026.07",
           "title": "(주)비티엠써비스",
           "detail": "시스템사업부 인턴"
         },
@@ -59,32 +59,32 @@
       "awards": [
         {
           "period": "2025.11",
-          "title": "9th UMC PM DAY",
-          "detail": "기획 우수상 (TAMINGO!)"
+          "title": "UMC PM DAY",
+          "detail": "기획 우수상"
         },
         {
           "period": "2025.03",
-          "title": "XRPL KOREA 해커톤",
-          "detail": "최우수상 (XRPedia)"
+          "title": "XRPL 해커톤",
+          "detail": "최우수상"
         },
         {
           "period": "2025.01",
-          "title": "7th UMC Hackathon",
-          "detail": "우수상 (In2the)"
+          "title": "UMC Hackathon",
+          "detail": "우수상"
         }
       ],
       "activities": [
         {
           "period": "2024.09 — 2026.08",
-          "title": "UMC (University MakeUs Challenger) 7~10기"
+          "title": "UMC 7~10기"
         },
         {
           "period": "2022.05 — 2026.08",
-          "title": "광운대학교 입학전형 홍보대사 '광운알리미'"
+          "title": "광운알리미"
         },
         {
           "period": "2025.03 — 2026.02",
-          "title": "광운대학교 소프트웨어 서포터즈 소원 봉사단"
+          "title": "소원 봉사단"
         }
       ],
       "skillBadges": [

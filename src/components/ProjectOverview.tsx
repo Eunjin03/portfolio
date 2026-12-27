@@ -106,7 +106,7 @@ export function ProjectOverview({ project }: ProjectOverviewProps) {
                     aria-label="Notion 상세 문서로 이동"
                   >
                     <img
-                      src="https://www.notion.so/images/favicon.ico"
+                      src="/icons/notion.svg"
                       alt="Notion 상세 문서로 이동"
                       width={20}
                       height={20}

@@ -1,10 +1,11 @@
-import React from 'react';
-import Link from 'next/link';
+import React from "react";
+import Link from "next/link";
 import type {
   ActivityEntry,
   AwardEntry,
   CertificationEntry,
-} from '@/lib/content';
+} from "@/lib/content";
+import { ArrowRightIcon, ArrowUpRightIcon } from "./DirectionIcons";
 
 interface ActivitiesSectionProps {
   awards: AwardEntry[];
@@ -54,7 +55,7 @@ export function ActivitiesSection({
         </h2>
 
         {/* 수상내역 */}
-        <div className="record-section">
+        <div id="awards" className="record-section record-section--anchor">
           <h3 className="subsection-title">수상내역</h3>
           <ul className="flat-list">
             {awards.map((award, idx) => (
@@ -104,18 +105,20 @@ export function ActivitiesSection({
                     {award.projectSlug ? (
                       <Link
                         href={`/projects/${award.projectSlug}`}
-                        className="text-link"
+                        className="text-link inline-link-icon"
                       >
-                        {award.projectLabel ?? award.projectSlug}
+                        <span>{award.projectLabel ?? award.projectSlug}</span>
+                        <ArrowRightIcon className="inline-link-icon__svg" />
                       </Link>
                     ) : award.externalUrl ? (
                       <a
                         href={award.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-link"
+                        className="text-link inline-link-icon"
                       >
-                        {award.projectLabel ?? '문서'}
+                        <span>{award.projectLabel ?? "문서"}</span>
+                        <ArrowUpRightIcon className="inline-link-icon__svg" />
                       </a>
                     ) : null}
                   </div>
@@ -145,7 +148,7 @@ export function ActivitiesSection({
         </div>
 
         {/* 대외활동 (UMC 7~10기 단일 그룹 + 개별 활동) */}
-        <div className="record-section">
+        <div id="activities-list" className="record-section record-section--anchor">
           <h3 className="subsection-title">대외활동</h3>
 
           <div className="activity-groups">
@@ -171,25 +174,27 @@ export function ActivitiesSection({
                           {entry.description}
                           {entry.projectSlug && (
                             <>
-                              {' '}
+                              {" "}
                               <Link
                                 href={`/projects/${entry.projectSlug}`}
-                                className="text-link"
+                                className="text-link inline-link-icon"
                               >
-                                {entry.projectLabel ?? entry.projectSlug}
+                                <span>{entry.projectLabel ?? entry.projectSlug}</span>
+                                <ArrowRightIcon className="inline-link-icon__svg" />
                               </Link>
                             </>
                           )}
                           {!entry.projectSlug && entry.externalUrl && (
                             <>
-                              {' '}
+                              {" "}
                               <a
                                 href={entry.externalUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-link"
+                                className="text-link inline-link-icon"
                               >
-                                {entry.projectLabel ?? '문서'}
+                                <span>{entry.projectLabel ?? "문서"}</span>
+                                <ArrowUpRightIcon className="inline-link-icon__svg" />
                               </a>
                             </>
                           )}
@@ -220,7 +225,7 @@ export function ActivitiesSection({
                     </p>
                   </div>
                 </div>
-              )
+              ),
             )}
           </div>
         </div>

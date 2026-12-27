@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { CareerContent, CareerEntry } from "@/lib/content";
+import { ArrowRightIcon } from "./DirectionIcons";
 
 interface ExperienceSectionProps {
   data: CareerContent;
@@ -72,9 +73,10 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
                           사내 프로젝트{": "}
                           <Link
                             href={`/projects/${entry.projectSlug}`}
-                            className="text-link"
+                            className="text-link inline-link-icon"
                           >
-                            {entry.projectLabel ?? entry.projectSlug}
+                            <span>{entry.projectLabel ?? entry.projectSlug}</span>
+                            <ArrowRightIcon className="inline-link-icon__svg" />
                           </Link>
                         </p>
                       )}
@@ -101,9 +103,10 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
                       졸업작품{": "}
                       <Link
                         href={`/projects/${edu.projectSlug}`}
-                        className="text-link"
+                        className="text-link inline-link-icon"
                       >
-                        {edu.projectLabel ?? edu.projectSlug}
+                        <span>{edu.projectLabel ?? edu.projectSlug}</span>
+                        <ArrowRightIcon className="inline-link-icon__svg" />
                       </Link>
                     </p>
                   )}

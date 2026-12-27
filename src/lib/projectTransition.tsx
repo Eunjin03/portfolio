@@ -11,6 +11,7 @@ import React, {
 import { usePathname, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import type { ProjectCategory, ProjectItem, ProjectRole } from './content';
+import { scrollToSectionWithHighlight } from './sectionHighlight';
 
 export interface ProjectFilterState {
   category: 'all' | ProjectCategory;
@@ -31,8 +32,9 @@ const VALID_CATEGORIES = new Set(['all', 'featured', 'side']);
 const VALID_ROLES = new Set(['all', 'Frontend', 'Full Stack', 'PM', 'Design']);
 
 interface ActiveTransition {
+  phase: 'opening' | 'closing';
   project: ProjectItem;
-  sourceRect: {
+  sourceRect?: {
     left: number;
     top: number;
     width: number;
@@ -50,7 +52,7 @@ interface ProjectTransitionContextValue {
     project: ProjectItem,
     sourceEl: HTMLElement | null
   ) => void;
-  returnToProjectList: () => void;
+  returnToProjectList: (project?: ProjectItem) => void;
   notifyDetailReady: (slug: string) => void;
   isTransitioning: boolean;
 }
@@ -85,6 +87,7 @@ export function ProjectTransitionProvider({
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const detailReadyRef = useRef<string | null>(null);
+  const closingAnimatedRef = useRef(false);
   const safetyTimerRef = useRef<number>(0);
   const navTimerRef = useRef<number>(0);
 
@@ -155,29 +158,11 @@ export function ProjectTransitionProvider({
     }
   }, [filters, filtersHydrated, pathname]);
 
-  // Restore scroll position when returning to home page
-  useEffect(() => {
-    if (pathname !== '/') return;
-    try {
-      const savedY = window.sessionStorage.getItem(STORAGE_SCROLL_KEY);
-      if (savedY !== null) {
-        window.sessionStorage.removeItem(STORAGE_SCROLL_KEY);
-        const targetY = Number(savedY);
-        if (!Number.isNaN(targetY) && targetY >= 0) {
-          window.requestAnimationFrame(() => {
-            window.scrollTo({ top: targetY, behavior: 'auto' });
-          });
-        }
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [pathname]);
-
   const clearOverlay = useCallback(() => {
     window.clearTimeout(safetyTimerRef.current);
     window.clearTimeout(navTimerRef.current);
     detailReadyRef.current = null;
+    closingAnimatedRef.current = false;
     setTransition(null);
   }, []);
 
@@ -191,20 +176,117 @@ export function ProjectTransitionProvider({
 
     gsap.to([backdrop, card], {
       opacity: 0,
-      duration: 0.26,
+      duration: 0.24,
       ease: 'power2.out',
       onComplete: clearOverlay,
     });
   }, [clearOverlay]);
 
+  // Restore scroll position & run reverse collapse animation when returning to home page
   useEffect(() => {
-    if (!transition || transition.expanded) return;
+    if (pathname !== '/') return;
+
+    let restoredScroll = false;
+    try {
+      const savedY = window.sessionStorage.getItem(STORAGE_SCROLL_KEY);
+      if (savedY !== null) {
+        window.sessionStorage.removeItem(STORAGE_SCROLL_KEY);
+        const targetY = Number(savedY);
+        if (!Number.isNaN(targetY) && targetY >= 0) {
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+          restoredScroll = true;
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    if (transition?.phase === 'closing' && !closingAnimatedRef.current) {
+      closingAnimatedRef.current = true;
+      const slug = transition.project.slug;
+
+      const runCollapse = () => {
+        const backdrop = backdropRef.current;
+        const card = cardRef.current;
+        if (!backdrop || !card) {
+          clearOverlay();
+          return;
+        }
+
+        const targetMedia = document.querySelector<HTMLElement>(
+          `[data-project-slug="${slug}"] .project-card__media`
+        );
+
+        if (targetMedia) {
+          const rect = targetMedia.getBoundingClientRect();
+          const inViewport =
+            rect.width > 0 &&
+            rect.height > 0 &&
+            rect.bottom > 0 &&
+            rect.top < window.innerHeight;
+
+          if (inViewport) {
+            const tl = gsap.timeline({ onComplete: clearOverlay });
+            tl.to(
+              backdrop,
+              {
+                opacity: 0,
+                duration: 0.36,
+                ease: 'power2.out',
+              },
+              0.08
+            )
+              .to(
+                card,
+                {
+                  left: rect.left,
+                  top: rect.top,
+                  width: rect.width,
+                  height: rect.height,
+                  borderRadius: 8,
+                  duration: 0.46,
+                  ease: 'power3.inOut',
+                },
+                0
+              )
+              .to(
+                card,
+                {
+                  opacity: 0,
+                  duration: 0.16,
+                  ease: 'power2.out',
+                },
+                0.42
+              );
+            return;
+          }
+        }
+
+        // Fallback if card isn't mounted or outside viewport
+        if (!restoredScroll) {
+          const section = document.getElementById('projects');
+          section?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        fadeOutOverlay();
+      };
+
+      // Allow restored scroll & hydrated filter/expanded cards to render first
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(runCollapse);
+      });
+    }
+  }, [pathname, transition, clearOverlay, fadeOutOverlay]);
+
+  // Forward opening animation (card rect -> fullscreen, radius 8 -> 0)
+  useEffect(() => {
+    if (!transition || transition.phase !== 'opening' || transition.expanded) return;
 
     const backdrop = backdropRef.current;
     const card = cardRef.current;
-    if (!backdrop || !card) return;
+    const sourceRect = transition.sourceRect;
+    if (!backdrop || !card || !sourceRect) return;
 
-    const { sourceRect, project } = transition;
+    const { project } = transition;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
@@ -243,7 +325,7 @@ export function ProjectTransitionProvider({
         width: vw,
         height: vh,
         borderRadius: 0,
-        duration: 0.54,
+        duration: 0.52,
         ease: 'power3.inOut',
       },
       0.04
@@ -262,11 +344,33 @@ export function ProjectTransitionProvider({
     };
   }, [transition, router, fadeOutOverlay]);
 
+  // Reverse closing overlay setup (starts fullscreen at radius 0)
+  useEffect(() => {
+    if (!transition || transition.phase !== 'closing') return;
+    if (pathname === '/') return;
+
+    const backdrop = backdropRef.current;
+    const card = cardRef.current;
+    if (!backdrop || !card) return;
+
+    gsap.set(backdrop, { opacity: 1 });
+    gsap.set(card, {
+      left: 0,
+      top: 0,
+      width: window.innerWidth,
+      height: window.innerHeight,
+      borderRadius: 0,
+      opacity: 1,
+    });
+  }, [transition, pathname]);
+
   const notifyDetailReady = useCallback(
     (slug: string) => {
       detailReadyRef.current = slug;
       setTransition((curr) => {
-        if (!curr || curr.project.slug !== slug) return curr;
+        if (!curr || curr.phase !== 'opening' || curr.project.slug !== slug) {
+          return curr;
+        }
         if (curr.expanded) {
           window.requestAnimationFrame(() => fadeOutOverlay());
         }
@@ -301,6 +405,7 @@ export function ProjectTransitionProvider({
       const rect = sourceEl.getBoundingClientRect();
       detailReadyRef.current = null;
       setTransition({
+        phase: 'opening',
         project,
         sourceRect: {
           left: rect.left,
@@ -314,24 +419,51 @@ export function ProjectTransitionProvider({
     [pathname, router]
   );
 
-  const returnToProjectList = useCallback(() => {
-    const params = new URLSearchParams();
-    if (filters.category !== 'all') params.set('category', filters.category);
-    if (filters.role !== 'all') params.set('role', filters.role);
-    if (filters.skill) params.set('skill', filters.skill);
-    const query = params.toString();
+  const returnToProjectList = useCallback(
+    (project?: ProjectItem) => {
+      const params = new URLSearchParams();
+      if (filters.category !== 'all') params.set('category', filters.category);
+      if (filters.role !== 'all') params.set('role', filters.role);
+      if (filters.skill) params.set('skill', filters.skill);
+      const query = params.toString();
 
-    try {
-      if (window.sessionStorage.getItem(STORAGE_SCROLL_KEY) !== null) {
+      let hasSavedScroll = false;
+      try {
+        hasSavedScroll =
+          window.sessionStorage.getItem(STORAGE_SCROLL_KEY) !== null;
+      } catch {}
+
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      if (project && !reducedMotion && hasSavedScroll) {
+        closingAnimatedRef.current = false;
+        setTransition({
+          phase: 'closing',
+          project,
+          expanded: true,
+        });
+
+        safetyTimerRef.current = window.setTimeout(() => {
+          clearOverlay();
+        }, 1800);
+
+        navTimerRef.current = window.setTimeout(() => {
+          router.push(query ? `/?${query}` : '/', { scroll: false });
+        }, 30);
+        return;
+      }
+
+      if (hasSavedScroll) {
         router.push(query ? `/?${query}` : '/', { scroll: false });
         return;
       }
-    } catch {
-      // Ignore storage access errors
-    }
 
-    router.push(query ? `/?${query}#projects` : '/#projects');
-  }, [router, filters]);
+      router.push(query ? `/?${query}#projects` : '/#projects');
+    },
+    [router, filters, clearOverlay]
+  );
 
   const resetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
@@ -343,16 +475,17 @@ export function ProjectTransitionProvider({
       role: 'all',
       skill: skillKey,
     });
-    const el = document.getElementById('projects');
-    if (el) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    }
+    scrollToSectionWithHighlight('#projects');
   }, []);
 
   const previewSrc = transition
-    ? transition.project.poster ?? transition.project.thumbnail
+    ? transition.phase === 'closing'
+      ? transition.project.thumbnail ?? transition.project.poster
+      : transition.project.poster ?? transition.project.thumbnail
     : null;
+
+  const transitionScale = transition?.project.thumbnailStyle?.scale ?? 1;
+  const transitionPosition = transition?.project.thumbnailStyle?.position ?? '50% 0%';
 
   return (
     <ProjectTransitionContext.Provider
@@ -382,26 +515,11 @@ export function ProjectTransitionProvider({
           />
           <div
             ref={cardRef}
-            className={`project-transition-layer__card${
-              transition.project.portrait
-                ? ' project-transition-layer__card--portrait'
-                : ''
-            }${
-              transition.project.category === 'side'
-                ? ' project-transition-layer__card--side'
-                : ''
-            }${
-              transition.project.trimLetterbox
-                ? ' project-transition-layer__card--trim'
-                : ''
-            }`}
+            className="project-transition-layer__card"
             style={{
-              backgroundColor:
-                transition.project.category === 'side'
-                  ? '#EEF2F2'
-                  : transition.project.portrait
-                    ? transition.project.brandColor
-                    : '#141717',
+              backgroundColor: transition.project.portrait
+                ? transition.project.brandColor
+                : '#141717',
             }}
           >
             {previewSrc && (
@@ -409,6 +527,14 @@ export function ProjectTransitionProvider({
                 src={previewSrc}
                 alt=""
                 className="project-transition-layer__img"
+                style={{
+                  objectPosition: transitionPosition,
+                  transformOrigin: transitionPosition,
+                  transform:
+                    transitionScale !== 1
+                      ? `scale(${transitionScale})`
+                      : undefined,
+                }}
               />
             )}
           </div>

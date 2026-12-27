@@ -50,7 +50,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   return (
     <div className="case-body">
       {project.featured && project.background && (
-        <section data-snap-section="true" className="case-section" aria-labelledby="bg-heading">
+        <section id="case-background" data-snap-section="true" className="case-section" aria-labelledby="bg-heading">
           <div className="container container--narrow">
             <h2 id="bg-heading" className="case-heading">
               배경
@@ -76,7 +76,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
       )}
 
       {project.contributions && project.contributions.length > 0 && (
-        <section data-snap-section="true" className="case-section" aria-labelledby="contrib-heading">
+        <section id="case-contributions" data-snap-section="true" className="case-section" aria-labelledby="contrib-heading">
           <div className="container container--narrow">
             <h2 id="contrib-heading" className="case-heading">
               담당 역할
@@ -99,7 +99,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
       )}
 
       {project.caseStudies && project.caseStudies.length > 0 && (
-        <section data-snap-section="true" className="case-section" aria-labelledby="ps-heading">
+        <section id="case-problem-solving" data-snap-section="true" className="case-section" aria-labelledby="ps-heading">
           <div className="container container--narrow">
             <h2 id="ps-heading" className="case-heading">
               문제 해결
@@ -136,7 +136,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
       )}
 
       {project.gallery && project.gallery.length > 0 && (
-        <section data-snap-section="true" className="case-section" aria-labelledby="gallery-heading">
+        <section id="case-gallery" data-snap-section="true" className="case-section" aria-labelledby="gallery-heading">
           <div className="container container--narrow">
             <h2 id="gallery-heading" className="case-heading">
               주요 기능
@@ -172,7 +172,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
       )}
 
       {project.results && project.results.length > 0 && (
-        <section data-snap-section="true" className="case-section" aria-labelledby="results-heading">
+        <section id="case-results" data-snap-section="true" className="case-section" aria-labelledby="results-heading">
           <div className="container container--narrow">
             <h2 id="results-heading" className="case-heading">
               성과 및 회고

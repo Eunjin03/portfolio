@@ -21,6 +21,7 @@ export function ProjectCard({
   const thumbWrapRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [canHoverPreview, setCanHoverPreview] = useState(false);
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export function ProjectCard({
       video.play().catch(() => {});
     } else {
       video.pause();
+      setVideoReady(false);
       if (video.readyState > 0) {
         video.currentTime = 0;
       }
@@ -59,6 +61,7 @@ export function ProjectCard({
   };
 
   const handleMouseLeave = () => {
+    setVideoReady(false);
     if (isPreviewActive) {
       onRequestPreview(null);
     }
@@ -74,13 +77,15 @@ export function ProjectCard({
   const showVideo = Boolean(
     project.video && isPreviewActive && canHoverPreview && !videoFailed
   );
+  const revealVideoStage = showVideo && (videoReady || project.portrait);
 
-  const isSide = project.category === 'side';
-  const imgStyle: React.CSSProperties | undefined = isSide
-    ? undefined
-    : {
-        objectPosition: project.thumbnailStyle?.position ?? '50% 0%',
-      };
+  const scale = project.thumbnailStyle?.scale ?? 1;
+  const position = project.thumbnailStyle?.position ?? '50% 0%';
+  const imgStyle: React.CSSProperties = {
+    objectPosition: position,
+    transformOrigin: position,
+    transform: scale !== 1 ? `scale(${scale})` : undefined,
+  };
 
   const roleText = project.roles.join(', ');
   const stackText = project.techStack.slice(0, 3).join(', ');
@@ -88,6 +93,7 @@ export function ProjectCard({
   return (
     <article
       className="project-card"
+      data-project-slug={project.slug}
       data-kind={project.category}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -100,19 +106,15 @@ export function ProjectCard({
       >
         <div
           ref={thumbWrapRef}
-          className={`project-card__media${
-            isSide ? ' project-card__media--side' : ''
-          }`}
-          style={{
-            backgroundColor: isSide ? '#EEF2F2' : '#F6F7F7',
-          }}
+          className="project-card__media"
+          style={{ backgroundColor: '#F6F7F7' }}
         >
           {project.thumbnail && (
             <img
               src={project.thumbnail}
               alt={`${project.title} 서비스 화면`}
               className={`project-card__img${
-                showVideo ? ' project-card__img--hidden' : ''
+                revealVideoStage ? ' project-card__img--hidden' : ''
               }`}
               style={imgStyle}
               loading="lazy"
@@ -123,6 +125,8 @@ export function ProjectCard({
             <div
               className={`project-card__video-stage${
                 project.portrait ? ' project-card__video-stage--portrait' : ''
+              }${
+                revealVideoStage ? ' project-card__video-stage--visible' : ''
               }`}
               style={{
                 backgroundColor: project.portrait
@@ -140,6 +144,7 @@ export function ProjectCard({
                 playsInline
                 autoPlay
                 preload="metadata"
+                onPlaying={() => setVideoReady(true)}
                 onError={() => setVideoFailed(true)}
                 aria-hidden="true"
               />

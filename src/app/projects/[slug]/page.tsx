@@ -10,6 +10,7 @@ import { ProjectVideoHero } from '@/components/ProjectVideoHero';
 import { ProjectOverview } from '@/components/ProjectOverview';
 import { ProjectCaseStudy } from '@/components/ProjectCaseStudy';
 import { ProjectNavigation } from '@/components/ProjectNavigation';
+import { ProjectDetailToc } from '@/components/ProjectDetailToc';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -46,18 +47,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <main className="detail-page">
+      <ProjectDetailToc project={project} />
       <ProjectVideoHero project={project} />
       <ProjectOverview project={project} />
       <ProjectCaseStudy project={project} />
-      <ProjectNavigation />
+      <ProjectNavigation project={project} />
       <footer className="detail-footer">
         <div className="container container--narrow detail-footer__inner">
           <span>
             © 2026 {site.owner.name} · {site.owner.nameEn}
           </span>
-          <a href={`mailto:${site.owner.email}`} className="text-link">
-            {site.owner.email}
-          </a>
         </div>
       </footer>
     </main>

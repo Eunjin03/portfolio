@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { NavItem } from '@/lib/content';
+import { scrollToSectionWithHighlight } from '@/lib/sectionHighlight';
 
 interface SiteHeaderProps {
   name: string;
@@ -14,6 +15,40 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('about');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
+  const syncIndicator = useCallback(() => {
+    const activeLink = linkRefs.current[activeId];
+    if (!activeLink) return;
+    setIndicator({
+      left: activeLink.offsetLeft,
+      width: activeLink.offsetWidth,
+      ready: true,
+    });
+  }, [activeId]);
+
+  useLayoutEffect(() => {
+    syncIndicator();
+  }, [syncIndicator]);
+
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl) return;
+    const ro = new ResizeObserver(syncIndicator);
+    ro.observe(navEl);
+    window.addEventListener('resize', syncIndicator);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', syncIndicator);
+    };
+  }, [syncIndicator]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -67,13 +102,15 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
     id: string
   ) => {
     if (!href.startsWith('#')) return;
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
     e.preventDefault();
     setMobileOpen(false);
     setActiveId(id);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (id === 'about') {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    } else {
+      scrollToSectionWithHighlight(href);
+    }
   };
 
   return (
@@ -88,12 +125,15 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
           <span className="site-header__brand-en">{nameEn}</span>
         </Link>
 
-        <nav className="site-header__nav" aria-label="주 메뉴">
+        <nav ref={navRef} className="site-header__nav" aria-label="주 메뉴">
           {nav.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
                 key={item.id}
+                ref={(el) => {
+                  linkRefs.current[item.id] = el;
+                }}
                 href={item.href}
                 className={`site-header__link${
                   isActive ? ' site-header__link--active' : ''
@@ -105,6 +145,16 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
               </a>
             );
           })}
+          <span
+            className={`site-header__indicator${
+              indicator.ready ? ' site-header__indicator--ready' : ''
+            }`}
+            style={{
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+              width: `${indicator.width}px`,
+            }}
+            aria-hidden="true"
+          />
         </nav>
 
         <button

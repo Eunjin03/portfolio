@@ -34,7 +34,7 @@ export interface SkillGroup {
 export interface LandingTimelineRow {
   period: string;
   title: string;
-  detail: string;
+  detail?: string;
 }
 
 export interface LandingBadgeItem {
@@ -69,6 +69,7 @@ export interface SiteContent {
     sloganLine1: string;
     sloganLine2: string;
     intro: string;
+    introLines?: string[];
     profileColumns: {
       experience: LandingTimelineRow[];
       education: LandingTimelineRow[];

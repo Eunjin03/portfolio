@@ -3,14 +3,14 @@ import {
   getAllProjects,
   getCareerContent,
   getSiteContent,
-} from '@/lib/content';
-import { SiteHeader } from '@/components/SiteHeader';
-import { LandingSection } from '@/components/LandingSection';
-import { ProjectsSection } from '@/components/ProjectsSection';
-import { ExperienceSection } from '@/components/ExperienceSection';
-import { SkillsSection } from '@/components/SkillsSection';
-import { ActivitiesSection } from '@/components/ActivitiesSection';
-import { ContactSection } from '@/components/ContactSection';
+} from "@/lib/content";
+import { SiteHeader } from "@/components/SiteHeader";
+import { LandingSection } from "@/components/LandingSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
+import { ExperienceSection } from "@/components/ExperienceSection";
+import { SkillsSection } from "@/components/SkillsSection";
+import { ActivitiesSection } from "@/components/ActivitiesSection";
+import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   const site = getSiteContent();

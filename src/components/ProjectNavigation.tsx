@@ -1,9 +1,14 @@
 'use client';
 
 import React from 'react';
+import type { ProjectItem } from '@/lib/content';
 import { useProjectTransition } from '@/lib/projectTransition';
 
-export function ProjectNavigation() {
+interface ProjectNavigationProps {
+  project: ProjectItem;
+}
+
+export function ProjectNavigation({ project }: ProjectNavigationProps) {
   const { returnToProjectList } = useProjectTransition();
 
   return (
@@ -16,7 +21,7 @@ export function ProjectNavigation() {
         <div className="case-back-wrap">
           <button
             type="button"
-            onClick={returnToProjectList}
+            onClick={() => returnToProjectList(project)}
             className="text-link"
           >
             전체 프로젝트 목록으로 돌아가기

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ProjectCategory, ProjectRole } from '@/lib/content';
 import type { ProjectFilterState } from '@/lib/projectTransition';
 
@@ -33,10 +33,45 @@ export function ProjectFilter({
   onClearSkill,
   onReset,
 }: ProjectFilterProps) {
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  const tabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
+  const syncIndicator = useCallback(() => {
+    const activeBtn = tabBtnRefs.current[filters.category];
+    if (!activeBtn) return;
+    setIndicator({
+      left: activeBtn.offsetLeft,
+      width: activeBtn.offsetWidth,
+      ready: true,
+    });
+  }, [filters.category]);
+
+  useLayoutEffect(() => {
+    syncIndicator();
+  }, [syncIndicator]);
+
+  useEffect(() => {
+    const tabsEl = tabsRef.current;
+    if (!tabsEl) return;
+    const ro = new ResizeObserver(syncIndicator);
+    ro.observe(tabsEl);
+    window.addEventListener('resize', syncIndicator);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', syncIndicator);
+    };
+  }, [syncIndicator]);
+
   return (
     <div className="project-filters" aria-label="프로젝트 필터">
       <div className="project-filters__bar">
         <div
+          ref={tabsRef}
           className="filter-tabs"
           role="tablist"
           aria-label="프로젝트 구분"
@@ -46,6 +81,9 @@ export function ProjectFilter({
             return (
               <button
                 key={opt.value}
+                ref={(el) => {
+                  tabBtnRefs.current[opt.value] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={active}
@@ -56,6 +94,16 @@ export function ProjectFilter({
               </button>
             );
           })}
+          <span
+            className={`filter-tabs__indicator${
+              indicator.ready ? ' filter-tabs__indicator--ready' : ''
+            }`}
+            style={{
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+              width: `${indicator.width}px`,
+            }}
+            aria-hidden="true"
+          />
         </div>
 
         <div className="filter-controls">
@@ -66,12 +114,12 @@ export function ProjectFilter({
               onClick={onClearSkill}
               aria-label={`${filters.skill} 기술 필터 해제`}
             >
-              <span>{filters.skill}</span>
+              <span>기술: {filters.skill}</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path
                   d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5"
                   stroke="currentColor"
-                  strokeWidth="1.6"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                 />
               </svg>

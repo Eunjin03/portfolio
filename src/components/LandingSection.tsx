@@ -8,6 +8,8 @@ import {
   type SiteContent,
 } from "@/lib/content";
 import { useProjectTransition } from "@/lib/projectTransition";
+import { scrollToSectionWithHighlight } from "@/lib/sectionHighlight";
+import { ArrowDownIcon } from "./DirectionIcons";
 
 interface LandingSectionProps {
   site: SiteContent;
@@ -16,32 +18,11 @@ interface LandingSectionProps {
 
 const CURVE_PATHS = [
   "M-180 152 C210 52 380 286 680 176 S1040 16 1420 132",
-  "M-180 172 C225 76 370 302 680 188 S1030 42 1420 148",
-  "M-180 192 C240 100 360 318 680 200 S1020 68 1420 164",
-  "M-180 212 C255 124 350 332 680 212 S1010 94 1420 180",
-  "M-180 232 C270 148 340 346 680 224 S1000 120 1420 196",
+  "M-180 174 C235 80 370 304 680 190 S1030 44 1420 150",
+  "M-180 196 C250 104 358 320 680 204 S1018 72 1420 168",
+  "M-180 216 C268 130 348 336 680 218 S1008 98 1420 184",
+  "M-180 236 C284 152 336 348 680 230 S996 124 1420 200",
 ];
-
-function ArrowUpRightIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      className="landing__block-arrow"
-      aria-hidden="true"
-    >
-      <path
-        d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function ProfileBlock({
   title,
@@ -64,7 +45,7 @@ function ProfileBlock({
             onClick={(e) => onAnchorClick(e, href)}
           >
             <span>{title}</span>
-            <ArrowUpRightIcon />
+            <ArrowDownIcon className="landing__block-arrow" />
           </a>
         ) : (
           title
@@ -77,7 +58,7 @@ function ProfileBlock({
               <strong className="landing__entry-title">{row.title}</strong>
               <span className="landing__entry-period">{row.period}</span>
             </div>
-            <p className="landing__entry-detail">{row.detail}</p>
+            {row.detail && <p className="landing__entry-detail">{row.detail}</p>}
           </li>
         ))}
       </ul>
@@ -92,9 +73,46 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
   const [toastVisible, setToastVisible] = useState(false);
   const timerRef = useRef<number>(0);
 
+  const fullSlogan = `${landing.sloganLine1}\n${landing.sloganLine2}`;
+  const [typedCount, setTypedCount] = useState<number>(fullSlogan.length);
+  const [isTyping, setIsTyping] = useState<boolean>(false);
+
   useEffect(() => {
     return () => window.clearTimeout(timerRef.current);
   }, []);
+
+  // Typewriter animation for slogan (instant full text if prefers-reduced-motion)
+  useEffect(() => {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduced) {
+      setTypedCount(fullSlogan.length);
+      setIsTyping(false);
+      return;
+    }
+
+    setTypedCount(0);
+    setIsTyping(true);
+
+    let idx = 0;
+    let timeoutId = 0;
+
+    const step = () => {
+      idx += 1;
+      setTypedCount(idx);
+      if (idx < fullSlogan.length) {
+        const ch = fullSlogan[idx - 1];
+        const delay = ch === "\n" ? 260 : ch === "," ? 180 : 58;
+        timeoutId = window.setTimeout(step, delay);
+      } else {
+        setIsTyping(false);
+      }
+    };
+
+    timeoutId = window.setTimeout(step, 160);
+    return () => window.clearTimeout(timeoutId);
+  }, [fullSlogan]);
 
   const filterableKeys = useMemo(() => {
     const valid = new Set<string>();
@@ -134,22 +152,26 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
 
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
+    href: string
   ) => {
     if (!href.startsWith("#")) return;
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
     e.preventDefault();
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    target.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
-      block: "start",
-    });
+    scrollToSectionWithHighlight(href);
   };
 
   const hasPhoto = Boolean(owner.profileImage);
+  const introSentences = landing.intro
+    .split(/(?<=\.)\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const line1Len = landing.sloganLine1.length;
+  const typedLine1 = landing.sloganLine1.slice(0, Math.min(typedCount, line1Len));
+  const typedLine2 =
+    typedCount > line1Len + 1
+      ? landing.sloganLine2.slice(0, typedCount - line1Len - 1)
+      : "";
+  const cursorOnLine1 = isTyping && typedCount <= line1Len;
+  const cursorOnLine2 = isTyping && typedCount > line1Len;
 
   return (
     <section
@@ -166,7 +188,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
         이메일을 복사했습니다
       </div>
 
-      {/* 랜딩 하단 여백에 천천히 흐르는 얇은 SVG 곡선 5개 */}
+      {/* 랜딩 배경에 서로 다른 속도(26~45초)와 6~11% 투명도로 천천히 흐르는 청록색 곡선 5개 */}
       <svg
         className="landing__curves"
         viewBox="0 0 1200 280"
@@ -174,16 +196,20 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
         aria-hidden="true"
       >
         {CURVE_PATHS.map((d, idx) => (
-          <path
+          <g
             key={idx}
-            d={d}
-            className={`landing__curve landing__curve--${idx + 1}`}
-          />
+            className={`landing__curve-layer landing__curve-layer--${idx + 1}`}
+          >
+            <path
+              d={d}
+              className={`landing__curve landing__curve--${idx + 1}`}
+            />
+          </g>
         ))}
       </svg>
 
       <div className="container">
-        {/* 상단: 프로필 사진 + 슬로건 + 자기소개 + 연락처 */}
+        {/* 상단: 프로필 사진 + 슬로건(타자기 애니메이션) + 자기소개 + 연락처 */}
         <div
           className={`landing__hero${hasPhoto ? "" : " landing__hero--no-photo"}`}
         >
@@ -196,12 +222,39 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
           <div className="landing__main">
             <p className="landing__identity">{landing.identity}</p>
 
-            <h1 id="landing-heading" className="landing__slogan">
-              <span>{landing.sloganLine1}</span>
-              <span>{landing.sloganLine2}</span>
+            <h1
+              id="landing-heading"
+              className="landing__slogan"
+              aria-label={`${landing.sloganLine1} ${landing.sloganLine2}`}
+            >
+              {/* 레이아웃 높이 고정용 투명 슬로건 + 위에 겹쳐 타이핑 */}
+              <span className="landing__slogan-ghost" aria-hidden="true">
+                <span>{landing.sloganLine1}</span>
+                <span>{landing.sloganLine2}</span>
+              </span>
+              <span className="landing__slogan-live" aria-hidden="true">
+                <span>
+                  {typedLine1}
+                  {cursorOnLine1 && (
+                    <span className="landing__caret" aria-hidden="true" />
+                  )}
+                </span>
+                <span>
+                  {typedLine2}
+                  {cursorOnLine2 && (
+                    <span className="landing__caret" aria-hidden="true" />
+                  )}
+                </span>
+              </span>
             </h1>
 
-            <p className="landing__intro">{landing.intro}</p>
+            <p className="landing__intro">
+              {introSentences.map((sentence, idx) => (
+                <span key={idx} className="landing__intro-line">
+                  {sentence}
+                </span>
+              ))}
+            </p>
 
             <nav className="landing__links" aria-label="연락처 및 외부 링크">
               <div className="landing__favicons">
@@ -291,7 +344,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                   aria-label="Notion 포트폴리오로 이동"
                 >
                   <img
-                    src="https://www.notion.so/images/favicon.ico"
+                    src="/icons/notion.svg"
                     alt="Notion 포트폴리오로 이동"
                     width={20}
                     height={20}
@@ -306,7 +359,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
           </div>
         </div>
 
-        {/* 하단: 3열 구조화 프로필 시트 (경력 및 학력 / 수상·활동 / 기술 Shields.io) */}
+        {/* 하단: 3열 구조화 프로필 시트 (경력 및 학력 / 수상·활동 / Shields.io 기술 배지) */}
         <div className="landing__matrix" aria-label="주요 이력 및 기술 요약">
           <div className="landing__col">
             <ProfileBlock
@@ -320,13 +373,13 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
           <div className="landing__col">
             <ProfileBlock
               title="수상"
-              href="#activities"
+              href="#awards"
               rows={profileColumns.awards}
               onAnchorClick={handleAnchorClick}
             />
             <ProfileBlock
               title="활동"
-              href="#activities"
+              href="#activities-list"
               rows={profileColumns.activities}
               onAnchorClick={handleAnchorClick}
             />
@@ -341,7 +394,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                   onClick={(e) => handleAnchorClick(e, "#skills")}
                 >
                   <span>기술</span>
-                  <ArrowUpRightIcon />
+                  <ArrowDownIcon className="landing__block-arrow" />
                 </a>
               </h2>
 

@@ -1,11 +1,14 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
 import { projectMatchesSkill, type ProjectItem } from '@/lib/content';
 import { useProjectTransition } from '@/lib/projectTransition';
 import { ProjectFilter } from './ProjectFilter';
 import { ProjectCard } from './ProjectCard';
+
+gsap.registerPlugin(Flip);
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
@@ -13,15 +16,18 @@ interface ProjectsSectionProps {
 
 const MOBILE_INITIAL_COUNT = 3;
 const DESKTOP_INITIAL_COUNT = 9;
+const STORAGE_EXPANDED_KEY = 'eunjin:portfolio:expanded';
 
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const { filters, setFilters, resetFilters } = useProjectTransition();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const listWrapRef = useRef<HTMLDivElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const flipStateRef = useRef<Flip.FlipState | null>(null);
+  const prevFilterSigRef = useRef<string | null>(null);
+
   const [activePreviewSlug, setActivePreviewSlug] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const isFirstRenderRef = useRef(true);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -31,9 +37,43 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
+  // Restore expanded state when returning from detail page
   useEffect(() => {
-    setIsExpanded(false);
-  }, [filters.category, filters.role, filters.skill]);
+    try {
+      const saved = window.sessionStorage.getItem(STORAGE_EXPANDED_KEY);
+      if (saved === 'true') {
+        setIsExpanded(true);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const captureFlipState = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cards = grid.querySelectorAll('.project-card');
+    if (cards.length > 0) {
+      flipStateRef.current = Flip.getState(cards);
+    }
+  };
+
+  const filterSig = `${filters.category}|${filters.role}|${filters.skill ?? ''}`;
+
+  useEffect(() => {
+    if (prevFilterSigRef.current === null) {
+      prevFilterSigRef.current = filterSig;
+      return;
+    }
+    if (prevFilterSigRef.current !== filterSig) {
+      prevFilterSigRef.current = filterSig;
+      setIsExpanded(false);
+      try {
+        window.sessionStorage.setItem(STORAGE_EXPANDED_KEY, 'false');
+      } catch {}
+    }
+  }, [filterSig]);
 
   const filteredProjects = useMemo(() => {
     return projects
@@ -59,9 +99,44 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       ? filteredProjects.slice(0, initialCount)
       : filteredProjects;
 
+  const visibleKey = visibleProjects.map((p) => p.slug).join(',');
+
+  // GSAP Flip layout animation + smooth enter fade on filter/expand change
+  useLayoutEffect(() => {
+    const state = flipStateRef.current;
+    if (!state) return;
+    flipStateRef.current = null;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const anim = Flip.from(state, {
+      targets: grid.querySelectorAll('.project-card'),
+      duration: 0.34,
+      ease: 'power2.out',
+      stagger: 0.015,
+      simple: true,
+      onEnter: (elements) =>
+        gsap.fromTo(
+          elements,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', stagger: 0.02, clearProps: 'transform,opacity' }
+        ),
+    });
+
+    return () => {
+      anim.kill();
+    };
+  }, [visibleKey]);
+
   const handleToggleExpand = () => {
+    captureFlipState();
     if (isExpanded) {
       setIsExpanded(false);
+      try {
+        window.sessionStorage.setItem(STORAGE_EXPANDED_KEY, 'false');
+      } catch {}
       const section = sectionRef.current;
       if (section && section.getBoundingClientRect().top < 0) {
         const reduced = window.matchMedia(
@@ -74,29 +149,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       }
     } else {
       setIsExpanded(true);
+      try {
+        window.sessionStorage.setItem(STORAGE_EXPANDED_KEY, 'true');
+      } catch {}
     }
   };
-
-  useEffect(() => {
-    if (isFirstRenderRef.current) {
-      isFirstRenderRef.current = false;
-      return;
-    }
-
-    const wrap = listWrapRef.current;
-    if (!wrap) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const tween = gsap.fromTo(
-      wrap,
-      { opacity: 0.4 },
-      { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' }
-    );
-
-    return () => {
-      tween.kill();
-    };
-  }, [filters.category, filters.role, filters.skill]);
 
   useEffect(() => {
     const onVisibility = () => {
@@ -121,15 +178,25 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
         <ProjectFilter
           filters={filters}
-          onChangeCategory={(category) =>
-            setFilters((prev) => ({ ...prev, category }))
-          }
-          onChangeRole={(role) => setFilters((prev) => ({ ...prev, role }))}
-          onClearSkill={() => setFilters((prev) => ({ ...prev, skill: null }))}
-          onReset={resetFilters}
+          onChangeCategory={(category) => {
+            captureFlipState();
+            setFilters((prev) => ({ ...prev, category }));
+          }}
+          onChangeRole={(role) => {
+            captureFlipState();
+            setFilters((prev) => ({ ...prev, role }));
+          }}
+          onClearSkill={() => {
+            captureFlipState();
+            setFilters((prev) => ({ ...prev, skill: null }));
+          }}
+          onReset={() => {
+            captureFlipState();
+            resetFilters();
+          }}
         />
 
-        <div ref={listWrapRef}>
+        <div>
           {filteredProjects.length === 0 ? (
             <div className="project-empty" role="status">
               <p className="project-empty__text">
@@ -138,14 +205,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               <button
                 type="button"
                 className="text-link"
-                onClick={resetFilters}
+                onClick={() => {
+                  captureFlipState();
+                  resetFilters();
+                }}
               >
                 필터 초기화
               </button>
             </div>
           ) : (
             <>
-              <div className="project-grid">
+              <div ref={gridRef} className="project-grid">
                 {visibleProjects.map((project) => (
                   <ProjectCard
                     key={project.slug}

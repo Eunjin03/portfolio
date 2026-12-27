@@ -18,7 +18,7 @@
       "video": null,
       "portrait": false,
       "trimLetterbox": false,
-      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
+      "thumbnailStyle": { "scale": 1.44, "position": "50% 0%" },
       "brandColor": "#20356E",
       "buttonText": "#FFFFFF",
       "brandFont": "'KoPub World Dotum', 'Pretendard Variable', sans-serif",
@@ -389,12 +389,12 @@
       "roleDisplay": "UI/UX Design · Frontend Developer",
       "period": "2026.06 — 2026.09 (관광데이터 활용 공모전)",
       "team": "FE 2명 · BE 3명",
-      "thumbnail": "/media/bbd-thumb.png",
+      "thumbnail": "/media/bread-desktop.webp",
       "poster": "/media/bread-desktop.webp",
       "video": "/media/bread-desktop.mp4",
       "portrait": false,
       "trimLetterbox": true,
-      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
+      "thumbnailStyle": { "scale": 1.54, "position": "50% 18%" },
       "brandColor": "#C68B59",
       "buttonText": "#2B2A14",
       "brandFont": "'NanumSquareNeo', 'Pretendard Variable', sans-serif",
@@ -492,12 +492,12 @@
       "roleDisplay": "Frontend Developer",
       "period": "2025.03.22 — 03.23 (XRPL KOREA 해커톤)",
       "team": "FE 3명 · BE 3명",
-      "thumbnail": "/media/xrpedia-thumb.png",
+      "thumbnail": "/media/xrpedia-upload.webp",
       "poster": "/media/xrpedia-upload.webp",
       "video": "/media/xrpedia-upload.mp4",
       "portrait": false,
       "trimLetterbox": true,
-      "thumbnailStyle": { "scale": 1, "position": "50% 0%" },
+      "thumbnailStyle": { "scale": 1.1, "position": "50% 50%" },
       "brandColor": "#465AF2",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
@@ -563,7 +563,7 @@
       "team": "프론트엔드 1명 · 디자인 1명",
       "thumbnail": "/media/tamingo-event.png",
       "poster": "/media/tamingo-event.png",
-      "video": null,
+      "video": "/media/tamingo-event.mp4",
       "brandColor": "#22C7A9",
       "buttonText": "#0E1430",
       "brandFont": "'Paperlogy', 'Pretendard Variable', sans-serif",
@@ -583,7 +583,8 @@
       },
       "overview": "데모데이 방문객이 공용 기기로 사진을 찍고, 원하는 프레임을 고른 뒤 자신의 휴대폰으로 가져갈 수 있게 했습니다.",
       "portrait": false,
-      "trimLetterbox": false,
+      "trimLetterbox": true,
+      "thumbnailStyle": { "scale": 1, "position": "50% 46%" },
       "gallery": [],
       "background": {
         "context": "데모데이 부스용 실시간 포토 프레임 웹서비스",
@@ -630,7 +631,7 @@
       "team": "PM 1명 · 디자인 1명 · 프론트엔드 3명 · 백엔드 3명",
       "thumbnail": "/media/in2the.png",
       "poster": "/media/in2the.png",
-      "video": null,
+      "video": "/media/in2the.mp4",
       "brandColor": "#334155",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
@@ -766,7 +767,7 @@
       "team": "프론트엔드 2명 · 백엔드 4명",
       "thumbnail": "/media/kwtree.png",
       "poster": "/media/kwtree.png",
-      "video": null,
+      "video": "/media/kwtree.mov",
       "brandColor": "#1E5631",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
@@ -831,7 +832,7 @@
       "team": "프론트엔드 2명 · 백엔드 2명",
       "thumbnail": "/media/harubi.png",
       "poster": "/media/harubi.png",
-      "video": null,
+      "video": "/media/harubi.mov",
       "brandColor": "#475569",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
@@ -876,6 +877,66 @@
       ]
     },
     {
+      "slug": "liar-game",
+      "id": "liar-game",
+      "featured": false,
+      "category": "side",
+      "shortTitle": "Liar Game",
+      "title": "Liar Game",
+      "subtitle": "C# · .NET 네트워크 데스크톱 앱",
+      "summary": "네 명이 대화와 투표로 라이어를 찾는 네트워크 게임",
+      "roles": ["Full Stack", "PM"],
+      "roleDisplay": "팀장 · PM · 클라이언트 및 서버 개발",
+      "period": "2024.03.24 — 06.16",
+      "team": "프론트엔드 2명 · 백엔드 1명 · 풀스택 1명",
+      "thumbnail": "/media/liar-game.png",
+      "poster": "/media/liar-game.png",
+      "video": "/media/liar-game.mp4",
+      "brandColor": "#374151",
+      "buttonText": "#FFFFFF",
+      "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
+      "fontKey": "pretendard",
+      "techStack": ["C#", ".NET Framework", "Socket"],
+      "links": {
+        "notion": "https://app.notion.com/p/eunjin03/139ffc6c8c6581f5acd9c463d962164a",
+        "github": "https://github.com/MafiaGame-TeamProject",
+        "service": null
+      },
+      "overview": "각 방에서 네 명이 모이면 게임이 시작됩니다. 역할과 제시어를 확인한 뒤 대화하고 한 명씩 투표합니다.",
+      "portrait": false,
+      "trimLetterbox": false,
+      "thumbnailStyle": { "scale": 1, "position": "50% 44%" },
+      "gallery": [],
+      "background": {
+        "context": "C# · .NET 네트워크 데스크톱 앱",
+        "problems": [
+          "각 참가자가 투표를 마치는 시점이 달라 결과 화면으로 넘어가는 기준이 필요했습니다."
+        ],
+        "goal": "네 명이 대화와 투표로 라이어를 찾는 네트워크 게임"
+      },
+      "contributions": [
+        {
+          "area": "팀장 · PM · 클라이언트 및 서버 개발",
+          "items": [
+            "팀장과 PM을 맡아 일정, 이슈, 클라이언트와 서버 간 협의를 관리했습니다.",
+            "대기실 접속 및 정원 제한, 역할·제시어 분배와 투표 기능의 양쪽 로직을 구현했습니다."
+          ]
+        }
+      ],
+      "caseStudies": [
+        {
+          "title": "참가자 네 명의 게임 진행 시점을 맞추기",
+          "problem": "각 참가자가 투표를 마치는 시점이 달라 결과 화면으로 넘어가는 기준이 필요했습니다.",
+          "analysis": "각 클라이언트가 개별적으로 전환하면 다른 참가자가 투표 중인데도 결과 화면이 열릴 수 있습니다.",
+          "solution": "자신을 제외한 한 명에게만 투표할 수 있게 하고, 모든 참가자의 투표가 끝날 때까지 기다리도록 처리했습니다.",
+          "result": "네 명의 투표가 완료된 뒤 다음 화면으로 함께 이동하는 흐름을 구현했습니다."
+        }
+      ],
+      "results": [
+        "서버를 별도 배포하지 않아 한 컴퓨터에서 로컬 소켓 통신으로 시연했습니다."
+      ]
+    },
+    {
       "slug": "cafe-attack",
       "id": "cafe-attack",
       "featured": false,
@@ -904,6 +965,7 @@
       "overview": "현재 위치 주변의 카페를 유형별로 살펴보고 메뉴와 영업시간을 비교한 뒤 방문 경험을 사진과 함께 남길 수 있습니다.",
       "portrait": true,
       "trimLetterbox": false,
+      "thumbnailStyle": { "scale": 1, "position": "50% 24%" },
       "gallery": [],
       "background": {
         "context": "Flutter 위치 기반 카페 탐색 앱",
@@ -949,7 +1011,7 @@
       "team": "프론트엔드 2명 · 백엔드 2명",
       "thumbnail": "/media/linkit.png",
       "poster": "/media/linkit.png",
-      "video": null,
+      "video": "/media/linkit.mp4",
       "brandColor": "#0369A1",
       "buttonText": "#FFFFFF",
       "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
@@ -963,6 +1025,7 @@
       "overview": "채팅에서 찾기 어려웠던 링크를 팀마다 별도 공간에 저장하고, 태그와 즐겨찾기로 다시 찾을 수 있도록 기획했습니다.",
       "portrait": true,
       "trimLetterbox": false,
+      "thumbnailStyle": { "scale": 1, "position": "50% 34%" },
       "gallery": [],
       "background": {
         "context": "Flutter 팀 링크 공유 플랫폼",
@@ -990,65 +1053,6 @@
         }
       ],
       "results": ["제가 제안한 초기 UI가 메인 디자인으로 채택됐습니다."]
-    },
-    {
-      "slug": "liar-game",
-      "id": "liar-game",
-      "featured": false,
-      "category": "side",
-      "shortTitle": "Liar Game",
-      "title": "Liar Game",
-      "subtitle": "C# · .NET 네트워크 데스크톱 앱",
-      "summary": "네 명이 대화와 투표로 라이어를 찾는 네트워크 게임",
-      "roles": ["Full Stack", "PM"],
-      "roleDisplay": "팀장 · PM · 클라이언트 및 서버 개발",
-      "period": "2024.03.24 — 06.16",
-      "team": "프론트엔드 2명 · 백엔드 1명 · 풀스택 1명",
-      "thumbnail": "/media/liar-game.png",
-      "poster": "/media/liar-game.png",
-      "video": null,
-      "brandColor": "#374151",
-      "buttonText": "#FFFFFF",
-      "brandFont": "'Pretendard Variable', 'Pretendard', sans-serif",
-      "fontKey": "pretendard",
-      "techStack": ["C#", ".NET Framework", "Socket"],
-      "links": {
-        "notion": "https://app.notion.com/p/eunjin03/139ffc6c8c6581f5acd9c463d962164a",
-        "github": "https://github.com/MafiaGame-TeamProject",
-        "service": null
-      },
-      "overview": "각 방에서 네 명이 모이면 게임이 시작됩니다. 역할과 제시어를 확인한 뒤 대화하고 한 명씩 투표합니다.",
-      "portrait": false,
-      "trimLetterbox": false,
-      "gallery": [],
-      "background": {
-        "context": "C# · .NET 네트워크 데스크톱 앱",
-        "problems": [
-          "각 참가자가 투표를 마치는 시점이 달라 결과 화면으로 넘어가는 기준이 필요했습니다."
-        ],
-        "goal": "네 명이 대화와 투표로 라이어를 찾는 네트워크 게임"
-      },
-      "contributions": [
-        {
-          "area": "팀장 · PM · 클라이언트 및 서버 개발",
-          "items": [
-            "팀장과 PM을 맡아 일정, 이슈, 클라이언트와 서버 간 협의를 관리했습니다.",
-            "대기실 접속 및 정원 제한, 역할·제시어 분배와 투표 기능의 양쪽 로직을 구현했습니다."
-          ]
-        }
-      ],
-      "caseStudies": [
-        {
-          "title": "참가자 네 명의 게임 진행 시점을 맞추기",
-          "problem": "각 참가자가 투표를 마치는 시점이 달라 결과 화면으로 넘어가는 기준이 필요했습니다.",
-          "analysis": "각 클라이언트가 개별적으로 전환하면 다른 참가자가 투표 중인데도 결과 화면이 열릴 수 있습니다.",
-          "solution": "자신을 제외한 한 명에게만 투표할 수 있게 하고, 모든 참가자의 투표가 끝날 때까지 기다리도록 처리했습니다.",
-          "result": "네 명의 투표가 완료된 뒤 다음 화면으로 함께 이동하는 흐름을 구현했습니다."
-        }
-      ],
-      "results": [
-        "서버를 별도 배포하지 않아 한 컴퓨터에서 로컬 소켓 통신으로 시연했습니다."
-      ]
     }
   ]
 }
