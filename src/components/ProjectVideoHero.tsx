@@ -63,11 +63,11 @@ export function ProjectVideoHero({ project }: ProjectVideoHeroProps) {
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     const rafId = window.requestAnimationFrame(() => {
-      notifyDetailReady(project.slug);
+      notifyDetailReady(project.slug, project);
     });
 
     return () => window.cancelAnimationFrame(rafId);
-  }, [project.slug, project.fontKey, notifyDetailReady]);
+  }, [project, notifyDetailReady]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -46,19 +46,21 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const site = getSiteContent();
 
   return (
-    <main className="detail-page">
+    <>
       <ProjectDetailToc project={project} />
-      <ProjectVideoHero project={project} />
-      <ProjectOverview project={project} />
-      <ProjectCaseStudy project={project} />
-      <ProjectNavigation project={project} />
-      <footer className="detail-footer">
-        <div className="container container--narrow detail-footer__inner">
-          <span>
-            © 2026 {site.owner.name} · {site.owner.nameEn}
-          </span>
-        </div>
-      </footer>
-    </main>
+      <main className="detail-page">
+        <ProjectVideoHero project={project} />
+        <ProjectOverview project={project} />
+        <ProjectCaseStudy project={project} />
+        <ProjectNavigation project={project} />
+        <footer className="detail-footer">
+          <div className="container container--narrow detail-footer__inner">
+            <span>
+              © 2026 {site.owner.name} · {site.owner.nameEn}
+            </span>
+          </div>
+        </footer>
+      </main>
+    </>
   );
 }

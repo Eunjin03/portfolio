@@ -16,18 +16,21 @@ interface ProjectsSectionProps {
 
 const MOBILE_INITIAL_COUNT = 3;
 const DESKTOP_INITIAL_COUNT = 9;
-const STORAGE_EXPANDED_KEY = 'eunjin:portfolio:expanded';
 
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
-  const { filters, setFilters, resetFilters } = useProjectTransition();
+  const {
+    filters,
+    setFilters,
+    resetFilters,
+    isProjectsExpanded: isExpanded,
+    setProjectsExpanded: setIsExpanded,
+  } = useProjectTransition();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
-  const prevFilterSigRef = useRef<string | null>(null);
 
   const [activePreviewSlug, setActivePreviewSlug] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -35,18 +38,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
-  }, []);
-
-  // Restore expanded state when returning from detail page
-  useEffect(() => {
-    try {
-      const saved = window.sessionStorage.getItem(STORAGE_EXPANDED_KEY);
-      if (saved === 'true') {
-        setIsExpanded(true);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
   }, []);
 
   const captureFlipState = () => {
@@ -58,22 +49,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       flipStateRef.current = Flip.getState(cards);
     }
   };
-
-  const filterSig = `${filters.category}|${filters.role}|${filters.skill ?? ''}`;
-
-  useEffect(() => {
-    if (prevFilterSigRef.current === null) {
-      prevFilterSigRef.current = filterSig;
-      return;
-    }
-    if (prevFilterSigRef.current !== filterSig) {
-      prevFilterSigRef.current = filterSig;
-      setIsExpanded(false);
-      try {
-        window.sessionStorage.setItem(STORAGE_EXPANDED_KEY, 'false');
-      } catch {}
-    }
-  }, [filterSig]);
 
   const filteredProjects = useMemo(() => {
     return projects
@@ -134,9 +109,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     captureFlipState();
     if (isExpanded) {
       setIsExpanded(false);
-      try {
-        window.sessionStorage.setItem(STORAGE_EXPANDED_KEY, 'false');
-      } catch {}
       const section = sectionRef.current;
       if (section && section.getBoundingClientRect().top < 0) {
         const reduced = window.matchMedia(
@@ -149,9 +121,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       }
     } else {
       setIsExpanded(true);
-      try {
-        window.sessionStorage.setItem(STORAGE_EXPANDED_KEY, 'true');
-      } catch {}
     }
   };
 
@@ -181,14 +150,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           onChangeCategory={(category) => {
             captureFlipState();
             setFilters((prev) => ({ ...prev, category }));
+            setIsExpanded(false);
           }}
           onChangeRole={(role) => {
             captureFlipState();
             setFilters((prev) => ({ ...prev, role }));
+            setIsExpanded(false);
           }}
           onClearSkill={() => {
             captureFlipState();
             setFilters((prev) => ({ ...prev, skill: null }));
+            setIsExpanded(false);
           }}
           onReset={() => {
             captureFlipState();

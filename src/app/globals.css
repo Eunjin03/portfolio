@@ -956,6 +956,22 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   height: 100%;
+  transition: opacity 220ms var(--ease-out);
+}
+
+/* [Rollbackable] Hover Emphasis: Dim Others on Project Grid */
+@media (hover: hover) and (pointer: fine) {
+  .project-grid:has(.project-card:hover) .project-card:not(:hover) .project-card__link,
+  .project-grid:has(.project-card__link:focus-visible)
+    .project-card:not(:has(.project-card__link:focus-visible))
+    .project-card__link {
+    opacity: 0.38;
+  }
+
+  .project-card:hover .project-card__media,
+  .project-card:has(.project-card__link:focus-visible) .project-card__media {
+    border-color: var(--border-strong);
+  }
 }
 
 .project-card__media {
@@ -966,6 +982,7 @@ select:focus-visible {
   overflow: hidden;
   border: 1px solid var(--border);
   background-color: var(--surface-subtle);
+  transition: border-color var(--dur-hover) ease;
 }
 
 .project-card__img {
@@ -1797,8 +1814,7 @@ select:focus-visible {
 
 .detail-hero__info {
   max-width: 720px;
-  max-height: calc(100svh - 160px);
-  overflow-y: auto;
+  overflow: visible;
 }
 
 .detail-hero__role {
@@ -2402,6 +2418,12 @@ select:focus-visible {
 
   .detail-hero__info {
     max-height: 62svh;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .detail-hero__info::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -2438,6 +2460,8 @@ select:focus-visible {
   .detail-hero__scrim,
   .detail-hero__center,
   .detail-toc,
+  .project-card__link,
+  .project-card__media,
   .project-card__img,
   .project-card__video-stage {
     transition: none;

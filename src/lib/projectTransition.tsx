@@ -5,9 +5,13 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 import { usePathname, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import type { ProjectCategory, ProjectItem, ProjectRole } from './content';
@@ -27,14 +31,15 @@ const DEFAULT_FILTERS: ProjectFilterState = {
 
 const STORAGE_FILTERS_KEY = 'eunjin:portfolio:filters';
 const STORAGE_SCROLL_KEY = 'eunjin:portfolio:returnScrollY';
+const STORAGE_EXPANDED_KEY = 'eunjin:portfolio:expanded';
 
 const VALID_CATEGORIES = new Set(['all', 'featured', 'side']);
 const VALID_ROLES = new Set(['all', 'Frontend', 'Full Stack', 'PM', 'Design']);
 
 interface ActiveTransition {
-  phase: 'opening' | 'closing';
+  phase: 'opening';
   project: ProjectItem;
-  sourceRect?: {
+  sourceRect: {
     left: number;
     top: number;
     width: number;
@@ -47,13 +52,15 @@ interface ProjectTransitionContextValue {
   filters: ProjectFilterState;
   setFilters: React.Dispatch<React.SetStateAction<ProjectFilterState>>;
   resetFilters: () => void;
+  isProjectsExpanded: boolean;
+  setProjectsExpanded: (expanded: boolean) => void;
   selectSkillAndScroll: (skillKey: string) => void;
   openProjectWithTransition: (
     project: ProjectItem,
     sourceEl: HTMLElement | null
   ) => void;
   returnToProjectList: (project?: ProjectItem) => void;
-  notifyDetailReady: (slug: string) => void;
+  notifyDetailReady: (slug: string, project?: ProjectItem) => void;
   isTransitioning: boolean;
 }
 
@@ -61,6 +68,8 @@ const ProjectTransitionContext = createContext<ProjectTransitionContextValue>({
   filters: DEFAULT_FILTERS,
   setFilters: () => {},
   resetFilters: () => {},
+  isProjectsExpanded: false,
+  setProjectsExpanded: () => {},
   selectSkillAndScroll: () => {},
   openProjectWithTransition: () => {},
   returnToProjectList: () => {},
@@ -82,16 +91,47 @@ export function ProjectTransitionProvider({
 
   const [filters, setFilters] = useState<ProjectFilterState>(DEFAULT_FILTERS);
   const [filtersHydrated, setFiltersHydrated] = useState(false);
+  const [isProjectsExpanded, setIsProjectsExpandedState] = useState(false);
   const [transition, setTransition] = useState<ActiveTransition | null>(null);
+  const [isClosing, setIsClosing] = useState(false);
 
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const transitionRef = useRef<ActiveTransition | null>(null);
+  const isClosingRef = useRef(false);
+  const shouldAnimateHomeEnterRef = useRef(false);
+  const pathnameRef = useRef<string>(pathname);
+  const prevPathnameRef = useRef<string>(pathname);
+  const activeProjectRef = useRef<ProjectItem | null>(null);
   const detailReadyRef = useRef<string | null>(null);
-  const closingAnimatedRef = useRef(false);
+  const pendingScrollYRef = useRef<number | null>(null);
+  const closingTweenRef = useRef<gsap.core.Timeline | null>(null);
   const safetyTimerRef = useRef<number>(0);
   const navTimerRef = useRef<number>(0);
 
-  // Hydrate filters from URL query params first, then sessionStorage fallback
+  transitionRef.current = transition;
+  pathnameRef.current = pathname;
+
+  const setProjectsExpanded = useCallback((expanded: boolean) => {
+    setIsProjectsExpandedState(expanded);
+    try {
+      window.sessionStorage.setItem(
+        STORAGE_EXPANDED_KEY,
+        expanded ? 'true' : 'false'
+      );
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  // Prefetch home route while viewing a project detail page so returning is instant
+  useEffect(() => {
+    if (pathname.startsWith('/projects/')) {
+      router.prefetch('/');
+    }
+  }, [pathname, router]);
+
+  // Hydrate filters & expanded state from URL query params first, then sessionStorage fallback
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -128,6 +168,11 @@ export function ProjectTransitionProvider({
           });
         }
       }
+
+      const savedExpanded = window.sessionStorage.getItem(STORAGE_EXPANDED_KEY);
+      if (savedExpanded === 'true') {
+        setIsProjectsExpandedState(true);
+      }
     } catch {
       // Ignore storage access errors
     } finally {
@@ -162,7 +207,6 @@ export function ProjectTransitionProvider({
     window.clearTimeout(safetyTimerRef.current);
     window.clearTimeout(navTimerRef.current);
     detailReadyRef.current = null;
-    closingAnimatedRef.current = false;
     setTransition(null);
   }, []);
 
@@ -182,103 +226,120 @@ export function ProjectTransitionProvider({
     });
   }, [clearOverlay]);
 
-  // Restore scroll position & run reverse collapse animation when returning to home page
+  // Mark smooth home settle when returning via browser Back button
   useEffect(() => {
-    if (pathname !== '/') return;
+    const onPopState = () => {
+      if (
+        pathnameRef.current.startsWith('/projects/') &&
+        window.location.pathname === '/'
+      ) {
+        shouldAnimateHomeEnterRef.current = true;
+      }
+    };
 
-    let restoredScroll = false;
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Restore saved scroll position & gently settle home page ONLY when returning to '/' from another route
+  useIsomorphicLayoutEffect(() => {
+    const prevPath = prevPathnameRef.current;
+    prevPathnameRef.current = pathname;
+
+    if (pathname !== '/') {
+      return;
+    }
+
+    // Reset closing state once home has mounted
+    closingTweenRef.current?.kill();
+    closingTweenRef.current = null;
+    isClosingRef.current = false;
+    setIsClosing(false);
+
+    if (prevPath === '/') return;
+
+    let targetY: number | null = pendingScrollYRef.current;
+    pendingScrollYRef.current = null;
+
     try {
       const savedY = window.sessionStorage.getItem(STORAGE_SCROLL_KEY);
       if (savedY !== null) {
         window.sessionStorage.removeItem(STORAGE_SCROLL_KEY);
-        const targetY = Number(savedY);
-        if (!Number.isNaN(targetY) && targetY >= 0) {
-          window.scrollTo({ top: targetY, behavior: 'auto' });
-          restoredScroll = true;
+        const parsed = Number(savedY);
+        if (targetY === null && !Number.isNaN(parsed) && parsed >= 0) {
+          targetY = parsed;
         }
       }
     } catch {
       // Ignore storage access errors
     }
 
-    if (transition?.phase === 'closing' && !closingAnimatedRef.current) {
-      closingAnimatedRef.current = true;
-      const slug = transition.project.slug;
+    let raf1 = 0;
+    let raf2 = 0;
+    let enterTween: gsap.core.Tween | null = null;
 
-      const runCollapse = () => {
-        const backdrop = backdropRef.current;
-        const card = cardRef.current;
-        if (!backdrop || !card) {
-          clearOverlay();
-          return;
-        }
-
-        const targetMedia = document.querySelector<HTMLElement>(
-          `[data-project-slug="${slug}"] .project-card__media`
-        );
-
-        if (targetMedia) {
-          const rect = targetMedia.getBoundingClientRect();
-          const inViewport =
-            rect.width > 0 &&
-            rect.height > 0 &&
-            rect.bottom > 0 &&
-            rect.top < window.innerHeight;
-
-          if (inViewport) {
-            const tl = gsap.timeline({ onComplete: clearOverlay });
-            tl.to(
-              backdrop,
-              {
-                opacity: 0,
-                duration: 0.36,
-                ease: 'power2.out',
-              },
-              0.08
-            )
-              .to(
-                card,
-                {
-                  left: rect.left,
-                  top: rect.top,
-                  width: rect.width,
-                  height: rect.height,
-                  borderRadius: 8,
-                  duration: 0.46,
-                  ease: 'power3.inOut',
-                },
-                0
-              )
-              .to(
-                card,
-                {
-                  opacity: 0,
-                  duration: 0.16,
-                  ease: 'power2.out',
-                },
-                0.42
-              );
-            return;
-          }
-        }
-
-        // Fallback if card isn't mounted or outside viewport
-        if (!restoredScroll) {
-          const section = document.getElementById('projects');
-          section?.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }
-        fadeOutOverlay();
-      };
-
-      // Allow restored scroll & hydrated filter/expanded cards to render first
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(runCollapse);
+    if (targetY !== null) {
+      const y = targetY;
+      window.scrollTo({ top: y, behavior: 'auto' });
+      raf1 = window.requestAnimationFrame(() => {
+        window.scrollTo({ top: y, behavior: 'auto' });
+        raf2 = window.requestAnimationFrame(() => {
+          window.scrollTo({ top: y, behavior: 'auto' });
+        });
       });
+    } else {
+      const slug = activeProjectRef.current?.slug;
+      const card = slug
+        ? document.querySelector<HTMLElement>(`[data-project-slug="${slug}"]`)
+        : null;
+      if (card) {
+        card.scrollIntoView({ behavior: 'auto', block: 'center' });
+      } else {
+        document
+          .getElementById('projects')
+          ?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
     }
-  }, [pathname, transition, clearOverlay, fadeOutOverlay]);
+
+    const shouldAnimate = shouldAnimateHomeEnterRef.current;
+    shouldAnimateHomeEnterRef.current = false;
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (shouldAnimate && !reducedMotion) {
+      const mainEl = document.querySelector<HTMLElement>('.main-page');
+      if (mainEl) {
+        const scrollTop = targetY ?? window.scrollY;
+        const originY = scrollTop + window.innerHeight / 2;
+        enterTween = gsap.fromTo(
+          mainEl,
+          {
+            opacity: 0,
+            scale: 1.02,
+            transformOrigin: `50% ${originY}px`,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.24,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity,transformOrigin',
+          }
+        );
+      }
+    }
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      enterTween?.kill();
+    };
+  }, [pathname]);
 
   // Forward opening animation (card rect -> fullscreen, radius 8 -> 0)
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!transition || transition.phase !== 'opening' || transition.expanded) return;
 
     const backdrop = backdropRef.current;
@@ -298,6 +359,7 @@ export function ProjectTransitionProvider({
       height: sourceRect.height,
       borderRadius: 8,
       opacity: 1,
+      scale: 1,
     });
 
     const tl = gsap.timeline({
@@ -344,28 +406,11 @@ export function ProjectTransitionProvider({
     };
   }, [transition, router, fadeOutOverlay]);
 
-  // Reverse closing overlay setup (starts fullscreen at radius 0)
-  useEffect(() => {
-    if (!transition || transition.phase !== 'closing') return;
-    if (pathname === '/') return;
-
-    const backdrop = backdropRef.current;
-    const card = cardRef.current;
-    if (!backdrop || !card) return;
-
-    gsap.set(backdrop, { opacity: 1 });
-    gsap.set(card, {
-      left: 0,
-      top: 0,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      borderRadius: 0,
-      opacity: 1,
-    });
-  }, [transition, pathname]);
-
   const notifyDetailReady = useCallback(
-    (slug: string) => {
+    (slug: string, project?: ProjectItem) => {
+      if (project) {
+        activeProjectRef.current = project;
+      }
       detailReadyRef.current = slug;
       setTransition((curr) => {
         if (!curr || curr.phase !== 'opening' || curr.project.slug !== slug) {
@@ -382,12 +427,15 @@ export function ProjectTransitionProvider({
 
   const openProjectWithTransition = useCallback(
     (project: ProjectItem, sourceEl: HTMLElement | null) => {
+      if (transitionRef.current || isClosingRef.current) return;
+
+      activeProjectRef.current = project;
+
       if (pathname === '/') {
+        const y = Math.round(window.scrollY);
+        pendingScrollYRef.current = y;
         try {
-          window.sessionStorage.setItem(
-            STORAGE_SCROLL_KEY,
-            String(Math.round(window.scrollY))
-          );
+          window.sessionStorage.setItem(STORAGE_SCROLL_KEY, String(y));
         } catch {
           // Ignore storage errors
         }
@@ -421,71 +469,125 @@ export function ProjectTransitionProvider({
 
   const returnToProjectList = useCallback(
     (project?: ProjectItem) => {
+      if (isClosingRef.current) return;
+
+      const targetProject = project ?? activeProjectRef.current;
+      if (targetProject) {
+        activeProjectRef.current = targetProject;
+      }
+
+      // If still in an opening overlay, clear it immediately before exiting
+      if (transitionRef.current) {
+        clearOverlay();
+      }
+
       const params = new URLSearchParams();
       if (filters.category !== 'all') params.set('category', filters.category);
       if (filters.role !== 'all') params.set('role', filters.role);
       if (filters.skill) params.set('skill', filters.skill);
       const query = params.toString();
-
-      let hasSavedScroll = false;
-      try {
-        hasSavedScroll =
-          window.sessionStorage.getItem(STORAGE_SCROLL_KEY) !== null;
-      } catch {}
+      const targetUrl = query ? `/?${query}` : '/';
 
       const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       ).matches;
 
-      if (project && !reducedMotion && hasSavedScroll) {
-        closingAnimatedRef.current = false;
-        setTransition({
-          phase: 'closing',
-          project,
-          expanded: true,
-        });
+      const detailPage = document.querySelector<HTMLElement>('.detail-page');
 
-        safetyTimerRef.current = window.setTimeout(() => {
-          clearOverlay();
-        }, 1800);
-
-        navTimerRef.current = window.setTimeout(() => {
-          router.push(query ? `/?${query}` : '/', { scroll: false });
-        }, 30);
+      if (reducedMotion || !detailPage) {
+        router.push(targetUrl, { scroll: false });
         return;
       }
 
-      if (hasSavedScroll) {
-        router.push(query ? `/?${query}` : '/', { scroll: false });
-        return;
+      isClosingRef.current = true;
+      setIsClosing(true);
+      shouldAnimateHomeEnterRef.current = true;
+
+      const originY = window.scrollY + window.innerHeight / 2;
+      const chromeEls = document.querySelectorAll<HTMLElement>(
+        '.detail-toc, .detail-progress'
+      );
+
+      closingTweenRef.current?.kill();
+      const tl = gsap.timeline({
+        onComplete: () => {
+          router.push(targetUrl, { scroll: false });
+        },
+      });
+      closingTweenRef.current = tl;
+
+      if (chromeEls.length > 0) {
+        tl.to(
+          chromeEls,
+          {
+            opacity: 0,
+            duration: 0.14,
+            ease: 'power2.out',
+          },
+          0
+        );
       }
 
-      router.push(query ? `/?${query}#projects` : '/#projects');
+      tl.to(
+        detailPage,
+        {
+          scale: 0.93,
+          opacity: 0,
+          transformOrigin: `50% ${originY}px`,
+          duration: 0.24,
+          ease: 'power2.out',
+        },
+        0
+      );
+
+      window.clearTimeout(safetyTimerRef.current);
+      safetyTimerRef.current = window.setTimeout(() => {
+        isClosingRef.current = false;
+        setIsClosing(false);
+      }, 1500);
     },
     [router, filters, clearOverlay]
   );
 
   const resetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
-  }, []);
+    setProjectsExpanded(false);
+  }, [setProjectsExpanded]);
 
-  const selectSkillAndScroll = useCallback((skillKey: string) => {
-    setFilters({
-      category: 'all',
-      role: 'all',
-      skill: skillKey,
-    });
-    scrollToSectionWithHighlight('#projects');
-  }, []);
+  const selectSkillAndScroll = useCallback(
+    (skillKey: string) => {
+      setFilters({
+        category: 'all',
+        role: 'all',
+        skill: skillKey,
+      });
+      setProjectsExpanded(false);
+      scrollToSectionWithHighlight('#projects');
+    },
+    [setProjectsExpanded]
+  );
 
   const previewSrc = transition
-    ? transition.phase === 'closing'
-      ? transition.project.thumbnail ?? transition.project.poster
-      : transition.project.poster ?? transition.project.thumbnail
+    ? transition.project.poster ?? transition.project.thumbnail
     : null;
 
   const transitionScale = transition?.project.thumbnailStyle?.scale ?? 1;
   const transitionPosition = transition?.project.thumbnailStyle?.position ?? '50% 0%';
+  const isSide = transition?.project.category === 'side';
+  const backdropBg = transition
+    ? isSide
+      ? '#EEF2F2'
+      : transition.project.portrait
+        ? transition.project.brandColor
+        : '#141717'
+    : '#141717';
+  const cardBg = transition
+    ? isSide
+      ? '#F6F7F7'
+      : transition.project.portrait
+        ? transition.project.brandColor
+        : '#141717'
+    : '#141717';
 
   return (
     <ProjectTransitionContext.Provider
@@ -493,11 +595,13 @@ export function ProjectTransitionProvider({
         filters,
         setFilters,
         resetFilters,
+        isProjectsExpanded,
+        setProjectsExpanded,
         selectSkillAndScroll,
         openProjectWithTransition,
         returnToProjectList,
         notifyDetailReady,
-        isTransitioning: Boolean(transition),
+        isTransitioning: Boolean(transition) || isClosing,
       }}
     >
       {children}
@@ -507,20 +611,12 @@ export function ProjectTransitionProvider({
           <div
             ref={backdropRef}
             className="project-transition-layer__backdrop"
-            style={{
-              backgroundColor: transition.project.portrait
-                ? transition.project.brandColor
-                : '#141717',
-            }}
+            style={{ backgroundColor: backdropBg }}
           />
           <div
             ref={cardRef}
             className="project-transition-layer__card"
-            style={{
-              backgroundColor: transition.project.portrait
-                ? transition.project.brandColor
-                : '#141717',
-            }}
+            style={{ backgroundColor: cardBg }}
           >
             {previewSrc && (
               <img
