@@ -1,15 +1,12 @@
 import React from 'react';
 import type { ProjectItem } from '@/lib/content';
+import { HighlightText } from './HighlightText';
 
 interface ProjectOverviewProps {
   project: ProjectItem;
 }
 
 export function ProjectOverview({ project }: ProjectOverviewProps) {
-  const hasLinks = Boolean(
-    project.links.service || project.links.github || project.links.notion
-  );
-
   return (
     <section
       id="case-study-overview"
@@ -18,11 +15,25 @@ export function ProjectOverview({ project }: ProjectOverviewProps) {
       aria-labelledby="overview-heading"
     >
       <div className="container container--narrow">
-        <h2 id="overview-heading" className="sr-only">
-          프로젝트 개요
+        <h2 id="overview-heading" className="case-heading">
+          Overview
         </h2>
 
         <p className="case-overview__lead">{project.overview ?? project.summary}</p>
+
+        {project.keyMetricsSummary && (
+          <div
+            className="case-overview__summary-block"
+            aria-label="핵심 성과 요약"
+          >
+            <p className="case-overview__summary-text">
+              <HighlightText
+                text={project.keyMetricsSummary.text}
+                highlights={project.keyMetricsSummary.highlights}
+              />
+            </p>
+          </div>
+        )}
 
         <dl className="case-meta-grid">
           <div className="case-meta-item">
@@ -42,85 +53,6 @@ export function ProjectOverview({ project }: ProjectOverviewProps) {
             <dd>{project.techStack.join(', ')}</dd>
           </div>
         </dl>
-
-        {hasLinks && (
-          <div className="case-overview__links" aria-label="프로젝트 관련 링크">
-            {project.links.service && (
-              <a
-                href={project.links.service}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="case-service-link"
-              >
-                <span>운영 서비스</span>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="case-service-link__arrow"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
-            )}
-
-            {(project.links.github || project.links.notion) && (
-              <div className="landing__favicons">
-                {project.links.github && (
-                  <a
-                    href={project.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="landing__favicon-link"
-                    title="GitHub 저장소로 이동"
-                    aria-label="GitHub 저장소로 이동"
-                  >
-                    <img
-                      src="https://github.githubassets.com/favicons/favicon.svg"
-                      alt="GitHub 저장소로 이동"
-                      width={20}
-                      height={20}
-                      className="landing__favicon-img"
-                    />
-                    <span className="landing__favicon-tooltip" role="tooltip">
-                      GitHub 저장소로 이동
-                    </span>
-                  </a>
-                )}
-
-                {project.links.notion && (
-                  <a
-                    href={project.links.notion}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="landing__favicon-link"
-                    title="Notion 상세 문서로 이동"
-                    aria-label="Notion 상세 문서로 이동"
-                  >
-                    <img
-                      src="/icons/notion.svg"
-                      alt="Notion 상세 문서로 이동"
-                      width={20}
-                      height={20}
-                      className="landing__favicon-img"
-                    />
-                    <span className="landing__favicon-tooltip" role="tooltip">
-                      Notion 상세 문서로 이동
-                    </span>
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </section>
   );

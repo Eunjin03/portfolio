@@ -10,6 +10,7 @@ import {
 import { useProjectTransition } from "@/lib/projectTransition";
 import { scrollToSectionWithHighlight } from "@/lib/sectionHighlight";
 import { ArrowDownIcon } from "./DirectionIcons";
+import { Tooltip } from "./Tooltip";
 
 interface LandingSectionProps {
   site: SiteContent;
@@ -22,6 +23,19 @@ const CURVE_PATHS = [
   "M-180 196 C250 104 358 320 680 204 S1018 72 1420 168",
   "M-180 216 C268 130 348 336 680 218 S1008 98 1420 184",
   "M-180 236 C284 152 336 348 680 230 S996 124 1420 200",
+];
+
+// Deterministic snowflake particles (independent of snowman; hidden on reduced-motion)
+const SNOWFLAKES = [
+  { x: "8%", size: "6px", dur: "19s", delay: "-3s", drift: "22px", opacity: 0.42 },
+  { x: "18%", size: "4px", dur: "23s", delay: "-11s", drift: "-18px", opacity: 0.34 },
+  { x: "29%", size: "7px", dur: "21s", delay: "-6s", drift: "26px", opacity: 0.38 },
+  { x: "42%", size: "5px", dur: "25s", delay: "-15s", drift: "-20px", opacity: 0.32 },
+  { x: "55%", size: "6px", dur: "20s", delay: "-2s", drift: "18px", opacity: 0.44 },
+  { x: "66%", size: "4px", dur: "24s", delay: "-9s", drift: "-24px", opacity: 0.36 },
+  { x: "77%", size: "8px", dur: "22s", delay: "-14s", drift: "20px", opacity: 0.4 },
+  { x: "88%", size: "5px", dur: "18s", delay: "-5s", drift: "-16px", opacity: 0.38 },
+  { x: "94%", size: "6px", dur: "26s", delay: "-17s", drift: "14px", opacity: 0.3 },
 ];
 
 function ProfileBlock({
@@ -53,7 +67,10 @@ function ProfileBlock({
       </h2>
       <ul className="landing__entries">
         {rows.map((row) => (
-          <li key={`${row.period}-${row.title}`} className="landing__entry">
+          <li
+            key={`${row.period}-${row.title}-${row.detail ?? ""}`}
+            className="landing__entry"
+          >
             <div className="landing__entry-head">
               <strong className="landing__entry-title">{row.title}</strong>
               <span className="landing__entry-period">{row.period}</span>
@@ -72,6 +89,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
   const { filters, selectSkillAndScroll } = useProjectTransition();
   const [toastVisible, setToastVisible] = useState(false);
   const timerRef = useRef<number>(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   const fullSlogan = `${landing.sloganLine1}\n${landing.sloganLine2}`;
   const [typedCount, setTypedCount] = useState<number>(fullSlogan.length);
@@ -79,6 +97,54 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
 
   useEffect(() => {
     return () => window.clearTimeout(timerRef.current);
+  }, []);
+
+  // Cursor-following smooth white-pink radial gradient (desktop pointer:fine & non-reduced-motion)
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const mqFine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!mqFine.matches || mqReduced.matches) return;
+
+    let targetX = 72;
+    let targetY = 28;
+    let currentX = 72;
+    let currentY = 28;
+    let rafId = 0;
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      el.style.setProperty("--mx", `${currentX.toFixed(2)}%`);
+      el.style.setProperty("--my", `${currentY.toFixed(2)}%`);
+
+      if (
+        Math.abs(targetX - currentX) > 0.08 ||
+        Math.abs(targetY - currentY) > 0.08
+      ) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      targetX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      targetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    el.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => {
+      el.removeEventListener("pointermove", onPointerMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Typewriter animation for slogan (instant full text if prefers-reduced-motion)
@@ -103,7 +169,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
       setTypedCount(idx);
       if (idx < fullSlogan.length) {
         const ch = fullSlogan[idx - 1];
-        const delay = ch === "\n" ? 260 : ch === "," ? 180 : 58;
+        const delay = ch === "\n" ? 260 : ch === "," ? 180 : 56;
         timeoutId = window.setTimeout(step, delay);
       } else {
         setIsTyping(false);
@@ -175,7 +241,8 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
 
   return (
     <section
-      id="about"
+      ref={sectionRef}
+      id="hero"
       data-snap-section="true"
       className="landing"
       aria-labelledby="landing-heading"
@@ -188,7 +255,27 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
         이메일을 복사했습니다
       </div>
 
-      {/* 랜딩 배경에 서로 다른 속도(26~45초)와 6~11% 투명도로 천천히 흐르는 청록색 곡선 5개 */}
+      {/* 은은한 파스텔 눈송이 배경 효과 (눈사람 미포함, reduced-motion 자동 비활성화) */}
+      <div className="landing__snowflakes" aria-hidden="true">
+        {SNOWFLAKES.map((flake, idx) => (
+          <span
+            key={idx}
+            className="landing__flake"
+            style={
+              {
+                "--flake-x": flake.x,
+                "--flake-size": flake.size,
+                "--flake-dur": flake.dur,
+                "--flake-delay": flake.delay,
+                "--flake-drift": flake.drift,
+                "--flake-opacity": flake.opacity,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      {/* 랜딩 하단 곡선 레이어 */}
       <svg
         className="landing__curves"
         viewBox="0 0 1200 280"
@@ -209,7 +296,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
       </svg>
 
       <div className="container">
-        {/* 상단: 프로필 사진 + 슬로건(타자기 애니메이션) + 자기소개 + 연락처 */}
+        {/* 상단: 프로필 사진 + 슬로건 + 자기소개 + 연락처 */}
         <div
           className={`landing__hero${hasPhoto ? "" : " landing__hero--no-photo"}`}
         >
@@ -227,7 +314,6 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
               className="landing__slogan"
               aria-label={`${landing.sloganLine1} ${landing.sloganLine2}`}
             >
-              {/* 레이아웃 높이 고정용 투명 슬로건 + 위에 겹쳐 타이핑 */}
               <span className="landing__slogan-ghost" aria-hidden="true">
                 <span>{landing.sloganLine1}</span>
                 <span>{landing.sloganLine2}</span>
@@ -261,8 +347,7 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="landing__favicon-link"
-                  title={`이메일 복사 (${owner.email})`}
+                  className="landing__favicon-link ui-tooltip-trigger"
                   aria-label={`이메일 복사 (${owner.email})`}
                 >
                   <svg
@@ -290,17 +375,17 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span className="landing__favicon-tooltip" role="tooltip">
-                    이메일 복사 ({owner.email})
-                  </span>
+                  <Tooltip
+                    content={`이메일 복사 (${owner.email})`}
+                    placement="top-start"
+                  />
                 </button>
 
                 <a
                   href={owner.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="landing__favicon-link"
-                  title="GitHub 프로필로 이동"
+                  className="landing__favicon-link ui-tooltip-trigger"
                   aria-label="GitHub 프로필로 이동"
                 >
                   <img
@@ -310,17 +395,14 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                     height={20}
                     className="landing__favicon-img"
                   />
-                  <span className="landing__favicon-tooltip" role="tooltip">
-                    GitHub 프로필로 이동
-                  </span>
+                  <Tooltip content="GitHub 프로필로 이동" placement="top" />
                 </a>
 
                 <a
                   href={owner.velog}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="landing__favicon-link"
-                  title="Velog 기술 블로그로 이동"
+                  className="landing__favicon-link ui-tooltip-trigger"
                   aria-label="Velog 기술 블로그로 이동"
                 >
                   <img
@@ -330,17 +412,14 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                     height={20}
                     className="landing__favicon-img"
                   />
-                  <span className="landing__favicon-tooltip" role="tooltip">
-                    Velog 기술 블로그로 이동
-                  </span>
+                  <Tooltip content="Velog 기술 블로그로 이동" placement="top" />
                 </a>
 
                 <a
                   href={owner.notion}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="landing__favicon-link"
-                  title="Notion 포트폴리오로 이동"
+                  className="landing__favicon-link ui-tooltip-trigger"
                   aria-label="Notion 포트폴리오로 이동"
                 >
                   <img
@@ -350,24 +429,30 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
                     height={20}
                     className="landing__favicon-img"
                   />
-                  <span className="landing__favicon-tooltip" role="tooltip">
-                    Notion 포트폴리오로 이동
-                  </span>
+                  <Tooltip content="Notion 포트폴리오로 이동" placement="top" />
                 </a>
               </div>
             </nav>
           </div>
         </div>
 
-        {/* 하단: 3열 구조화 프로필 시트 (경력 및 학력 / 수상·활동 / Shields.io 기술 배지) */}
+        {/* 하단: 3열 구조화 프로필 시트 (경력·학력 중복 제거 / 수상·활동 / 주력·협업 기술 배지) */}
         <div className="landing__matrix" aria-label="주요 이력 및 기술 요약">
           <div className="landing__col">
             <ProfileBlock
-              title="경력 및 학력"
+              title="경력"
               href="#experience"
               rows={profileColumns.experience}
               onAnchorClick={handleAnchorClick}
             />
+            {profileColumns.education.length > 0 && (
+              <ProfileBlock
+                title="학력"
+                href="#education"
+                rows={profileColumns.education}
+                onAnchorClick={handleAnchorClick}
+              />
+            )}
           </div>
 
           <div className="landing__col">
@@ -399,55 +484,68 @@ export function LandingSection({ site, projects }: LandingSectionProps) {
               </h2>
 
               <div className="landing__badge-groups">
-                {profileColumns.skillBadges.map((group) => (
-                  <div key={group.group} className="landing__badge-group">
-                    <h3 className="landing__badge-label">{group.group}</h3>
-                    <div className="landing__badges">
-                      {group.items.map((item) => {
-                        const canFilter = filterableKeys.has(item.filterKey);
-                        const isActive = filters.skill === item.filterKey;
+                {profileColumns.skillBadges.map((group) => {
+                  const isCore = group.tier === "core";
+                  return (
+                    <div key={group.group} className="landing__badge-group">
+                      <h3
+                        className={`landing__badge-label${
+                          isCore ? " landing__badge-label--core" : ""
+                        }`}
+                      >
+                        {group.group}
+                      </h3>
+                      <div className="landing__badges">
+                        {group.items.map((item) => {
+                          const canFilter = filterableKeys.has(item.filterKey);
+                          const isActive = filters.skill === item.filterKey;
 
-                        if (canFilter) {
+                          if (canFilter) {
+                            return (
+                              <button
+                                key={item.name}
+                                type="button"
+                                className={`landing__badge-btn${
+                                  isActive ? " landing__badge-btn--active" : ""
+                                }`}
+                                onClick={() =>
+                                  selectSkillAndScroll(item.filterKey)
+                                }
+                                title={`${item.name} 프로젝트 보기`}
+                                aria-label={`${item.name} 프로젝트 필터링`}
+                              >
+                                <img
+                                  src={item.badgeUrl}
+                                  alt={item.name}
+                                  height={isCore ? 28 : 26}
+                                  className={`landing__badge-img${
+                                    isCore ? " landing__badge-img--core" : ""
+                                  }`}
+                                />
+                              </button>
+                            );
+                          }
+
                           return (
-                            <button
+                            <span
                               key={item.name}
-                              type="button"
-                              className={`landing__badge-btn${
-                                isActive ? " landing__badge-btn--active" : ""
-                              }`}
-                              onClick={() =>
-                                selectSkillAndScroll(item.filterKey)
-                              }
-                              title={`${item.name} 프로젝트 보기`}
-                              aria-label={`${item.name} 프로젝트 필터링`}
+                              className="landing__badge-static"
                             >
                               <img
                                 src={item.badgeUrl}
                                 alt={item.name}
-                                height={26}
-                                className="landing__badge-img"
+                                height={isCore ? 28 : 26}
+                                className={`landing__badge-img${
+                                  isCore ? " landing__badge-img--core" : ""
+                                }`}
                               />
-                            </button>
+                            </span>
                           );
-                        }
-
-                        return (
-                          <span
-                            key={item.name}
-                            className="landing__badge-static"
-                          >
-                            <img
-                              src={item.badgeUrl}
-                              alt={item.name}
-                              height={26}
-                              className="landing__badge-img"
-                            />
-                          </span>
-                        );
-                      })}
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

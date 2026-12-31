@@ -3,33 +3,54 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { ProjectItem } from '@/lib/content';
 import { scrollToSectionWithHighlight } from '@/lib/sectionHighlight';
+import { ScrollSpyRail, type ScrollSpySection } from './ScrollSpyRail';
 
 interface ProjectDetailTocProps {
   project: ProjectItem;
 }
 
-interface TocItem {
-  id: string;
-  label: string;
-}
-
 export function ProjectDetailToc({ project }: ProjectDetailTocProps) {
-  const sections = useMemo<TocItem[]>(() => {
-    const list: TocItem[] = [{ id: 'case-study-overview', label: '개요' }];
-    if (project.featured && project.background) {
-      list.push({ id: 'case-background', label: '배경' });
+  const sections = useMemo<ScrollSpySection[]>(() => {
+    const list: ScrollSpySection[] = [
+      { id: 'case-study-overview', label: 'Overview' },
+    ];
+    if (project.gallery && project.gallery.length > 0) {
+      list.push({ id: 'case-gallery', label: 'Service Gallery' });
     }
-    if (project.contributions && project.contributions.length > 0) {
-      list.push({ id: 'case-contributions', label: '담당 역할' });
+    if (
+      (project.features && project.features.length > 0) ||
+      (project.contributions && project.contributions.length > 0)
+    ) {
+      list.push({
+        id: 'case-features',
+        label:
+          project.features && project.features.length > 0
+            ? 'Key Features'
+            : '담당 역할',
+      });
     }
     if (project.caseStudies && project.caseStudies.length > 0) {
-      list.push({ id: 'case-problem-solving', label: '문제 해결' });
+      const psLabel =
+        project.problemSolvingHeading ??
+        (project.roles.includes('PM') &&
+        !project.roles.includes('Frontend') &&
+        !project.roles.includes('Full Stack')
+          ? 'Problem Solving'
+          : 'Troubleshooting');
+      list.push({ id: 'case-problem-solving', label: psLabel });
     }
-    if (project.gallery && project.gallery.length > 0) {
-      list.push({ id: 'case-gallery', label: '주요 기능' });
+    if (
+      (project.results && project.results.length > 0) ||
+      project.retrospective
+    ) {
+      list.push({ id: 'case-results', label: 'Results & Retrospective' });
     }
-    if (project.results && project.results.length > 0) {
-      list.push({ id: 'case-results', label: '성과 및 회고' });
+    if (
+      project.links.service ||
+      project.links.github ||
+      project.links.notion
+    ) {
+      list.push({ id: 'case-links', label: 'Links' });
     }
     return list;
   }, [project]);
@@ -87,11 +108,7 @@ export function ProjectDetailToc({ project }: ProjectDetailTocProps) {
     return () => observer.disconnect();
   }, [sections]);
 
-  const handleTocClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    id: string
-  ) => {
-    e.preventDefault();
+  const handleSelectSection = (id: string) => {
     setActiveId(id);
     scrollToSectionWithHighlight(`#${id}`);
   };
@@ -106,7 +123,16 @@ export function ProjectDetailToc({ project }: ProjectDetailTocProps) {
         />
       </div>
 
-      {/* 메인 영상 이후 프로젝트 소개 파트 진입 시 상단에 가로 일렬로 표시되는 목차 바 */}
+      {/* 데스크톱 우측 Scroll Spy 목차 (공통 Tooltip 컴포넌트 재사용) */}
+      <ScrollSpyRail
+        sections={sections}
+        ariaLabel="프로젝트 상세 섹션 목차"
+        visible={tocVisible}
+        activeIdOverride={activeId}
+        onSelect={handleSelectSection}
+      />
+
+      {/* 메인 영상 이후 프로젝트 소개 파트 진입 시 상단 가로 목차 바 */}
       <nav
         className={`detail-toc${tocVisible ? ' detail-toc--visible' : ''}`}
         aria-label="프로젝트 상세 목차"
@@ -125,7 +151,10 @@ export function ProjectDetailToc({ project }: ProjectDetailTocProps) {
                       active ? ' detail-toc__link--active' : ''
                     }`}
                     aria-current={active ? 'location' : undefined}
-                    onClick={(e) => handleTocClick(e, item.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectSection(item.id);
+                    }}
                   >
                     {item.label}
                   </a>

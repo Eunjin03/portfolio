@@ -34,7 +34,7 @@
           "detail": "시스템사업부 정규직"
         },
         {
-          "period": "2026.05 — 2026.07",
+          "period": "2026.06 — 2026.08",
           "title": "(주)비티엠써비스",
           "detail": "시스템사업부 인턴"
         },
@@ -42,11 +42,6 @@
           "period": "2025.10 — 2026.05",
           "title": "(주)비티엠써비스",
           "detail": "경영지원부 인턴"
-        },
-        {
-          "period": "2022.03 — 2026.08",
-          "title": "광운대학교",
-          "detail": "소프트웨어학부 소프트웨어전공"
         }
       ],
       "education": [
@@ -89,7 +84,8 @@
       ],
       "skillBadges": [
         {
-          "group": "프론트엔드",
+          "group": "Core Skills · 주력 기술",
+          "tier": "core",
           "items": [
             {
               "name": "React",
@@ -129,7 +125,8 @@
           ]
         },
         {
-          "group": "협업 · 디자인",
+          "group": "Collaboration & Design · 협업 및 디자인",
+          "tier": "collaboration",
           "items": [
             {
               "name": "Git",
@@ -152,98 +149,199 @@
               "badgeUrl": "https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white"
             }
           ]
-        },
-        {
-          "group": "백엔드 · 모바일",
-          "items": [
-            {
-              "name": "Node.js",
-              "filterKey": "Node.js",
-              "badgeUrl": "https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"
-            },
-            {
-              "name": "Express",
-              "filterKey": "Express",
-              "badgeUrl": "https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"
-            },
-            {
-              "name": "MySQL",
-              "filterKey": "MySQL",
-              "badgeUrl": "https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white"
-            },
-            {
-              "name": "Flutter",
-              "filterKey": "Flutter",
-              "badgeUrl": "https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white"
-            }
-          ]
         }
       ]
     }
   },
+  "aboutMe": [
+    {
+      "id": "user-perspective",
+      "title": "사용자의 입장에서 고민합니다.",
+      "body": "사내 인사관리 시스템에서 계약 일자 선택을 제한하고 기존 직무를 자동 선택하도록 개선하며 입력 실수와 반복 작업을 줄이고자 했습니다. 엑셀과 웹 입력 폼 등 사용자마다 다른 업무 방식까지 고려해 사용하기 편한 서비스를 만들고자 합니다.",
+      "highlights": ["사용자마다 다른 업무 방식까지 고려"]
+    },
+    {
+      "id": "service-flow",
+      "title": "서비스 전체의 흐름을 이해합니다.",
+      "body": "PM으로 서비스 정책을 설계하고 전체 UI/UX를 직접 디자인한 경험을 개발에 활용합니다. 기획 의도와 화면 선택의 이유를 이해하며 사용자에게 전달되는 경험과 구현의 효율성을 함께 고려합니다.",
+      "highlights": ["기획 의도와 화면 선택의 이유를 이해"]
+    },
+    {
+      "id": "collaboration",
+      "title": "함께 일하는 방식을 고민합니다.",
+      "body": "팀 공통 컴포넌트 구조와 사용 가이드를 마련하고, UMC 웹 파트장으로 스터디 과제와 GitHub에 피드백을 제공했습니다. 팀원이 같은 기준으로 개발하고 서로의 부족한 부분을 보완할 수 있는 협업 환경을 중요하게 생각합니다.",
+      "highlights": ["팀 공통 컴포넌트 구조와 사용 가이드"]
+    },
+    {
+      "id": "post-launch",
+      "title": "서비스의 완성 이후까지 생각합니다.",
+      "body": "실제 운영 중인 서비스의 사용자 의견을 수집하고 기능과 UI를 지속적으로 수정했습니다. 사업소용 사용자 매뉴얼을 직접 제작하고 업데이트마다 변경 사항을 반영해 배포하며, 서비스가 실제 업무에 활용되는 과정까지 함께 고민합니다.",
+      "highlights": ["업데이트마다 변경 사항을 반영해 배포"]
+    }
+  ],
   "skills": [
     {
-      "category": "프론트엔드",
+      "category": "Core Skills · 주력 기술",
       "tier": "core",
       "items": [
-        { "name": "React", "filterKey": "React" },
-        { "name": "TypeScript", "filterKey": "TypeScript" },
-        { "name": "JavaScript", "filterKey": "JavaScript" },
-        { "name": "HTML5", "filterKey": "HTML" },
-        { "name": "CSS3", "filterKey": "CSS" }
+        {
+          "name": "React",
+          "filterKey": "React",
+          "badgeUrl": "https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=20232A"
+        },
+        {
+          "name": "TypeScript",
+          "filterKey": "TypeScript",
+          "badgeUrl": "https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"
+        },
+        {
+          "name": "JavaScript",
+          "filterKey": "JavaScript",
+          "badgeUrl": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=20232A"
+        },
+        {
+          "name": "HTML5",
+          "filterKey": "HTML",
+          "badgeUrl": "https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"
+        },
+        {
+          "name": "CSS3",
+          "filterKey": "CSS",
+          "badgeUrl": "https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white"
+        },
+        {
+          "name": "Tailwind CSS",
+          "filterKey": "Tailwind CSS",
+          "badgeUrl": "https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"
+        },
+        {
+          "name": "TanStack Query",
+          "filterKey": "TanStack Query",
+          "badgeUrl": "https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white"
+        }
       ]
     },
     {
-      "category": "스타일링 및 상태 관리",
-      "tier": "core",
-      "items": [
-        { "name": "Tailwind CSS", "filterKey": "Tailwind CSS" },
-        { "name": "Styled-components", "filterKey": "Styled-components" },
-        { "name": "SASS", "filterKey": "SASS" },
-        { "name": "TanStack Query", "filterKey": "TanStack Query" },
-        { "name": "Redux Toolkit", "filterKey": "Redux Toolkit" }
-      ]
-    },
-    {
-      "category": "협업 도구",
-      "tier": "core",
-      "items": [
-        { "name": "Git", "filterKey": "Git" },
-        { "name": "GitHub", "filterKey": "GitHub" },
-        { "name": "Figma", "filterKey": "Figma" },
-        { "name": "Notion", "filterKey": "Notion" }
-      ]
-    },
-    {
-      "category": "백엔드 및 데이터베이스",
+      "category": "Project Experience · 프로젝트 활용 경험",
       "tier": "experienced",
       "items": [
-        { "name": "Node.js", "filterKey": "Node.js" },
-        { "name": "Express", "filterKey": "Express" },
-        { "name": "MySQL", "filterKey": "MySQL" },
-        { "name": "SQLite", "filterKey": "SQLite" },
-        { "name": "Python", "filterKey": "Python" }
+        {
+          "name": "Styled-components",
+          "filterKey": "Styled-components",
+          "badgeUrl": "https://img.shields.io/badge/styled--components-DB7093?style=flat-square&logo=styledcomponents&logoColor=white"
+        },
+        {
+          "name": "SASS",
+          "filterKey": "SASS",
+          "badgeUrl": "https://img.shields.io/badge/Sass-CC6699?style=flat-square&logo=sass&logoColor=white"
+        },
+        {
+          "name": "Redux Toolkit",
+          "filterKey": "Redux Toolkit",
+          "badgeUrl": "https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white"
+        },
+        {
+          "name": "Node.js",
+          "filterKey": "Node.js",
+          "badgeUrl": "https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"
+        },
+        {
+          "name": "Express",
+          "filterKey": "Express",
+          "badgeUrl": "https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"
+        },
+        {
+          "name": "MySQL",
+          "filterKey": "MySQL",
+          "badgeUrl": "https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white"
+        },
+        {
+          "name": "AWS EC2",
+          "filterKey": "AWS EC2",
+          "badgeUrl": "https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white"
+        },
+        {
+          "name": "Vercel",
+          "filterKey": "Vercel",
+          "badgeUrl": "https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white"
+        },
+        {
+          "name": "GitHub Actions",
+          "filterKey": "GitHub Actions",
+          "badgeUrl": "https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"
+        },
+        {
+          "name": "Flutter",
+          "filterKey": "Flutter",
+          "badgeUrl": "https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white"
+        },
+        {
+          "name": "C#",
+          "filterKey": "C#",
+          "badgeUrl": "https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=sharp&logoColor=white"
+        },
+        {
+          "name": ".NET",
+          "filterKey": ".NET",
+          "badgeUrl": "https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white"
+        },
+        {
+          "name": "Java",
+          "filterKey": "Java",
+          "badgeUrl": "https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white"
+        }
       ]
     },
     {
-      "category": "인프라",
-      "tier": "experienced",
+      "category": "Learning Experience · 학습 및 실습 경험",
+      "tier": "learning",
       "items": [
-        { "name": "AWS EC2", "filterKey": "AWS EC2" },
-        { "name": "Vercel", "filterKey": "Vercel" },
-        { "name": "Linux", "filterKey": "Linux" },
-        { "name": "GitHub Actions", "filterKey": "GitHub Actions" }
+        {
+          "name": "Python",
+          "filterKey": "Python",
+          "badgeUrl": "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"
+        },
+        {
+          "name": "SQLite",
+          "filterKey": "SQLite",
+          "badgeUrl": "https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white"
+        },
+        {
+          "name": "Linux",
+          "filterKey": "Linux",
+          "badgeUrl": "https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black"
+        },
+        {
+          "name": "C/C++",
+          "filterKey": "C/C++",
+          "badgeUrl": "https://img.shields.io/badge/C%2FC%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white"
+        }
       ]
     },
     {
-      "category": "모바일 및 응용소프트웨어",
-      "tier": "experienced",
+      "category": "Collaboration & Design · 협업 및 디자인",
+      "tier": "collaboration",
       "items": [
-        { "name": "Flutter", "filterKey": "Flutter" },
-        { "name": "C#", "filterKey": "C#" },
-        { "name": ".NET", "filterKey": ".NET" },
-        { "name": "Java", "filterKey": "Java" },
-        { "name": "C/C++", "filterKey": "C/C++" }
+        {
+          "name": "Git",
+          "filterKey": "Git",
+          "badgeUrl": "https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"
+        },
+        {
+          "name": "GitHub",
+          "filterKey": "GitHub",
+          "badgeUrl": "https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"
+        },
+        {
+          "name": "Figma",
+          "filterKey": "Figma",
+          "badgeUrl": "https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white"
+        },
+        {
+          "name": "Notion",
+          "filterKey": "Notion",
+          "badgeUrl": "https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white"
+        }
       ]
     }
   ],

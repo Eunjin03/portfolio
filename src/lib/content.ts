@@ -13,6 +13,8 @@ export type ServiceFontKey =
 
 export type ProjectCategory = 'featured' | 'side';
 export type ProjectRole = 'Frontend' | 'Full Stack' | 'PM' | 'Design';
+export type SkillTier = 'core' | 'experienced' | 'learning' | 'collaboration';
+export type ProjectMediaType = 'desktop' | 'mobile' | 'fragment' | 'mixed';
 
 export interface NavItem {
   id: string;
@@ -20,14 +22,22 @@ export interface NavItem {
   href: string;
 }
 
+export interface AboutMeItem {
+  id: string;
+  title: string;
+  body: string;
+  highlights: string[];
+}
+
 export interface SkillItem {
   name: string;
   filterKey: string;
+  badgeUrl?: string;
 }
 
 export interface SkillGroup {
   category: string;
-  tier: 'core' | 'experienced';
+  tier: SkillTier;
   items: SkillItem[];
 }
 
@@ -45,6 +55,7 @@ export interface LandingBadgeItem {
 
 export interface LandingBadgeGroup {
   group: string;
+  tier?: SkillTier;
   items: LandingBadgeItem[];
 }
 
@@ -78,6 +89,7 @@ export interface SiteContent {
       skillBadges: LandingBadgeGroup[];
     };
   };
+  aboutMe: AboutMeItem[];
   skills: SkillGroup[];
   contact: {
     message: string;
@@ -85,10 +97,34 @@ export interface SiteContent {
 }
 
 export interface ProjectGalleryItem {
+  id?: string;
   type: 'image' | 'video';
   src: string;
   poster?: string;
   caption: string;
+  alt?: string;
+  mediaType?: ProjectMediaType;
+  featureId?: string;
+  placement?: 'gallery' | 'feature';
+  order?: number;
+  active?: boolean;
+  approved?: boolean;
+  isTeamDemo?: boolean;
+}
+
+export interface ProjectFeatureItem {
+  id: string;
+  title: string;
+  body: string;
+  highlights?: string[];
+  media?: ProjectGalleryItem[];
+  galleryLinkId?: string;
+  galleryLinkLabel?: string;
+}
+
+export interface ProjectCommonContributionItem {
+  title?: string;
+  body: string;
 }
 
 export interface ProjectContributionGroup {
@@ -102,6 +138,11 @@ export interface ProjectCaseStudyItem {
   analysis: string;
   solution: string;
   result: string;
+}
+
+export interface HighlightedProse {
+  text: string;
+  highlights?: string[];
 }
 
 export interface ProjectItem {
@@ -133,14 +174,20 @@ export interface ProjectItem {
   techStack: string[];
   gallery?: ProjectGalleryItem[];
   overview?: string;
+  keyMetricsSummary?: HighlightedProse;
   background?: {
     context: string;
     problems: string[];
     goal: string;
   };
+  features?: ProjectFeatureItem[];
+  featuresNote?: string;
+  commonContributions?: ProjectCommonContributionItem[];
   contributions?: ProjectContributionGroup[];
+  problemSolvingHeading?: string;
   caseStudies?: ProjectCaseStudyItem[];
   results?: string[];
+  retrospective?: HighlightedProse;
   links: {
     notion: string | null;
     github: string | null;

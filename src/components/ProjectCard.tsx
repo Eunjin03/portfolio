@@ -107,7 +107,7 @@ export function ProjectCard({
         <div
           ref={thumbWrapRef}
           className="project-card__media"
-          style={{ backgroundColor: '#F6F7F7' }}
+          style={{ backgroundColor: 'var(--surface-subtle)' }}
         >
           {project.thumbnail && (
             <img

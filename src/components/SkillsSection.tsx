@@ -29,52 +29,72 @@ export function SkillsSection({ skills, projects }: SkillsSectionProps) {
   }, [skills, projects]);
 
   return (
-    <section id="skills" data-snap-section="true" className="section" aria-labelledby="skills-heading">
+    <section
+      id="skills"
+      data-snap-section="true"
+      data-reveal=""
+      className="section"
+      aria-labelledby="skills-heading"
+    >
       <div className="container">
         <h2 id="skills-heading" className="section-heading">
           기술
         </h2>
 
-        <dl className="skills-table">
-          {skills.map((group) => (
-            <div
-              key={group.category}
-              className={`skills-row${
-                group.tier === 'core' ? ' skills-row--core' : ''
-              }`}
-            >
-              <dt className="skills-row__cat">{group.category}</dt>
-              <dd className="skills-row__items">
-                {group.items.map((item, idx) => {
-                  const canFilter = filterableKeys.has(item.filterKey);
-                  const isActive = filters.skill === item.filterKey;
+        <dl className="skills-groups">
+          {skills.map((group) => {
+            const isCore = group.tier === 'core';
+            return (
+              <div
+                key={group.category}
+                className={`skills-row${isCore ? ' skills-row--core' : ''}`}
+              >
+                <dt className="skills-row__cat">{group.category}</dt>
+                <dd className="skills-row__items">
+                  {group.items.map((item) => {
+                    const canFilter = filterableKeys.has(item.filterKey);
+                    const isActive = filters.skill === item.filterKey;
 
-                  return (
-                    <React.Fragment key={item.name}>
-                      {idx > 0 && (
-                        <span className="skills-sep" aria-hidden="true">
-                          ·
-                        </span>
-                      )}
-                      {canFilter ? (
+                    const badgeNode = item.badgeUrl ? (
+                      <img
+                        src={item.badgeUrl}
+                        alt={item.name}
+                        height={isCore ? 28 : 26}
+                        className={`landing__badge-img${
+                          isCore ? ' landing__badge-img--core' : ''
+                        }`}
+                      />
+                    ) : (
+                      <span>{item.name}</span>
+                    );
+
+                    if (canFilter) {
+                      return (
                         <button
+                          key={item.name}
                           type="button"
-                          className={`skill-btn${
-                            isActive ? ' skill-btn--active' : ''
+                          className={`landing__badge-btn${
+                            isActive ? ' landing__badge-btn--active' : ''
                           }`}
                           onClick={() => selectSkillAndScroll(item.filterKey)}
+                          title={`${item.name} 프로젝트 보기`}
+                          aria-label={`${item.name} 프로젝트 필터링`}
                         >
-                          {item.name}
+                          {badgeNode}
                         </button>
-                      ) : (
-                        <span className="skill-plain">{item.name}</span>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </dd>
-            </div>
-          ))}
+                      );
+                    }
+
+                    return (
+                      <span key={item.name} className="landing__badge-static">
+                        {badgeNode}
+                      </span>
+                    );
+                  })}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
       </div>
     </section>

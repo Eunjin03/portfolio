@@ -3,6 +3,7 @@ import { getSiteContent } from '@/lib/content';
 import { ProjectTransitionProvider } from '@/lib/projectTransition';
 import { SectionSnapScroll } from '@/components/SectionSnapScroll';
 import { ScrollToTopFab } from '@/components/ScrollToTopFab';
+import { ScrollRevealObserver } from '@/components/ScrollRevealObserver';
 import './globals.css';
 
 const site = getSiteContent();
@@ -35,6 +36,7 @@ export default function RootLayout({
       <body>
         <ProjectTransitionProvider>
           <SectionSnapScroll />
+          <ScrollRevealObserver />
           {children}
           <ScrollToTopFab />
         </ProjectTransitionProvider>

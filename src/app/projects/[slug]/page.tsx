@@ -6,6 +6,7 @@ import {
   getProjectBySlug,
   getSiteContent,
 } from '@/lib/content';
+import { resolveRenderableProject } from '@/lib/mediaAvailability';
 import { ProjectVideoHero } from '@/components/ProjectVideoHero';
 import { ProjectOverview } from '@/components/ProjectOverview';
 import { ProjectCaseStudy } from '@/components/ProjectCaseStudy';
@@ -37,12 +38,14 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const rawProject = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!rawProject) {
     notFound();
   }
 
+  // Server-side verification: strips unapproved, inactive, or missing media files
+  const project = resolveRenderableProject(rawProject);
   const site = getSiteContent();
 
   return (

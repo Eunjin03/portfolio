@@ -6,6 +6,7 @@ import type {
   CertificationEntry,
 } from "@/lib/content";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./DirectionIcons";
+import { Tooltip } from "./Tooltip";
 
 interface ActivitiesSectionProps {
   awards: AwardEntry[];
@@ -46,6 +47,7 @@ export function ActivitiesSection({
     <section
       id="activities"
       data-snap-section="true"
+      data-reveal=""
       className="section"
       aria-labelledby="activities-heading"
     >
@@ -70,8 +72,7 @@ export function ActivitiesSection({
                           href={award.certificateUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="award-doc-link"
-                          title="상장 확인하기"
+                          className="award-doc-link ui-tooltip-trigger"
                           aria-label={`${award.title} 상장 확인하기`}
                         >
                           <svg
@@ -96,9 +97,7 @@ export function ActivitiesSection({
                               strokeLinejoin="round"
                             />
                           </svg>
-                          <span className="award-doc-tooltip" role="tooltip">
-                            상장 보기
-                          </span>
+                          <Tooltip content="상장 보기" placement="top" />
                         </a>
                       )}
                     </div>

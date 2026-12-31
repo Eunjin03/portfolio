@@ -32,6 +32,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
     <section
       id="experience"
       data-snap-section="true"
+      data-reveal=""
       className="section"
       aria-labelledby="experience-heading"
     >
@@ -88,7 +89,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
           </div>
         </div>
 
-        <div className="exp-block exp-block--edu">
+        <div id="education" className="exp-block exp-block--edu record-section--anchor">
           <h3 className="subsection-title">학력</h3>
 
           <ol className="edu-list">

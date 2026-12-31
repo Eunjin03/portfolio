@@ -96,6 +96,13 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
     };
   }, [mobileOpen]);
 
+  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -105,21 +112,16 @@ export function SiteHeader({ name, nameEn, nav }: SiteHeaderProps) {
     e.preventDefault();
     setMobileOpen(false);
     setActiveId(id);
-    if (id === 'about') {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-    } else {
-      scrollToSectionWithHighlight(href);
-    }
+    scrollToSectionWithHighlight(href);
   };
 
   return (
     <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="site-header__inner">
         <Link
-          href="/#about"
+          href="/#hero"
           className="site-header__brand"
-          onClick={(e) => handleNavClick(e, '#about', 'about')}
+          onClick={handleBrandClick}
         >
           <span className="site-header__brand-ko">{name}</span>
           <span className="site-header__brand-en">{nameEn}</span>
