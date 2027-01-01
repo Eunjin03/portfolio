@@ -401,7 +401,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             {hasCommonContributions && project.commonContributions && (
               <div className="common-contrib">
                 <h3 className="common-contrib__heading">
-                  Common Contributions
+                  Project-wide Contributions
                 </h3>
                 <ul className="common-contrib__list">
                   {project.commonContributions.map((item, idx) => (
@@ -470,7 +470,12 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                     </div>
                     <div className="ps-narrative__row ps-narrative__row--result">
                       <dt>결과</dt>
-                      <dd>{cs.result}</dd>
+                      <dd>
+                        <HighlightText
+                          text={cs.result}
+                          highlights={cs.resultHighlights}
+                        />
+                      </dd>
                     </div>
                   </dl>
                 </article>

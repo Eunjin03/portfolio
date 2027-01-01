@@ -2601,12 +2601,15 @@ select:focus-visible {
 
 /* Results & Retrospective */
 .retrospective-prose {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
   font-size: var(--text-body);
   line-height: var(--lh-body);
   color: var(--text-primary);
+}
+
+.plain-list + .retrospective-prose {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
 }
 
 /* Dedicated Project Links Section */

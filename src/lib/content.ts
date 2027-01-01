@@ -138,6 +138,7 @@ export interface ProjectCaseStudyItem {
   analysis: string;
   solution: string;
   result: string;
+  resultHighlights?: string[];
 }
 
 export interface HighlightedProse {
