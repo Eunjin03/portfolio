@@ -22,13 +22,14 @@ export function ProjectNavigation({ project }: ProjectNavigationProps) {
           <button
             type="button"
             onClick={() => returnToProjectList(project)}
-            className="btn-secondary"
+            className="case-back-btn"
           >
             <svg
               width="16"
               height="16"
               viewBox="0 0 16 16"
               fill="none"
+              className="case-back-btn__icon"
               aria-hidden="true"
             >
               <path

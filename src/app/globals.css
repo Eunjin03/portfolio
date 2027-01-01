@@ -688,12 +688,7 @@ select:focus-visible {
       rgba(255, 247, 250, 0.68) 42%,
       rgba(255, 255, 255, 0) 76%
     ),
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #fffafc 58%,
-      var(--surface-subtle) 100%
-    );
+    linear-gradient(180deg, #ffffff 0%, #fffafc 58%, var(--surface-subtle) 100%);
 }
 
 /* Subtle Drifting Snowflakes (independent of snowman, disabled on reduced-motion) */
@@ -719,7 +714,8 @@ select:focus-visible {
     transparent 100%
   );
   opacity: var(--flake-opacity, 0.45);
-  animation: landing-flake-fall var(--flake-dur, 18s) linear var(--flake-delay, 0s) infinite;
+  animation: landing-flake-fall var(--flake-dur, 18s) linear
+    var(--flake-delay, 0s) infinite;
   will-change: transform;
 }
 
@@ -731,7 +727,8 @@ select:focus-visible {
     transform: translate3d(var(--flake-drift, 24px), 52vh, 0) scale(1);
   }
   100% {
-    transform: translate3d(calc(var(--flake-drift, 24px) * -0.5), 112vh, 0) scale(0.85);
+    transform: translate3d(calc(var(--flake-drift, 24px) * -0.5), 112vh, 0)
+      scale(0.85);
   }
 }
 
@@ -1304,7 +1301,9 @@ select:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-grid:has(.project-card:hover) .project-card:not(:hover) .project-card__link,
+  .project-grid:has(.project-card:hover)
+    .project-card:not(:hover)
+    .project-card__link,
   .project-grid:has(.project-card__link:focus-visible)
     .project-card:not(:has(.project-card__link:focus-visible))
     .project-card__link {
@@ -1864,7 +1863,9 @@ select:focus-visible {
   height: 44px;
   border-radius: var(--radius-btn);
   color: var(--text-on-dark);
-  transition: opacity var(--dur-hover) ease, color var(--dur-hover) ease;
+  transition:
+    opacity var(--dur-hover) ease,
+    color var(--dur-hover) ease;
 }
 
 .hero-back-icon-btn--unveiled {
@@ -1891,7 +1892,9 @@ select:focus-visible {
   font-size: var(--text-label);
   font-weight: 500;
   line-height: var(--lh-label);
-  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+  transition:
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
 }
 
 .hero-ctrl-btn:hover,
@@ -2625,6 +2628,53 @@ select:focus-visible {
   margin-top: 0;
 }
 
+.case-back-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--lh-label);
+  transition: color var(--dur-hover) ease;
+}
+
+.case-back-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--accent-hover);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-out);
+}
+
+.case-back-btn__icon {
+  flex-shrink: 0;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.case-back-btn:hover,
+.case-back-btn:focus-visible {
+  color: var(--accent-hover);
+}
+
+.case-back-btn:hover::after,
+.case-back-btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.case-back-btn:hover .case-back-btn__icon,
+.case-back-btn:focus-visible .case-back-btn__icon {
+  transform: translateX(-3px);
+}
+
 .detail-footer {
   padding-block: 28px;
   border-top: 1px solid var(--border);
@@ -2759,7 +2809,7 @@ select:focus-visible {
   z-index: 55;
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-btn);
+  border-radius: var(--radius-circle);
   background-color: var(--surface-subtle);
   color: var(--text-primary);
   display: inline-flex;
@@ -3056,7 +3106,9 @@ select:focus-visible {
   .project-card__link,
   .project-card__media,
   .project-card__img,
-  .project-card__video-stage {
+  .project-card__video-stage,
+  .case-back-btn::after,
+  .case-back-btn__icon {
     transition: none;
   }
 }

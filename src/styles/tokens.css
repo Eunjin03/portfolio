@@ -5,32 +5,33 @@
 
 :root {
   /* Color System */
-  --bg-base: #FFFFFF;
-  --surface-subtle: #FFF7FA;
-  --primary: #E8A9BF;
+  --bg-base: #ffffff;
+  --surface-subtle: #fff7fa;
+  --primary: #e8a9bf;
   --primary-soft: rgba(232, 169, 191, 0.22);
-  --accent: #BE6287;
+  --accent: #be6287;
   /* WCAG AA compliant accent for normal-size text & white-on-accent buttons (>= 5.2:1) */
-  --accent-text: #A44B70;
-  --accent-action: #A44B70;
-  --accent-hover: #8F3B5F;
+  --accent-text: #a44b70;
+  --accent-action: #a44b70;
+  --accent-hover: #8f3b5f;
 
   --text-primary: #252329;
-  --text-secondary: #706A73;
-  --text-muted: #706A73;
+  --text-secondary: #706a73;
+  --text-muted: #706a73;
 
-  --border: #EDE7EB;
-  --border-strong: #DCD2D9;
-  --highlight: #FCE1EB;
-  --hover: #F9EDF3;
+  --border: #ede7eb;
+  --border-strong: #dcd2d9;
+  --highlight: #fce1eb;
+  --hover: #f9edf3;
 
-  --dark: #1E1A20;
-  --text-on-dark: #FFFFFF;
+  --dark: #1e1a20;
+  --text-on-dark: #ffffff;
   --text-on-dark-sub: rgba(255, 255, 255, 0.86);
 
   /* Typography Family */
-  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system,
-    BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-sans:
+    "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Unified Typography Scale (Desktop / Mobile via clamp — strict >= 14px) */
@@ -83,6 +84,7 @@
   --radius-btn: 12px;
   --radius-thumb: 12px;
   --radius-lg: 16px;
+  --radius-circle: 999px;
 
   /* Restrained Shadow (overlays/modals only; content blocks remain flat) */
   --shadow-overlay: 0 12px 32px rgba(37, 35, 41, 0.14);

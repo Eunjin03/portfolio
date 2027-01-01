@@ -125,6 +125,17 @@
           ]
         },
         {
+          "group": "Project Experience · 프로젝트 활용 경험",
+          "tier": "experienced",
+          "items": [
+            {
+              "name": "MySQL",
+              "filterKey": "MySQL",
+              "badgeUrl": "https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white"
+            }
+          ]
+        },
+        {
           "group": "Collaboration & Design · 협업 및 디자인",
           "tier": "collaboration",
           "items": [
